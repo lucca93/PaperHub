@@ -118,7 +118,7 @@ From PaperHub 1.5.0, the charge level is shown at the top of the library, in the
 5. A cross on red means a hit, a ring means water. When a ship sinks, its outline appears.
 6. After the victory you both see both fleets. "Rematch" keeps the names and rules, and the other player starts.
 
-"Pause" is possible at any time during a game and is at the top right, in battle at the very top of the right console. "Restart" in the pause menu starts the same game again with the same names and rules. The game is saved after every turn. A short press of the power button puts the tablet to sleep. Another press or a tap with the Marker wakes it; fingers do not wake it. After ten minutes without input PaperHub goes to sleep by itself; you set the time in the settings. During placement, the neutral handover page appears first after every interruption.
+"Pause" is possible at any time during a game and is at the top right, in battle at the very top of the right console. "Main menu" in the pause menu leads to the game's own main menu, in every game. The running game or mission stays saved and "Continue" takes you back. If you start a new game there instead, the game asks before replacing the unfinished one. "Restart" in the pause menu starts the same game again with the same names and rules. The game is saved after every turn. A short press of the power button puts the tablet to sleep. Another press or a tap with the Marker wakes it; fingers do not wake it. After ten minutes without input PaperHub goes to sleep by itself; you set the time in the settings. During placement, the neutral handover page appears first after every interruption.
 
 ## Updating and going back
 

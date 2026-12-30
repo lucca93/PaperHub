@@ -186,8 +186,10 @@ The entry point has `GameModule` as its root. Before the start, the shell sets `
 | Game → shell | `saveFailed` | true while the latest state has not been saved. Pause menu and sleep screen point it out |
 | Game → shell | `pauseRequested()` | open the pause menu |
 | Game → shell | `exitRequested()` | back to the library |
+| Game → shell | `canOpenMainMenu` | optional. true while the game is away from its own main menu |
+| Shell → game | `openMainMenu()` | optional. Called instead of `reveal()`: the game lifts its pause state and shows its main menu |
 
-In the pause menu, the shell shows "Resume", "Restart" and "Back to library". Only the library leads to reMarkable. Pause menu and sleep screen are opaque. If a game throws in `conceal()`, `reveal()` or `restart()`, the shell still completes its work.
+In the pause menu, the shell shows "Resume", "Restart" and "Back to library", and "Main menu" while the game sets `canOpenMainMenu`. A game declares both members itself (`GameModule` does not), so it also runs on a hub without the button. `openMainMenu()` must not lose anything: the main menu offers the running game as "Continue", and starting a new game there instead asks first. Only the library leads to reMarkable. Pause menu and sleep screen are opaque. If a game throws in `conceal()`, `reveal()` or `restart()`, the shell still completes its work.
 
 A module saves by itself via `storage.save`. `summary` appears on the game card and may only contain public information.
 

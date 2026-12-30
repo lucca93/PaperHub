@@ -239,6 +239,13 @@ GameModule {
         shelf = Ablage.bury(shelf, life)        // another life is active now: write nothing of this one into it any more
         leave()
     }
+    // Way back from the pause menu, the life stays saved
+    readonly property bool canOpenMainMenu: page !== "" && page !== "titel"
+    function openMainMenu() {
+        halted = false
+        since = Date.now()          // the time in the pause does not count as playing time
+        toTitle()
+    }
     function toTitle() {
         if (life !== null) { spend(); keep() }
         leave()

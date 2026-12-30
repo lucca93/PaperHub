@@ -22,6 +22,11 @@ Item {
     signal pauseRequested()
     signal exitRequested()
 
+    // Optional, for the button "Zum Hauptmenü" in the pause menu. A game declares both itself:
+    //   readonly property bool canOpenMainMenu     true while it is away from its main menu
+    //   function openMainMenu()                    called instead of reveal(), keeps the running game
+    // They are not declared here, so that such a game also runs on a hub without the button.
+
     function start(resume) {}
     function conceal() {}
     function reveal() {}

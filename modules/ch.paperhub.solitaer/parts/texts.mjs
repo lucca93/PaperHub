@@ -21,6 +21,7 @@ export const failed = "Der Spielstand konnte nicht gesichert werden. Die Partie 
 export const backup = "Der letzte Stand war beschädigt. Der vorherige wurde geladen."
 export const newer = "Spielstand stammt von einer neueren Version", broken = "Spielstand nicht lesbar"
 export const replace = "Mit «Neue Partie» ersetzt du diesen Stand."
+export const replaceOpen = "Angefangene Partie ersetzen?", replaceOpenText = "Die angefangene Partie geht verloren."
 export const summary = (n, moves) => n + " von " + SIZE + " abgelegt · " + moves + (moves === 1 ? " Zug" : " Züge")
 export const guide = [
     ["Ziel", "Baue die " + SUITS + " Familien getrennt nach Zeichen auf. Beginne mit dem Ass und ende mit dem König."],

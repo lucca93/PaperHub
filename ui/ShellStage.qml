@@ -102,6 +102,13 @@ Item {
         if (game) tell("reveal")
         cleaner.clean("page")
     }
+    // Optional part of the game contract, see GameModule. Takes the place of reveal():
+    // the game lifts its pause state itself and shows its own main menu.
+    function openMainMenu() {
+        paused = false
+        if (game) tell("openMainMenu")
+        cleaner.clean("page")
+    }
 
     Component.onCompleted: {
         if (Host.selfTest) return
@@ -150,7 +157,9 @@ Item {
         gameTitle: stage.manifest.title || ""
         saved: !!stage.game && stage.game.storage.exists
         unsaved: stage.unsaved
+        mainMenu: !!stage.game && stage.game.canOpenMainMenu === true
         onContinued: stage.resume()
+        onMainMenuRequested: stage.openMainMenu()
         onLibraryRequested: stage.requestLeave()
         onRestarted: dialog.open({
             title: "Partie neu starten?",

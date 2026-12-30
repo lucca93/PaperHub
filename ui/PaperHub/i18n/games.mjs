@@ -1,5 +1,7 @@
 // English game text. Keys are the original German display strings.
 export const messages = {
+    "Angefangene Partie ersetzen?": "Replace the game in progress?",
+    "Die angefangene Partie geht verloren.": "The game in progress will be lost.",
     "Zahlenrätsel": "Number puzzle",
     "Löse Sudoku in drei Schwierigkeitsstufen. Schreibe Ziffern in die Felder oder nutze die Ziffernleiste.": "Solve Sudoku in three difficulty levels. Write digits in the cells or use the number pad.",
     "LANDMARKEN": "LANDMARKS",

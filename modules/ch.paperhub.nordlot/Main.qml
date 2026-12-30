@@ -17,6 +17,8 @@ GameModule {
     property bool cleaning: false
     property bool rulesOpen: false
     property string resumable           // summary of an open game that the set-up offers
+    property bool aside: false          // it was put aside through the pause menu: replacing it needs a confirmation
+    property string unwritten           // the game put aside, only while it could not be saved
     property int turns: 0               // turn changes since the last cleanup in battle
     readonly property int cleanEvery: 8
     readonly property string phase: view.phase
@@ -74,6 +76,19 @@ GameModule {
             first: raw.first === 0 || raw.first === 1 ? raw.first : -1
         }
     }
+    // Way back from the pause menu: the set-up offers the game as "Continue"
+    readonly property bool canOpenMainMenu: phase !== "leer" || rulesOpen
+    function openMainMenu() {
+        rulesOpen = false
+        if (phase === "leer") return
+        const open = phase !== "ende"
+        retrySave()
+        const text = open && saveFailed ? session.serialize() : ""
+        const line = text !== "" ? session.summary() : ""
+        setUp()
+        if (text !== "") { unwritten = text; resumable = line }
+        aside = resumable !== ""
+    }
     // loads the saved state and shows its page
     function continueGame() {
         const saved = storage.load()
@@ -115,7 +130,17 @@ GameModule {
         return found === "leer" || found === "ende" ? "" : probe.summary()
     }
     function takeUp() {
-        continueGame()
+        aside = false
+        if (unwritten === "") continueGame()
+        else {      // the storage holds an older state than the game put aside
+            session.restore(unwritten)
+            unwritten = ""
+            resumable = ""
+            message = ""
+            refresh()
+            keep()
+            if (phase === "reinigung") cleanSecret()
+        }
         cleaner.clean("page")
         Input.hold(500)
     }
@@ -171,9 +196,19 @@ GameModule {
         resumable = saveFailed ? "" : openSummary()
     }
     function begin(wish) {
+        if (!aside || resumable === "") { startGame(wish); return }
+        dialog.open({ title: "Angefangene Partie ersetzen?", text: "Die angefangene Partie geht verloren.",
+                      actions: [{ id: "nein", label: "Zurück" }, { id: "ja", label: "Neue Partie", kind: "danger" }] }, choice => {
+            Input.hold(500)
+            if (choice === "ja") startGame(wish)
+        })
+    }
+    function startGame(wish) {
         if (!proceed(session.newGame(wish))) return
         options = wish
         resumable = ""
+        aside = false
+        unwritten = ""
         storage.storeSettings(wish)
         cleaner.clean("page")
         Input.hold(500)

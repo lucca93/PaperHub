@@ -101,6 +101,14 @@ GameModule {
         retry()
     }
     function reveal() { paused=false; retry(); arm(); Input.hold(500) }
+    // Way back from the pause menu: the home page offers the game as "Continue"
+    readonly property bool canOpenMainMenu: !locked && page!=="home"
+    function openMainMenu() {
+        paused=false
+        retry()
+        draft=-1
+        show("home",[])
+    }
     function restart() {
         paused=false
         if (locked) return

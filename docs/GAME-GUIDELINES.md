@@ -39,6 +39,7 @@ For AI coding sessions that build or change a game. Read it completely before th
 4. Fully playable with the finger **and** fully playable with the Marker (section 6).
 5. Automatic saving after every turn, continuing after pause, sleep and crash (section 9).
 6. During a game, "Pause" (`pauseRequested()`) is reachable on every page. The first and the last page show "Back to library" (`exitRequested()`).
+   - From the pause menu the player also reaches the game's main menu (`canOpenMainMenu`, `openMainMenu()`, see ARCHITECTURE.md). Nobody is held in a running game or mission. Add the game to `tests/qml/tst_mainmenu.qml`.
 7. A short overview of the rules in the game, an ending with a comprehensible result, a rematch.
 8. Tests (section 13) and `docs/<GAME>.md` with flow, rules and structure. Test status in `docs/TEST-STATUS.md`.
 

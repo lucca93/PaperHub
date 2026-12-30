@@ -24,6 +24,7 @@ GameModule {
     property string feedback: ""
     property var match: null
     property var openMatch: null            // open save that the main menu offers with "Continue"
+    property bool parked: false             // it was put aside through the pause menu: replacing it needs a confirmation
     readonly property int cleanEvery: 12    // clean every this many moves
     property var book:({schema: 1, name: "Person 1", level: 0, rounds: [0,0,0], wins: [0,0,0], ranks: [[],[],[]], last: ""})
     property int level: 0
@@ -81,6 +82,26 @@ GameModule {
         feedback = ""
         if (match.outcome) { keep(); go("result") } else go("board")
         openMatch = null
+        parked = false
+    }
+    // Way back from the pause menu: the main menu offers the game as "Continue"
+    readonly property bool canOpenMainMenu: page !== "menu"
+    function openMainMenu() {
+        if (match && !match.outcome) {
+            openMatch = match
+            parked = true
+        }
+        marking = false
+        feedback = ""
+        go("menu")
+    }
+    function newGame() {
+        if (!parked || !openMatch) { restart(); return }
+        dialog.open({title:"Angefangene Partie ersetzen?", text:"Die angefangene Partie geht verloren.", actions:[
+            {id:"back", label:"Zurück"}, {id:"new", label:"Neue Partie", kind:"danger"}]}, answer => {
+            Input.hold(500)
+            if (answer === "new") restart()
+        })
     }
     function storeBook() {
         if (!lockedBook) dirtyBook = !storage.storeSettings(book)
@@ -88,6 +109,7 @@ GameModule {
     function restart() {
         match = Rules.fresh(level, person, Math.floor(Math.random() * 4294967296))
         openMatch = null
+        parked = false
         marking = false
         feedback = "Das erste Feld ist sicher."
         book = Object.assign({}, book, {name:person, level:level, design:design})
@@ -242,7 +264,7 @@ GameModule {
                     }
                 }
             }
-            Button { anchors.bottom:parent.bottom; height:150; textSize:46; text:"Partie beginnen"; kind:"primary"; onClicked:game.restart() }
+            Button { anchors.bottom:parent.bottom; height:150; textSize:46; text:"Partie beginnen"; kind:"primary"; onClicked:game.newGame() }
         }
     }
     component Choices: Row {

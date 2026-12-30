@@ -167,6 +167,12 @@ GameModule {
         cleaner.clean("page")
         Input.hold(500)
     }
+    // Way back from the pause menu, the game stays on the table
+    readonly property bool canOpenMainMenu: page !== "tisch" || sheet !== ""
+    function openMainMenu() {
+        halted = false
+        toTable()
+    }
     function toTable() {
         cancelJob()
         if (saveFailed) store()

@@ -11,6 +11,7 @@ GameModule {
     property bool playing: false        // false = opponent selection
     property var match: null
     property var waiting: null          // open game, offered as "Continue" on the opponent selection
+    property bool parked: false         // it was put aside through the pause menu: replacing it needs a confirmation
     property var view: null             // view of the game, set before the game page appears
     property var options: readOptions({})
     property bool optionsFailed: false  // settings could not be written, is retried
@@ -106,6 +107,7 @@ GameModule {
     function enter(restored) {
         match = restored
         waiting = null
+        parked = false
         refresh()
         speech = view.over ? closing() : Zoo.line(view.opponent, "hello", view.count)
         playing = true
@@ -140,6 +142,7 @@ GameModule {
         cancelJob()
         match = Rules.createMatch({ opponent: opponent, side: side < 0 ? Math.floor(Math.random() * 2) : side })
         waiting = null
+        parked = false
         backup = false
         reading = false
         clearMarks()
@@ -152,9 +155,28 @@ GameModule {
         Input.hold(500)     // a double tap does not hit the next page
     }
     function choose(opponent, side) {
+        if (!parked || !waiting) { take(opponent, side); return }
+        dialog.open({ title: "Angefangene Partie ersetzen?", text: "Die angefangene Partie geht verloren.",
+                      actions: [{ id: "nein", label: "Zurück" }, { id: "ja", label: "Neue Partie", kind: "danger" }] }, choice => {
+            Input.hold(500)
+            if (choice === "ja") take(opponent, side)
+        })
+    }
+    function take(opponent, side) {
         options = Object.assign({}, options, { opponent: opponent, side: side })
         storeOptions()
         begin(opponent, side)
+    }
+    // Way back from the pause menu: the opponent selection offers the game as "Continue"
+    readonly property bool canOpenMainMenu: playing || reading
+    function openMainMenu() {
+        halted = false
+        reading = false
+        if (!playing) return
+        const open = view.over ? null : match
+        leaveMatch()
+        waiting = open
+        parked = open !== null
     }
     function leaveMatch() {
         cancelJob()

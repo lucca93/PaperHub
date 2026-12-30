@@ -8,7 +8,9 @@ Rectangle {
     property string gameTitle
     property bool saved: false      // there is a saved state
     property bool unsaved: false    // the latest state could not be saved
+    property bool mainMenu: false   // the game is away from its own main menu and offers the way back
     signal continued()
+    signal mainMenuRequested()
     signal restarted()
     signal libraryRequested()
     color: Theme.paper
@@ -37,6 +39,7 @@ Rectangle {
         }
         Item { width: 1; height: 1 }
         ActionButton { objectName: "pause.continue"; width: parent.width; height: 150; text: "Weiterspielen"; textSize: 46; onClicked: menu.continued() }
+        ActionButton { objectName: "pause.menu"; visible: menu.mainMenu; width: parent.width; kind: "secondary"; text: "Zum Hauptmenü"; onClicked: menu.mainMenuRequested() }
         ActionButton { objectName: "pause.restart"; width: parent.width; kind: "secondary"; text: "Neu starten"; onClicked: menu.restarted() }
         ActionButton { objectName: "pause.leave"; width: parent.width; kind: "secondary"; text: "Zur Spielebibliothek"; onClicked: menu.libraryRequested() }
     }

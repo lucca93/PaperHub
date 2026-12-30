@@ -14,6 +14,7 @@ GameModule {
     property var match: null
     property var previous: null
     property var pending: null      // open game that the main menu offers as "Continue"
+    property bool parked: false     // it was put aside through the pause menu: replacing it needs a confirmation
     readonly property int cleanEvery: 8     // moves between two cleanings during the game
     property int selected: -1
     property string statusLine: T.choose
@@ -63,6 +64,7 @@ GameModule {
         match = pending.current
         previous = pending.previous
         pending = null
+        parked = false
         show("play")
     }
     function keep() {
@@ -81,8 +83,26 @@ GameModule {
         } else exitRequested()
         Input.hold(500)
     }
+    // Way back from the pause menu: the main menu offers the game as "Continue"
+    readonly property bool canOpenMainMenu: page !== "menu"
+    function openMainMenu() {
+        if (match && !finished) {
+            pending = {current: match, previous: previous}
+            parked = true
+        }
+        selected = -1
+        statusLine = T.choose
+        show("menu")
+    }
+    function newGame() {
+        if (!parked || !pending) { deal(); return }
+        dialog.open({title: T.replaceOpen, text: T.replaceOpenText, actions: [
+            {id: "back", label: T.back, kind: "primary"}, {id: "new", label: T.newGame, kind: "danger"}
+        ]}, choice => { Input.hold(500); if (choice === "new") deal() })
+    }
     function deal(seed) {
         pending = null
+        parked = false
         finished = false
         match = R.fresh(seed === undefined ? Math.floor(Math.random() * 4294967296) : seed)
         previous = null
@@ -204,7 +224,7 @@ GameModule {
                     height: beside ? Theme.touch : 150; textSize: beside ? 38 : 46
                     kind: beside ? "secondary" : "primary"
                     text: game.page === "result" ? T.again : T.newGame
-                    onClicked: game.deal()
+                    onClicked: game.newGame()
                 }
                 ActionButton {
                     objectName: game.page === "result" ? "menu" : "rules"

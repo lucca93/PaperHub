@@ -121,6 +121,15 @@ GameModule {
 
     // --- Start page ---
 
+    // Way back from the pause menu. Duel and battle stay saved, conceal() has already secured them.
+    readonly property bool canOpenMainMenu: started && (area !== "start" || guiding || reading || configuring)
+    function openMainMenu() {
+        guiding = false
+        reading = false
+        configuring = false
+        goHome()
+    }
+
     function goHome() {
         endShow()
         area = "start"

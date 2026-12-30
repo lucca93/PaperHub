@@ -28,6 +28,7 @@ GameModule {
     property var feedbackFields: ({})
     property var match: null
     property var openMatch: null
+    property bool parked: false     // the open puzzle was put aside through the pause menu: replacing it needs a confirmation
     property var clues: []
     property int level: 0
     property int selected: -1
@@ -93,6 +94,7 @@ GameModule {
     function setMatch(next) {
         match = next
         openMatch = null
+        parked = false
         clues = Rules.cluesFor(next.level, next.seed)
         selected = -1
         feedback = "guide"
@@ -124,6 +126,28 @@ GameModule {
         let seed = Math.floor(Math.random() * 4294967296)
         if (previous && seed === previous.seed) seed = (seed + 1) >>> 0
         startPuzzle(toLevel, seed)
+    }
+
+    // Way back from the pause menu: the main menu offers the puzzle as "Continue"
+    readonly property bool canOpenMainMenu: page !== "menu"
+    function openMainMenu() {
+        if (match && !Rules.solved(match.cells)) {
+            openMatch = match
+            parked = true
+        }
+        go("menu")
+    }
+
+    function newPuzzle() {
+        if (!parked || !openMatch) { anotherPuzzle(level); return }
+        const wanted = level
+        dialog.open({title: "Angefangene Partie ersetzen?", text: "Die angefangene Partie geht verloren.", actions: [
+            {id: "back", label: "Zurück", kind: "primary"},
+            {id: "new", label: "Neue Partie", kind: "danger"}
+        ]}, answer => {
+            Input.hold(500)
+            if (answer === "new") anotherPuzzle(wanted)
+        })
     }
 
     function restart() {
@@ -347,8 +371,8 @@ GameModule {
                 objectName: "setup.begin"
                 anchors.bottom: parent.bottom
                 text: "Partie beginnen"
-                // The library has already confirmed replacing a running save.
-                onClicked: game.anotherPuzzle(game.level)
+                // The library has already confirmed replacing a running save, newPuzzle() asks after the pause menu.
+                onClicked: game.newPuzzle()
             }
         }
     }
