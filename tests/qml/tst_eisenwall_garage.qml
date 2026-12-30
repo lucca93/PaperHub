@@ -38,6 +38,7 @@ Item {
 
         function init() {
             failOnWarning(/.*/)
+            Prefs.language = "de"
             Input.holds = []
             stage.actions = []
             stage.ways = []
@@ -206,6 +207,25 @@ Item {
             each(page, item => verify(!(item.shape === "stufe" && item.count > 0), "Stufe bei den Ausstattungen"))
             press(page, "sheet.teile")
             verify(remarks(page).some(item => /^Passende Kaliber: /.test(item.modelData.text)))
+        }
+
+        function test_english_workshop_navigation_and_loadouts() {
+            Prefs.language = "en"
+            const garage = open(garages, middle(), { uid: 1 })
+            const labels = []
+            each(seek(garage, "workshop"), item => {
+                if (item.contentWidth !== undefined) labels.push(item.text)
+            })
+            verify(labels.includes("Workshop"))
+            look(garage, "English garage")
+            press(garage, "workshop")
+            compare(stage.ways[0][0], "werkstatt")
+            garage.visible = false
+
+            const workshop = open(workshops, stage.profile, stage.ways[0][1])
+            press(workshop, "sheet.sets")
+            compare(seek(workshop, "detail.note").text, "Tap an empty slot to save your current loadout.")
+            look(workshop, "English loadouts")
         }
 
         function test_workshop_places() {

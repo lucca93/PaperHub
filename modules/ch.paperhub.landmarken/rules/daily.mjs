@@ -11,6 +11,8 @@ import { tableOf } from "./chronicle.mjs"
 const FIRST_YEAR = 2026, LAST_YEAR = 2099
 const WEEKDAYS = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"]
 const MONTHS = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"]
+const ENGLISH_WEEKDAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+const ENGLISH_MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 
 // ---- Calendar ----
 
@@ -45,10 +47,12 @@ function numberOf(date) {
 export function weekdayOf(key) { return (numberOf(partsOf(key)) + 3) % 7 }
 
 // "Monday, 28 December 2026"
-export function dayTitle(key) {
+export function dayTitle(key, english = false, showYear = true) {
     if (!isDay(key)) return ""
     const date = partsOf(key)
-    return WEEKDAYS[weekdayOf(key)] + ", " + date.day + ". " + MONTHS[date.month - 1] + " " + date.year
+    const weekday = (english ? ENGLISH_WEEKDAYS : WEEKDAYS)[weekdayOf(key)]
+    const month = (english ? ENGLISH_MONTHS : MONTHS)[date.month - 1]
+    return weekday + ", " + date.day + (english ? " " : ". ") + month + (showYear ? " " + date.year : "")
 }
 
 // all days of the month that key belongs to: [{ key, day, weekday }], weekday 0 is Monday
@@ -63,7 +67,11 @@ export function monthOf(key) {
 }
 
 // "December 2026"
-export function monthTitle(key) { return isDay(key) ? MONTHS[partsOf(key).month - 1] + " " + partsOf(key).year : "" }
+export function monthTitle(key, english = false) {
+    if (!isDay(key)) return ""
+    const date = partsOf(key)
+    return (english ? ENGLISH_MONTHS : MONTHS)[date.month - 1] + " " + date.year
+}
 
 // first day of the month before (by -1) or after (by 1), null outside the limits
 export function monthBeside(key, by) {

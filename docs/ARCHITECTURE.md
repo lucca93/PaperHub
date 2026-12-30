@@ -152,7 +152,9 @@ The language selection is under "Settings" in the game library. `Prefs` stores t
 
 The English texts are in `ui/PaperHub/i18n/`. For `Label` and `Text`, the display site calls `I18n.tr(text)`. The shared action buttons and dialogs translate their captions when drawing. Game rules, modules and saved games continue to use their existing identifiers and German source strings.
 
-## Contract for game modules (interface 1.4)
+Since interface 1.5, `I18n.format(source, values)` selects the translation of a numbered template before inserting display values. Translate individual game terms before passing them in and use `I18n.playerName()` for names with default placeholders. Existing summaries stored as German text are still translated by `I18n.tr()` when displayed.
+
+## Contract for game modules (interface 1.5)
 
 A module is a folder with `manifest.json`, `SHA256SUMS` and its own files. The folder name is the ID.
 

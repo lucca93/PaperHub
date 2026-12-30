@@ -1,5 +1,5 @@
 import QtQuick
-import PaperHub 1.0
+import PaperHub 1.5
 import PaperHub.Host 1.0
 import "rules/spiel.mjs" as Spiel
 import "rules/ablage.mjs" as Ablage
@@ -37,7 +37,7 @@ GameModule {
     readonly property var flaps: ({
         basis: ["basis", "charakter", "ausruestung", "werkstatt", "karte", "journal"], tour: ["tour", "charakter", "ausruestung", "werkstatt", "journal"]
     })
-    readonly property var flapNames: ({ basis: "Basis", charakter: "Charakter", ausruestung: "Ausrüstung", werkstatt: "Werkstatt", karte: "Karte", journal: "Journal", tour: "Weg" })
+    readonly property var flapNames: ({ basis: "Basis", charakter: "Charakter", ausruestung: "Ausrüstung", werkstatt: "Werkstatt", karte: "Weltkarte", journal: "Journal", tour: "Weg" })
     readonly property string place: life === null ? "titel" : Spiel.placeOf(life)
     readonly property var tabs: {
         if (life === null || !flaps[place]) return null

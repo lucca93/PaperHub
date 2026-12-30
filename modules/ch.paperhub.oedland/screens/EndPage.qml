@@ -17,7 +17,17 @@ Frame {
     readonly property bool dead: life !== null && Play.isOver(life)
     readonly property var view: life && !dead ? Quests.endingView(life) : null
     readonly property var stats: life ? Feats.statsView(life) : null
-    readonly property var pages: view ? Read.leaves(view.text, 80, 14).concat(Read.leaves(view.deeds.concat([view.close]), 80, 14)) : dead ? [["Es war kein grosser Moment. Ein Schritt zu viel, ein Schuss zu wenig, und dann sehr viel Himmel.", Play.lifeText(life), "Auf «Unerbittlich» bleibt es dabei. Der Name kommt ins Gedenkbuch, der Platz im Dienstbuch wird frei."]] : [[]]
+    readonly property var pages: {
+        const localize = text => I18n.tr(text)
+        if (view) return Read.leaves(view.text.map(localize), 80, 14)
+            .concat(Read.leaves(view.deeds.concat([view.close]).map(localize), 80, 14))
+        if (dead) return [[
+            localize("Es war kein grosser Moment. Ein Schritt zu viel, ein Schuss zu wenig, und dann sehr viel Himmel."),
+            localize(Play.lifeText(life)),
+            localize("Auf «Unerbittlich» bleibt es dabei. Der Name kommt ins Gedenkbuch, der Platz im Dienstbuch wird frei.")
+        ]]
+        return [[]]
+    }
     readonly property bool sum: leaf >= pages.length            // last page: the life in numbers
     readonly property var facts: {
         if (!stats) return []
@@ -39,7 +49,7 @@ Frame {
         width: 1524; height: 720; color: Look.C.dim; border.width: 4; border.color: Look.C.ink
         Image { anchors.fill: parent; anchors.margins: 4; source: page.dead ? Look.art("szenen/tod.png") : page.view ? Look.art("szenen/" + page.view.scene + ".png") : ""; fillMode: Image.PreserveAspectCrop }
     }
-    Txt { visible: !page.sum; x: 60; y: 772; width: 1404; role: "story"; text: I18n.tr(Read.joined(page.pages[Math.min(page.leaf, page.pages.length - 1)])) }
+    Txt { visible: !page.sum; x: 60; y: 772; width: 1404; role: "story"; text: Read.joined(page.pages[Math.min(page.leaf, page.pages.length - 1)]) }
 
     Item {
         visible: page.sum

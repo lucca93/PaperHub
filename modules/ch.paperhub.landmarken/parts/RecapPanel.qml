@@ -12,7 +12,7 @@ Item {
     property int seat: 0                // player whose contracts are shown
     signal closed()
 
-    readonly property var lines: Texts.fitLines(match.log.slice(-match.players.length).map(entry => { const one = Texts.recapOf(match, entry); return [one.text, one.brief, one.deed] }), 58, event.id ? 10 : 13)
+    readonly property var lines: Texts.fitLines(match.log.slice(-match.players.length).map(entry => { const one = Texts.recapOf(match, entry); return [one.text, one.brief, one.deed] }), 58, event.id ? 10 : 13, line => I18n.tr(line))
     readonly property var orders: Engine.progress(match, seat).filter(order => !order.done)
     readonly property var event: Events.eventById(match.nextEvent || match.event)
     readonly property int most: 7

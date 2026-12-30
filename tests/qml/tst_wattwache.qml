@@ -1,6 +1,6 @@
 import QtQuick
 import QtTest
-import PaperHub 1.3
+import PaperHub 1.4
 import PaperHub.Host 1.0
 import "../../modules/ch.paperhub.wattwache/rules/game.mjs" as Rules
 
@@ -15,7 +15,7 @@ Item {
             landscape:false,ok:true,problem:"",entry:base+"Main.qml",preview:base+"art/watt.svg"}]
         function cleanup() { problems = [] }
         function pressLabel(label) {
-            const item = texts(stage).find(t => plain(t.text) === label && t.visible)
+            const item = texts(stage).find(t => plain(t.text) === I18n.tr(label) && t.visible)
             verify(!!item,label)
             mouseClick(item)
             settle()
@@ -260,7 +260,9 @@ Item {
                 if (box.x < 0 || box.y < 0 || box.x + box.width > stage.width || box.y + box.height > stage.height) report("Tippfläche " + item.parent.objectName + " ragt über den Rand")
             })
         }
-        function test_layout() {
+        function test_layout_data() { return [{tag:"de",language:"de"}, {tag:"en",language:"en"}] }
+        function test_layout(data) {
+            Prefs.language = data.language
             const broad = "WWWWWWWWWWWWWW", st = Modules.storage(gid)
             const ranks = [0,1,2].map(level => Array.from({length:10}, (_, i) => ({name:broad, moves:900000 + i})))
             st.storeSettings({schema:1, name:broad, level:0, rounds:[999999,999999,999999], wins:[999999,999999,999999], ranks:ranks, last:""})
@@ -272,6 +274,12 @@ Item {
             tap("header.back")
             pressLabel("Neue Partie"); pressLabel("Sandbank"); look("Einrichtung")
             pressLabel("Partie beginnen"); look("Partie")
+            if (data.language === "en") {
+                verify(says("The first square is safe"))
+                pressLabel("Boje setzen"); tap("tile.1"); look("One buoy")
+                compare(textOf("board.buoys"),"1 buoy")
+                pressLabel("Erkunden")
+            }
             pressLabel("Spielregeln"); look("Spielregeln aus der Partie"); tap("header.back")
             const s = solved(2,broad,47)
             s.moves = 999999

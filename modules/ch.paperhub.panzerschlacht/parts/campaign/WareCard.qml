@@ -152,7 +152,7 @@ Rectangle {
         x: 74; y: price.y; width: (card.it.owned === "" ? parent.width - 14 : owned.x - 46) - x; height: 54
         font.pixelSize: 28
         font.variableAxes: ({ wght: 650, wdth: card.it.owned === "" ? 80 : 74 })
-        text: I18n.tr((card.it.owned === "" ? card.it.lock : card.it.lock.replace("Gibt es nur als Belohnung.", "Nur Belohnung")).replace(/\.$/, ""))
+        text: I18n.tr(card.it.owned === "" ? card.it.lock : card.it.lock.replace("Gibt es nur als Belohnung.", "Nur Belohnung")).replace(/\.$/, "")
     }
 
     // All signs and lines of the card

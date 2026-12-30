@@ -79,7 +79,7 @@ Item {
             // raise the rarity
             Column {
                 visible: box.work === "seltenheit" && box.view !== null; width: parent.width; spacing: 14
-                Row { visible: box.view !== null && box.view.refine.to !== null; spacing: 24; Rarity { level: box.view && box.view.refine.from ? box.view.refine.from.id : 0; size: 46 } Txt { height: 50; verticalAlignment: Text.AlignVCenter; role: "strong"; text: "wird"; wrapMode: Text.NoWrap } Rarity { level: box.view && box.view.refine.to ? box.view.refine.to.id : 0; size: 46 } }
+                Row { visible: box.view !== null && box.view.refine.to !== null; spacing: 24; Rarity { level: box.view && box.view.refine.from ? box.view.refine.from.id : 0; size: 46 } Txt { height: 50; verticalAlignment: Text.AlignVCenter; role: "strong"; text: I18n.tr("wird"); wrapMode: Text.NoWrap } Rarity { level: box.view && box.view.refine.to ? box.view.refine.to.id : 0; size: 46 } }
                 Txt { visible: text !== ""; width: parent.width; text: I18n.tr(box.view ? box.view.refine.text : "") }
                 Txt { visible: box.view !== null && box.view.refine.to === null; width: parent.width; color: Look.C.soft; text: I18n.tr(box.view ? box.view.refine.reason : "") }
                 Txt { visible: box.view !== null && box.view.refine.legends.length > 0; width: parent.width; size: 29; color: Look.C.tone; text: I18n.tr(box.view ? "Mögliche Eigenheiten: " + box.view.refine.legends.map(one => "«" + one.name + "»").join(", ") : ""); maximumLineCount: 4; elide: Text.ElideRight }

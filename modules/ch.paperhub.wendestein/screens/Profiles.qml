@@ -12,7 +12,7 @@ Item {
     readonly property int count:9
     readonly property var people:app.book.people.slice().reverse()
     readonly property int pages:Math.ceil(people.length/count)
-    Label { x:60; y:286; role:"heading"; text:I18n.tr(T.select(app.seat)+"   ·   "+Theme.unbroken(app.options.names[app.seat])) }
+    Label { x:60; y:286; role:"heading"; text:I18n.playerName(T.select(app.seat))+"   ·   "+Theme.unbroken(I18n.playerName(app.options.names[app.seat])) }
     Label { x:60; y:378; text:I18n.tr(T.profileChoice) }
     Column {
         x:60; y:482; spacing:24

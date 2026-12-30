@@ -31,6 +31,7 @@ Item {
         // As in ShellCase, but allows one message: Qt 6.10 prints it itself when starting every compute thread.
         function init() {
             failOnWarning(/^(?!.*invalid nullptr parameter)/)
+            Prefs.language = "de"
             Modules.reset()
             Modules.list = games
             Power.asleep = false
@@ -563,6 +564,33 @@ Item {
                 verify(list.height <= room.height - 16, one.id + ": " + list.height + " in " + room.height)
                 verify(texts(list).some(text => text.text.replace(/\u00a0/g, " ").startsWith("Du beginnst mit ")))
             }
+            noProblems()
+        }
+
+        function test_englishPresentation() {
+            Prefs.language = "en"
+            enter("card.new")
+            tap("titel.neu")
+            const setup = page("erstellen")
+            compare(textOf("erstellen.angabe", setup), "Nine")
+            for (const one of setup.view.origins) {
+                tap("erstellen.herkunft." + one.id)
+                verify(says("You start with", setup))
+                look("English origin " + one.id)
+            }
+
+            resume(Lagen.rich({ name: "Schrott" }))
+            verify(says("Map", game))
+            game.go("charakter", {})
+            verify(says("Schrott", page("charakter")))
+            look("English character")
+            game.go("staende", {})
+            verify(says("Save", see("staende.sichern.0", page("staende"))))
+            verify(says("Slot 1 is empty", game))
+            look("English save slots")
+            game.go("journal", {})
+            verify(!says("Marit war nicht", page("journal")))
+            look("English journal")
             noProblems()
         }
 

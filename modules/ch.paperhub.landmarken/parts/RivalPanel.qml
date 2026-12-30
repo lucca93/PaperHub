@@ -16,7 +16,9 @@ Item {
     readonly property var player: match.players[seat]
     readonly property var character: player.kind === "computer" ? Characters.characterById(player.character) : null
     readonly property var recap: waiting && last ? Texts.recapOf(match, last) : null
-    readonly property var lines: !visible ? [] : recap ? Texts.reasonLines(match, last.items, seat, 5, 84, 10, [recap.deed]) : Texts.fitLines(Texts.recapsBefore(match).map(one => [one.text, one.brief]), 84, 13)
+    readonly property var lines: !visible ? [] : recap
+        ? Texts.reasonLines(match, last.items, seat, 5, 84, 10, [recap.deed], line => I18n.tr(line))
+        : Texts.fitLines(Texts.recapsBefore(match).map(one => [one.text, one.brief]), 84, 13, line => I18n.tr(line))
 
     // While it is thinking, the status line sits above: portrait and panel then start lower.
     readonly property int drop: waiting ? 0 : 44

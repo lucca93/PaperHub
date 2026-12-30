@@ -11,7 +11,8 @@ SheetFrame {
     id: page
     property var match
     readonly property var scenario: Scenarios.scenarioById(match.setup.scenario)
-    readonly property string occasion: Chronicle.chapterTitle(match.setup.chapter) || (match.setup.day ? "Karte des Tages, " + Daily.dayTitle(match.setup.day) : "")
+    readonly property string occasion: match.setup.chapter ? I18n.tr(Chronicle.chapterTitle(match.setup.chapter))
+        : match.setup.day ? I18n.tr("Karte des Tages") + ", " + Daily.dayTitle(match.setup.day, I18n.isEnglish) : ""
     signal sheetRequested(string name)
     signal tableRequested()
 
@@ -20,8 +21,8 @@ SheetFrame {
     Plate {
         width: 1500; height: 340
         Image { x: 30; y: 26; width: 460; height: 288; source: "../art/schmuck/szenario-" + page.scenario.id + ".png"; sourceSize: Qt.size(460, 288) }
-        Script { x: 530; y: 30; width: 930; height: 70; size: 60; fontSizeMode: Text.HorizontalFit; minimumPixelSize: 38; text: I18n.tr(page.occasion || page.scenario.name) }
-        Label { x: 530; y: 102; width: 930; height: 48; fontSizeMode: Text.HorizontalFit; minimumPixelSize: 28; text: I18n.tr((page.occasion ? page.scenario.name + ", " : "") + "Runde " + page.match.round + " von " + page.match.rounds + ", " + ({ kurz: "kurze", mittel: "mittlere", lang: "lange" })[page.match.setup.length] + " Partie") }
+        Script { x: 530; y: 30; width: 930; height: 70; size: 60; fontSizeMode: Text.HorizontalFit; minimumPixelSize: 38; text: page.occasion || I18n.tr(page.scenario.name) }
+        Label { x: 530; y: 102; width: 930; height: 48; fontSizeMode: Text.HorizontalFit; minimumPixelSize: 28; text: (page.occasion ? I18n.tr(page.scenario.name) + ", " : "") + I18n.tr("Runde " + page.match.round + " von " + page.match.rounds + ", " + ({ kurz: "kurze", mittel: "mittlere", lang: "lange" })[page.match.setup.length] + " Partie") }
         Label { x: 530; y: 156; width: 930; height: 160; wrapMode: Text.WordWrap; verticalAlignment: Text.AlignTop; text: I18n.tr(Pages.tied(Pages.ruleText(page.match.setup) || page.scenario.text)) }
     }
     Flow {

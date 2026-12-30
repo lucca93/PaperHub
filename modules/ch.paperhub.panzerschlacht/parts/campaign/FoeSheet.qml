@@ -1,5 +1,5 @@
 import QtQuick
-import PaperHub 1.4
+import PaperHub 1.5
 import PaperHub.Host 1.0
 import ".."
 import "../ui.mjs" as Ui
@@ -82,7 +82,13 @@ Item {
                 font.pixelSize: 32
                 font.variableAxes: ({ wght: 650, wdth: 80 })
                 color: card.front
-                text: I18n.tr(!card.modelData.alive ? "zerstört" : Math.ceil(card.modelData.hp) + " LP, " + (card.modelData.own ? "du" : Math.round(Math.abs(card.modelData.x - Words.ownOf(sheet.view).x)) + " m"))
+                text: {
+                    if (!card.modelData.alive) return I18n.tr("zerstört")
+                    const hp = Math.ceil(card.modelData.hp)
+                    if (card.modelData.own) return I18n.format("%1 LP, du", [hp])
+                    const metres = Math.round(Math.abs(card.modelData.x - Words.ownOf(sheet.view).x))
+                    return hp + " " + I18n.tr("LP") + ", " + metres + " m"
+                }
             }
             MouseArea { objectName: "tap"; anchors.fill: parent; onClicked: sheet.index = card.modelData.id }
         }
@@ -154,7 +160,7 @@ Item {
             y: marks.y + Math.max(44, marks.height) + 18
             width: 1394
             spacing: 10
-            Body { objectName: "note"; visible: text !== ""; width: parent.width; font.variableAxes: ({ wght: 650, wdth: 85 }); text: Words.noteOf(sheet.tank) }
+            Body { objectName: "note"; visible: text !== ""; width: parent.width; font.variableAxes: ({ wght: 650, wdth: 85 }); text: I18n.tr(Words.noteOf(sheet.tank)) }
             Section { visible: weak.visible; topPadding: 6; text: "Schwachstelle" }
             Rectangle {
                 id: weak
@@ -165,7 +171,7 @@ Item {
                 border.color: Style.C.ink
                 border.width: 4
                 Sign { x: 18; anchors.verticalCenter: parent.verticalCenter; width: 48; height: 48; name: "aim" }
-                Body { id: weakText; objectName: "weakness.text"; x: 86; y: 14; width: parent.width - 106; font.variableAxes: ({ wght: 700, wdth: 85 }); text: Words.weaknessOf(sheet.tank) }
+                Body { id: weakText; objectName: "weakness.text"; x: 86; y: 14; width: parent.width - 106; font.variableAxes: ({ wght: 700, wdth: 85 }); text: I18n.tr(Words.weaknessOf(sheet.tank)) }
             }
             Repeater {
                 model: sheet.tank.boss !== null && sheet.tank.alive ? sheet.tank.boss.rules : []
@@ -173,12 +179,12 @@ Item {
                     required property var modelData
                     width: 1394; height: Math.max(48, ruleText.height)
                     Badge { id: gate; tone: parent.modelData.open ? "oliv" : "rost"; sign: parent.modelData.open ? "check" : "lock"; text: parent.modelData.open ? "jetzt offen" : "Schutz wirkt" }
-                    Body { id: ruleText; x: 250; width: parent.width - x; y: 2; text: parent.modelData.text }
+                    Body { id: ruleText; x: 250; width: parent.width - x; y: 2; text: I18n.tr(parent.modelData.text) }
                 }
             }
-            Body { visible: sheet.tank.boss !== null && sheet.tank.alive && sheet.tank.boss.text !== ""; width: parent.width; font.variableAxes: ({ wght: 700, wdth: 85 }); text: sheet.tank.boss ? sheet.tank.boss.text : "" }
+            Body { visible: sheet.tank.boss !== null && sheet.tank.alive && sheet.tank.boss.text !== ""; width: parent.width; font.variableAxes: ({ wght: 700, wdth: 85 }); text: I18n.tr(sheet.tank.boss ? sheet.tank.boss.text : "") }
             Section { visible: intent.visible; topPadding: 6; text: "Absicht" }
-            Body { id: intent; objectName: "intent"; visible: sheet.foe && sheet.tank.alive; width: parent.width; text: Words.intentOf(sheet.view, sheet.tank.id).join(" ") }
+            Body { id: intent; objectName: "intent"; visible: sheet.foe && sheet.tank.alive; width: parent.width; text: Words.intentOf(sheet.view, sheet.tank.id).map(line => I18n.tr(line)).join(" ") }
             Section { visible: cargo.visible; topPadding: 6; text: "An Bord" }
             Flow {
                 id: cargo
@@ -193,7 +199,7 @@ Item {
                         spacing: 6
                         height: 60
                         Image { width: 56; height: 56; anchors.verticalCenter: parent.verticalCenter; source: Qt.resolvedUrl("../../art/campaign/shell-" + parent.modelData + ".svg"); sourceSize: Qt.size(48, 48) }
-                        Label { anchors.verticalCenter: parent.verticalCenter; font.pixelSize: 32; font.variableAxes: ({ wght: 600, wdth: 78 }); text: I18n.tr(Ui.shortAmmo(parent.modelData) + (sheet.tank.stock[parent.modelData] < 0 ? "" : " \u00D7 " + sheet.tank.stock[parent.modelData])) }
+                        Label { anchors.verticalCenter: parent.verticalCenter; font.pixelSize: 32; font.variableAxes: ({ wght: 600, wdth: 78 }); text: I18n.tr(Ui.shortAmmo(parent.modelData)) + (sheet.tank.stock[parent.modelData] < 0 ? "" : " × " + sheet.tank.stock[parent.modelData]) }
                     }
                 }
                 Row {
@@ -201,7 +207,7 @@ Item {
                     spacing: 6
                     height: 60
                     Image { width: 56; height: 56; anchors.verticalCenter: parent.verticalCenter; source: Qt.resolvedUrl("../../art/campaign/slot-neben.svg"); sourceSize: Qt.size(56, 56) }
-                    Label { anchors.verticalCenter: parent.verticalCenter; font.pixelSize: 32; font.variableAxes: ({ wght: 600, wdth: 78 }); text: I18n.tr(sheet.tank.weapon ? sheet.tank.weapon.name + " \u00D7 " + sheet.tank.weapon.left : "") }
+                    Label { anchors.verticalCenter: parent.verticalCenter; font.pixelSize: 32; font.variableAxes: ({ wght: 600, wdth: 78 }); text: sheet.tank.weapon ? I18n.tr(sheet.tank.weapon.name) + " × " + sheet.tank.weapon.left : "" }
                 }
             }
         }

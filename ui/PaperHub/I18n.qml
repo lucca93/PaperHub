@@ -14,6 +14,11 @@ QtObject {
         return English.translate(value)
     }
 
+    // Values are already display-ready. Keep names and punctuation as supplied.
+    function format(source, values) {
+        return English.format(source, values, isEnglish)
+    }
+
     function playerName(name) {
         return isEnglish ? English.playerName(name) : name
     }

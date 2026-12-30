@@ -52,7 +52,12 @@ Column {
                     minimumPixelSize: 28
                     font.variableAxes: ({ wght: 650, wdth: 74 })
                     // Side by side there is only room for the short name, the picture shows the projectile
-                    text: I18n.tr((!thing.alone ? thing.modelData.name.replace(/-?geschoss$/i, "") : thing.modelData.name) + (thing.modelData.note === "" ? "" : ", " + thing.modelData.note.charAt(0).toLowerCase() + thing.modelData.note.slice(1)))
+                    text: {
+                        const sourceName = thing.modelData.name
+                        const name = I18n.isEnglish ? I18n.tr(sourceName) : thing.alone ? sourceName : sourceName.replace(/-?geschoss$/i, "")
+                        const note = I18n.tr(thing.modelData.note)
+                        return note === "" ? name : name + ", " + note.charAt(0).toLowerCase() + note.slice(1)
+                    }
                 }
             }
         }

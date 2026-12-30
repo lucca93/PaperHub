@@ -1,5 +1,5 @@
 import QtQuick
-import PaperHub 1.4
+import PaperHub 1.5
 import "style.mjs" as Style
 
 // Details on the chosen figure of the situation picture. Without a choice: the situation in words.
@@ -37,7 +37,7 @@ Plate {
             width: parent.width
             sign: "info"
             size: 32; strength: 700
-            text: "Tippe oben auf einen Namen, um mehr zu erfahren."
+            text: I18n.tr("Tippe oben auf einen Namen, um mehr zu erfahren.")
         }
 
         // --- Opponents ---
@@ -55,7 +55,8 @@ Plate {
             wrapMode: Text.WordWrap
             font.pixelSize: 32
             font.variableAxes: ({ wght: 750, wdth: 82 })
-            text: I18n.tr(plate.foe ? plate.foe.title + (plate.foe.boss ? "" : ", fährt " + plate.foe.vehicle) : "")
+            text: !plate.foe ? "" : plate.foe.boss ? I18n.tr(plate.foe.title)
+                : I18n.format("%1, fährt %2", [I18n.tr(plate.foe.title), I18n.tr(plate.foe.vehicle)])
         }
         Label {
             visible: text !== ""
@@ -95,14 +96,14 @@ Plate {
             visible: plate.foe !== null && plate.foe.shells.length > 0
             width: parent.width
             sign: "shell"
-            text: plate.foe ? "Lädt " + plate.foe.shells.map(name => name.replace(/-?geschoss$/i, "")).join(", ") + "." : ""
+            text: plate.foe ? I18n.format("Lädt %1.", [plate.foe.shells.map(name => I18n.isEnglish ? I18n.tr(name) : name.replace(/-?geschoss$/i, "")).join(", ")]) : ""
         }
         GoalRow {
             visible: plate.build && (plate.figure.target || plate.figure.side === 0)
             width: parent.width
             sign: plate.build && plate.figure.side === 0 ? "shield" : "aim"
             size: 32; strength: 700
-            text: plate.build && plate.figure.side === 0 ? "Fällt dieses Bauwerk, ist das Gefecht verloren." : "Dieses Bauwerk musst du zerstören."
+            text: I18n.tr(plate.build && plate.figure.side === 0 ? "Fällt dieses Bauwerk, ist das Gefecht verloren." : "Dieses Bauwerk musst du zerstören.")
         }
     }
 }

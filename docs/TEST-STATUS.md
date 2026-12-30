@@ -213,6 +213,20 @@ On the PC, five rule tests and nine interface cases with Qt 6.10.3 and mocked se
 
 On the PC, 1,055 existing rule tests passed. Qt Quick 6.10.3 with mocked services checked switching between German and English, the game library, the pause menu and the start of all nine games with the same language setting. The catalog tests also cover existing saved-game displays and the placeholders of dynamic texts. All nine modules could be packed. The native build and the test on the Paper Pro are outstanding.
 
+## English localisation and text fitting (PaperHub 1.5.1)
+
+Qt Quick 6.10.3 with mocked services checked English descriptions and categories on all nine library cards, language switching, and starting every game in English. NORDLOT completed all four English layout scenarios with long names. The WASTELAND checks covered all six origins and the early, middle and late views. Additional checks covered the English rules, setup, calendar and results of LANDMARKS, the IRON WALL skill tree with wide names in both languages, the SUMMIT CHESS rules, and the bilingual layouts of Solitaire, Sudoku, Tidal Watch and Turning Stones.
+
+The rule suite ran 1,065 tests. The WASTELAND item-view test that initially failed passed on rerun after the existing text field was restored alongside the data for translated set effects. The catalog regression tests cover old summaries, display-ready placeholders and non-breaking characters. The Windows native tests passed, and the ARM64 build passed the library and symbol checks. The complete 1.5.1 package and all nine module archives passed checksum verification. The Paper Pro display and Marker checks are open.
+
+## English wording review (PaperHub 1.5.2)
+
+Reviewed English navigation labels, workshop actions, rules and status messages in context. The Qt Quick regression test opens the IRON WALL workshop from the English garage and checks the loadout instructions and both layouts. The English library smoke test opened all nine games. The SUMMIT CHESS rules and layout checks and the Solitaire, Sudoku, Tidal Watch and Turning Stones suites passed on the PC. The ARM64 build and checksums of the application and all nine modules were verified. The Paper Pro display check is open.
+
+## English review of the remaining eight games (PaperHub 1.5.3)
+
+The PC review inspected rendered English setup, rules, play and result screens using the game-specific Qt Quick scenarios. Dynamic strings were checked separately in NORDLOT deployment, the LANDMARKS campaign books and chapter setup, WASTELAND research, provisions and expedition screens, and SUMMIT CHESS draw rules. Solitaire uses the same term for the stock on the board and in the rules. Sudoku explains clues and boxes, Tidal Watch names its board themes, and Turning Stones translates the time and series options. The targeted Node tests and Qt Quick scenarios passed. Paper Pro display testing is open.
+
 ## Adjustable screen refresh
 
 Qt Quick 6.10.3 with mocked services checked the four cleaning levels, the input block when a refresh is skipped and the important cleanings when switching games and sleeping. The thorough NORDLOT cleaning is complete even with "Important only" and with interrupted switches. The scheduled LANDMARKS tile cleaning follows the selection. The settings sheet fits in German and English, even with error messages visible. LANDMARKS 1.2.1 could be packed. The effect on response time and afterimages on the Paper Pro is outstanding.

@@ -30,15 +30,27 @@ Rectangle {
     Label { objectName: "rules.count"; x: 480; y: 1984; width: 660; height: 116; horizontalAlignment: Text.AlignHCenter; role: "heading"; text: I18n.tr((page.leaf + 1) + " / " + page.sheets.length) }
     ActionButton { objectName: "rules.next"; x: 1140; y: 1984; width: 420; kind: "secondary"; text: "Nächste Seite"; enabled: page.leaf < page.sheets.length - 1; onClicked: page.turned(1) }
 
-    component Words: Label { width: parent ? parent.width : 0; wrapMode: Text.WordWrap; lineHeight: 1.15 }
-    component Heading: Label { width: parent ? parent.width : 0; role: "heading"; wrapMode: Text.WordWrap }
+    component Words: Label {
+        property string sourceText
+        text: I18n.tr(sourceText)
+        width: parent ? parent.width : 0
+        wrapMode: Text.WordWrap
+        lineHeight: 1.15
+    }
+    component Heading: Label {
+        property string sourceText
+        text: I18n.tr(sourceText)
+        width: parent ? parent.width : 0
+        role: "heading"
+        wrapMode: Text.WordWrap
+    }
     component Entry: Column {
         property string title
         property string text
         width: parent ? parent.width : 0
         spacing: 6
-        Heading { text: parent.title }
-        Words { text: parent.text }
+        Heading { sourceText: parent.title }
+        Words { sourceText: parent.text }
     }
 
     Component {
@@ -46,8 +58,8 @@ Rectangle {
         Column {
             width: 1500
             spacing: 24
-            Heading { text: "Die Figuren" }
-            Words { text: "Weiss beginnt. Ein Punkt zeigt, wohin die Figur ziehen darf, ein roter Ring, wo sie schlagen darf. Eigene Figuren versperren den Weg." }
+            Heading { sourceText: "Die Figuren" }
+            Words { sourceText: "Weiss beginnt. Ein Punkt zeigt, wohin die Figur ziehen darf, ein roter Ring, wo sie schlagen darf. Eigene Figuren versperren den Weg." }
             Grid {
                 columns: 2
                 columnSpacing: 48
@@ -67,8 +79,8 @@ Rectangle {
                         height: 476
                         spacing: 8
                         Diagram { objectName: "diagram." + entry.modelData.piece; anchors.horizontalCenter: parent.horizontalCenter; cells: Diagrams.figure(entry.modelData.piece) }
-                        Heading { horizontalAlignment: Text.AlignHCenter; text: entry.modelData.name }
-                        Words { horizontalAlignment: Text.AlignHCenter; lineHeight: 1; text: entry.modelData.text }
+                        Heading { horizontalAlignment: Text.AlignHCenter; sourceText: entry.modelData.name }
+                        Words { horizontalAlignment: Text.AlignHCenter; lineHeight: 1; sourceText: entry.modelData.text }
                     }
                 }
             }
@@ -84,8 +96,8 @@ Rectangle {
             Column {
                 width: parent.width
                 spacing: 16
-                Heading { text: "Rochade" }
-                Words { text: "Ziehe den König zwei Felder auf einen Turm zu: Der Turm springt auf die andere Seite des Königs. Das geht nur, wenn beide noch nie gezogen haben, die Felder dazwischen frei sind und der König weder im Schach steht noch über ein angegriffenes Feld zieht." }
+                Heading { sourceText: "Rochade" }
+                Words { sourceText: "Ziehe den König zwei Felder auf einen Turm zu: Der Turm springt auf die andere Seite des Königs. Das geht nur, wenn beide noch nie gezogen haben, die Felder dazwischen frei sind und der König weder im Schach steht noch über ein angegriffenes Feld zieht." }
                 Row {
                     anchors.horizontalCenter: parent.horizontalCenter
                     spacing: 32
@@ -101,15 +113,15 @@ Rectangle {
                 Column {
                     width: parent.width - 5 * 72 - 8 - 48
                     spacing: 16
-                    Heading { text: "Schlagen im Vorbeigehen" }
-                    Words { text: "Zieht ein gegnerischer Bauer zwei Felder und landet neben deinem Bauern, darfst du ihn gleich im nächsten Zug schlagen, als wäre er nur ein Feld gezogen. Im Bild ist Schwarz eben so gezogen." }
+                    Heading { sourceText: "Schlagen im Vorbeigehen" }
+                    Words { sourceText: "Zieht ein gegnerischer Bauer zwei Felder und landet neben deinem Bauern, darfst du ihn gleich im nächsten Zug schlagen, als wäre er nur ein Feld gezogen. Im Bild ist Schwarz eben so gezogen." }
                 }
             }
             Column {
                 width: parent.width
                 spacing: 16
-                Heading { text: "Umwandlung" }
-                Words { text: "Erreicht ein Bauer die letzte Reihe, wird er sofort zu einer Dame, einem Turm, einem Läufer oder einem Springer. Du wählst." }
+                Heading { sourceText: "Umwandlung" }
+                Words { sourceText: "Erreicht ein Bauer die letzte Reihe, wird er sofort zu einer Dame, einem Turm, einem Läufer oder einem Springer. Du wählst." }
                 Row {
                     anchors.horizontalCenter: parent.horizontalCenter
                     spacing: 24
@@ -131,7 +143,7 @@ Rectangle {
             spacing: 36
             Entry { title: "Schach"; text: "Wird dein König angegriffen, musst du das sofort abwehren: wegziehen, eine Figur dazwischenstellen oder die angreifende Figur schlagen. Ein Zug, nach dem dein König angegriffen wäre, ist nicht erlaubt." }
             Rectangle { width: parent.width; height: 2; color: Theme.ink }
-            Words { text: "Die Partie endet, sobald eines davon eintritt:" }
+            Words { sourceText: "Die Partie endet, sobald eines davon eintritt:" }
             Entry { title: Rules.REASONS.matt; text: "Der König steht im Schach und kein Zug rettet ihn. Wer matt ist, verliert." }
             Entry { title: Rules.REASONS.patt; text: "Wer am Zug ist, steht nicht im Schach, hat aber keinen erlaubten Zug. Unentschieden." }
             Entry { title: Rules.REASONS.wiederholung; text: "Steht dieselbe Stellung mit denselben Möglichkeiten zum " + Rules.REPEATS + ". Mal auf dem Brett, ist die Partie unentschieden." }

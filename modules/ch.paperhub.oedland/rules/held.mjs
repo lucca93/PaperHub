@@ -260,8 +260,9 @@ export function createView(wish) {
     return {
         origins: ORIGINS.map(one => ({
             id: one.id, name: one.name, text: one.text, chosen: one.id === from.id, trait: { name: one.trait.name, text: one.trait.text, lines: statLines(one.trait.stats) },
-            ability: abilityInfo(talent(one.gift).grants), talent: talent(one.gift).name, bonus: Object.keys(one.bonus).map(id => "+" + one.bonus[id] + " " + nameOfAttr(id)).join(", "),
-            weapons: HANDS.filter(slot => one.equip[slot]).map(slot => weapon(one.equip[slot]).name).join(" und ")
+            ability: abilityInfo(talent(one.gift).grants), talent: talent(one.gift).name,
+            bonus: Object.keys(one.bonus).map(id => ({ value: one.bonus[id], name: nameOfAttr(id) })),
+            weapons: HANDS.filter(slot => one.equip[slot]).map(slot => weapon(one.equip[slot]).name)
         })),
         attrs: ATTRIBUTES.map(one => ({
             id: one.id, name: one.name, text: one.text, value: base[one.id], bonus: from.bonus[one.id] || 0, total: attrs[one.id], lines: statLines(attributeStats(one.id, attrs[one.id])),

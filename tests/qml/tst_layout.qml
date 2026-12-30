@@ -74,6 +74,13 @@ Item {
         function rulesFit(where) {
             tap("rules", stage.game)
             page("rulesPage")
+            if (Prefs.language === "en") {
+                verify(says("Whoever first sinks all the opponent's ships wins."))
+                verify(says("A ship sinks when all its squares are hit."))
+                verify(says("3 and 2"))
+                verify(!says("3 und 2"))
+                verify(!says("Beide stellen"))
+            }
             fits("Spielregeln " + where)
             tap("rules.back")
         }
@@ -190,14 +197,16 @@ Item {
             noProblems()
         }
         function test_flow_data() {
-            return [
+            const scenarios = [
                 { tag: "kompakt, breiteste Namen", variant: "kompakt", names: wide },
                 { tag: "standard, breiteste Namen", variant: "standard", names: wide },
                 { tag: "gross, breiteste Namen", variant: "gross", names: wide },
                 { tag: "gross, übliche lange Namen", variant: "gross", names: ["Anna-Magdalena", "Maximilian Weh"] }
             ]
+            return scenarios.concat(scenarios.map(row => Object.assign({}, row, { tag: row.tag + ", English", language: "en" })))
         }
         function test_flow(data) {
+            Prefs.language = data.language || "de"
             openSetup()
             fits("Einrichtung ohne Namen")
             rulesFit("aus der Einrichtung")
@@ -215,9 +224,11 @@ Item {
                 fits("Übergabe")
                 rulesFit("vor der Aufstellung")
                 enterPlacement()
+                if (Prefs.language === "en") verify(says("Tap the square for the left end."))
                 fits("Aufstellung leer")
                 rulesFit("aus der Aufstellung")
                 tap("placement.rotate")
+                if (Prefs.language === "en") verify(says("Tap the square for the top end."))
                 fits("Aufstellung gedreht")
                 tapCell("placement.chart", match.size * match.size - 1)
                 verify(see("placement.chart").preview.ok === false)
@@ -267,6 +278,10 @@ Item {
             Power.asleep = false
             tap("pause.continue")
             fight(0)
+            if (Prefs.language === "en") {
+                verify(says("wins"))
+                verify(!says("gewinnt"))
+            }
             fits("Sieg")
             noProblems()
         }

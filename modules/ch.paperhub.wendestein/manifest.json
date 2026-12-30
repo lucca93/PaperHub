@@ -6,7 +6,7 @@
   "description": "Schliesst gegnerische Steine ein und dreht sie um. Spielt zu zweit auf vier Brettgrössen, einzeln oder im Turnier.",
   "players": "2",
   "version": "1.4.0",
-  "hubApi": "1.4",
+  "hubApi": "1.5",
   "orientation": "portrait",
   "entry": "Main.qml",
   "preview": "art/preview.svg"

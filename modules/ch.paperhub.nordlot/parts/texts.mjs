@@ -20,13 +20,6 @@ export const MARKS = [
     { result: 'versenkt', text: 'Versenkt: Schiff mit Kreuzen' }
 ];
 
-/** 'Standard: 10 × 10 squares, 5 ships, lengths 5, 4, 3, 3 and 2' */
-export function fleetLine(variant) {
-    const lengths = variant.fleet.slice(0, -1).join(', ') + ' und ' + variant.fleet[variant.fleet.length - 1];
-    return variant.name + ': ' + variant.size + ' × ' + variant.size + ' Felder, ' + variant.fleet.length
-        + ' Schiffe, Längen ' + lengths;
-}
-
 /** The rules of the running game in one sentence. */
 export function thisGame(rules) {
     return 'Diese Partie: ' + rules.name + ', '

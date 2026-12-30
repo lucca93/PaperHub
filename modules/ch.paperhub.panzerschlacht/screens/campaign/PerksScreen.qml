@@ -1,5 +1,5 @@
 import QtQuick
-import PaperHub 1.4
+import PaperHub 1.5
 import PaperHub.Host 1.0
 import "../../parts"
 import "../../parts/campaign"
@@ -45,7 +45,7 @@ Item {
     readonly property var look: lookText === "" ? null : JSON.parse(lookText)
     readonly property var perk: Perks.perkById(chosen)
     readonly property string status: profile && perk ? View.perkState(profile, perk) : "gesperrt"
-    readonly property var change: profile && perk ? View.perkChange(profile, perk) : ({ title: "", note: "", rows: [] })
+    readonly property var change: profile && perk ? View.perkChange(profile, perk) : ({ title: "", alternatives: [], note: "", rows: [] })
     readonly property bool ready: status === "moeglich" && !locked
     // What else happened through learning, for instance an award
     readonly property string extra: gained && gained.news ? gained.news.map(entry => entry.text).join(" ") : ""
@@ -288,13 +288,22 @@ Item {
             }
             Rectangle { width: parent.width; height: 3; color: Style.C.ink }
             Item {
-                width: parent.width; height: 44
+                width: parent.width; height: Math.max(44, mode.implicitHeight)
                 NameLabel {
                     width: Math.min(implicitWidth, parent.width - mode.width - 20); height: parent.height
                     size: 32
                     text: I18n.tr(page.tank ? Theme.unbroken(page.tank.name) : "")
                 }
-                Label { id: mode; x: parent.width - width; height: parent.height; font.pixelSize: 28; font.variableAxes: ({ wght: 550, wdth: 80 }); color: Style.C.muted; text: I18n.tr(page.change.title) }
+                Label {
+                    id: mode
+                    x: parent.width - width; width: Math.min(implicitWidth, parent.width * 0.44); height: parent.height
+                    font.pixelSize: 28
+                    font.variableAxes: ({ wght: 550, wdth: 80 })
+                    color: Style.C.muted
+                    wrapMode: Text.WordWrap
+                    horizontalAlignment: Text.AlignRight
+                    text: I18n.format(page.change.title, [page.change.alternatives.map(name => I18n.format("«%1»", [I18n.tr(name)])).join(", ")])
+                }
             }
             Repeater {
                 model: page.change.rows

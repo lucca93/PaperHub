@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Shapes
-import PaperHub 1.4
+import PaperHub 1.5
 import PaperHub.Host 1.0
 import "../rules/nordlot.mjs" as Rules
 import "../parts"
@@ -129,7 +129,7 @@ Rectangle {
         fontSizeMode: Text.HorizontalFit
         minimumPixelSize: 46
         elide: Text.ElideRight
-        text: I18n.tr("Flotte von " + page.view.names[page.view.placing])
+        text: I18n.format("Flotte von %1", [I18n.playerName(page.view.names[page.view.placing])])
     }
     Column {    // state of the fleet and distance rule, right-aligned above the chart
         id: standing

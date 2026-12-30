@@ -1,9 +1,10 @@
 import QtQuick
-import PaperHub 1.4
+import PaperHub 1.5
 import "../parts"
 import "../parts/look.mjs" as Look
 import "../rules/erfolge.mjs" as Feats
 import "../rules/ablage.mjs" as Shelf
+import "../rules/kern.mjs" as Kern
 
 // Chronicle: numbers of the life, achievements, collection, notes
 Frame {
@@ -94,13 +95,13 @@ Frame {
     Item {
         visible: page.feats !== null
         y: 124; width: parent.width; height: parent.height - y
-        Txt { width: 700; height: 60; verticalAlignment: Text.AlignVCenter; role: "head"; text: I18n.tr(page.feats ? page.feats.done + " von " + page.feats.of : "") }
+        Txt { width: 700; height: 60; verticalAlignment: Text.AlignVCenter; role: "head"; text: page.feats ? I18n.format("%1 von %2", [page.feats.done, page.feats.of]) : "" }
         Txt { x: 420; width: 1104; height: 60; verticalAlignment: Text.AlignVCenter; horizontalAlignment: Text.AlignRight; size: 29; color: Look.C.soft; text: I18n.tr(page.feats && page.feats.near.length ? "Fast geschafft: " + page.feats.near.map(one => one.name).join(", ") : ""); wrapMode: Text.NoWrap; elide: Text.ElideRight }
         Grid {
             y: 68; columns: 6; spacing: 12
             Repeater {
                 model: page.feats ? page.feats.groups : []
-                Key { required property var modelData; objectName: "chronik.gruppe." + modelData.id; width: 244; height: 96; size: 28; text: modelData.name; sub: modelData.done + " von " + modelData.of; chosen: page.bunch !== null && page.bunch.id === modelData.id; onClicked: { page.turn(modelData.id); page.game.renew() } }
+                Key { required property var modelData; objectName: "chronik.gruppe." + modelData.id; width: 244; height: 96; size: 28; text: modelData.name; sub: I18n.format("%1 von %2", [modelData.done, modelData.of]); chosen: page.bunch !== null && page.bunch.id === modelData.id; onClicked: { page.turn(modelData.id); page.game.renew() } }
             }
         }
         Column {
@@ -115,7 +116,7 @@ Frame {
                     Txt { x: 144; y: 16; width: 760; role: "strong"; size: 36; text: I18n.tr(feat.modelData.name); wrapMode: Text.NoWrap; elide: Text.ElideRight }
                     Txt { x: 144; y: feat.modelData.done ? 72 : 60; width: feat.modelData.done ? 1080 : 740; role: feat.modelData.done ? "quote" : "body"; size: feat.modelData.done ? 34 : 28; color: Look.C.soft; text: I18n.tr(feat.modelData.done ? feat.modelData.say : feat.modelData.text); maximumLineCount: feat.modelData.done ? 1 : 2; elide: Text.ElideRight }
                     Txt { visible: feat.modelData.done; anchors.right: parent.right; anchors.rightMargin: 24; y: 18; role: "strong"; size: 30; color: Look.C.soft; text: I18n.tr(feat.modelData.dayText) }
-                    Txt { visible: !feat.modelData.done && feat.modelData.count !== ""; anchors.right: parent.right; anchors.rightMargin: 24; y: 10; role: "strong"; size: 30; text: I18n.tr(feat.modelData.count); wrapMode: Text.NoWrap }
+                    Txt { visible: !feat.modelData.done && feat.modelData.count !== ""; anchors.right: parent.right; anchors.rightMargin: 24; y: 10; role: "strong"; size: 30; text: I18n.format("%1 von %2", [Kern.thousands(feat.modelData.now), Kern.thousands(feat.modelData.of)]); wrapMode: Text.NoWrap }
                     Meter { visible: !feat.modelData.done && feat.modelData.count !== ""; x: 1080; y: 56; width: 420; height: 26; value: feat.modelData.share; tone: Look.C.ochre }
                     Txt { visible: !feat.modelData.done; x: 900; y: feat.modelData.count !== "" ? 90 : 50; width: 600; horizontalAlignment: Text.AlignRight; size: 28; color: Look.C.soft; text: I18n.tr(feat.modelData.reward.map(line => line.text).join(", ")); wrapMode: Text.NoWrap; elide: Text.ElideRight }
                 }
@@ -131,7 +132,7 @@ Frame {
             columns: 3; spacing: 12
             Repeater {
                 model: page.shelves
-                Key { required property var modelData; objectName: "chronik.fach." + modelData.id; width: 500; height: 96; size: 32; text: modelData.name; sub: modelData.now + " von " + modelData.of; chosen: !!page.tray && page.tray.id === modelData.id; onClicked: { page.turn(modelData.id); page.game.renew() } }
+                Key { required property var modelData; objectName: "chronik.fach." + modelData.id; width: 500; height: 96; size: 32; text: modelData.name; sub: I18n.format("%1 von %2", [modelData.now, modelData.of]); chosen: !!page.tray && page.tray.id === modelData.id; onClicked: { page.turn(modelData.id); page.game.renew() } }
             }
         }
         Grid {

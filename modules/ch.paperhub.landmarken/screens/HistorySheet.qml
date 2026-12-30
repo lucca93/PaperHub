@@ -41,7 +41,8 @@ SheetFrame {
                     wrapMode: Text.WordWrap
                     font.pixelSize: 32
                     lineHeight: 0.92
-                    text: I18n.tr(Texts.reasonLines(page.match, row.modelData.items, row.modelData.player, 4, 84, Math.floor(height / 39)).join("\n"))
+                    text: Texts.reasonLines(page.match, row.modelData.items, row.modelData.player, 4, 84, Math.floor(height / 39),
+                                           [], line => I18n.tr(line)).map(line => I18n.tr(line)).join("\n")
                 }
             }
         }

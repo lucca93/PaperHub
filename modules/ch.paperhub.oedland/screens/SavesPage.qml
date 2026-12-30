@@ -1,5 +1,5 @@
 import QtQuick
-import PaperHub 1.4
+import PaperHub 1.5
 import "../parts"
 import "../parts/look.mjs" as Look
 import "../rules/ablage.mjs" as Shelf
@@ -62,7 +62,7 @@ Frame {
                 Column {
                     visible: card.modelData !== null
                     x: 236; y: 15; width: 800; spacing: 2
-                    Txt { width: parent.width; role: "head"; text: I18n.tr(card.modelData ? card.modelData.name : ""); wrapMode: Text.NoWrap; elide: Text.ElideRight }
+                    Txt { width: parent.width; role: "head"; text: card.modelData ? card.modelData.name : ""; wrapMode: Text.NoWrap; elide: Text.ElideRight }
                     Txt { width: parent.width; text: I18n.tr(card.modelData ? "Stufe " + card.modelData.level + " · " + page.chapter(card.modelData) + " · " + page.grade(card.modelData.difficulty) : ""); wrapMode: Text.NoWrap; elide: Text.ElideRight }
                     Txt { width: parent.width; size: 30; color: Look.C.soft; text: I18n.tr(card.modelData ? "Tag " + card.modelData.day + " · " + card.modelData.place + " · " + card.modelData.time : ""); wrapMode: Text.NoWrap; elide: Text.ElideRight }
                     Txt { width: parent.width; size: 28; color: Look.C.soft; text: I18n.tr(card.modelData && card.modelData.savedAt ? "gesichert " + page.stamp(card.modelData.savedAt) : ""); wrapMode: Text.NoWrap; elide: Text.ElideRight }
@@ -87,7 +87,7 @@ Frame {
     Panel {
         visible: page.part === "leben" && page.mine !== null
         y: 1122; width: parent.width; height: 590; pad: 20
-        title: page.mine ? "Eigene Stände von " + page.mine.name : ""; note: "das laufende Leben sichert sich selbst"
+        title: page.mine ? I18n.format("Eigene Stände von %1", [page.mine.name]) : ""; note: "das laufende Leben sichert sich selbst"
         Txt { visible: page.view !== null && page.view.manualReason !== ""; width: parent.width; height: 60; color: Look.C.soft; text: I18n.tr(page.view ? page.view.manualReason : "") }
         Column {
             y: page.view && page.view.manualReason !== "" ? 70 : 0; spacing: 14
@@ -125,7 +125,7 @@ Frame {
                 required property var modelData
                 width: 1524; height: 272; color: Look.C.card; border.width: 3; border.color: Look.C.ink
                 Portrait { x: 28; y: 28; width: 172; height: 216; face: stone.modelData.face }
-                Txt { x: 236; y: 30; width: 1250; role: "head"; text: I18n.tr(stone.modelData.name); wrapMode: Text.NoWrap }
+                Txt { x: 236; y: 30; width: 1250; role: "head"; text: stone.modelData.name; wrapMode: Text.NoWrap }
                 Txt { x: 236; y: 92; width: 1250; text: I18n.tr("Stufe " + stone.modelData.level + " · Tag " + stone.modelData.day + " · " + Shelf.timeText(stone.modelData.seconds)); size: 32; color: Look.C.soft }
                 Txt { x: 236; y: 146; width: 1250; role: "quote"; text: I18n.tr(stone.modelData.text); maximumLineCount: 2; elide: Text.ElideRight }
             }
@@ -169,13 +169,13 @@ Frame {
         Txt { visible: page.part === "zahlen" && page.record.more > 0 && page.at === page.leaves - 1; width: parent.width; size: 28; color: Look.C.soft; text: I18n.tr(page.part === "zahlen" ? "Ältere Leben zählen nur noch links mit: " + page.record.more + "." : "") }
     }
     // ---- Achievements of all lives
-    Txt { visible: page.part === "erfolge"; y: 112; width: parent.width; height: 60; verticalAlignment: Text.AlignVCenter; role: "head"; text: I18n.tr(page.bunch ? page.record.feats.done + " von " + page.record.feats.of : "") }
+    Txt { visible: page.part === "erfolge"; y: 112; width: parent.width; height: 60; verticalAlignment: Text.AlignVCenter; role: "head"; text: page.bunch ? I18n.format("%1 von %2", [page.record.feats.done, page.record.feats.of]) : "" }
     Grid {
         visible: page.part === "erfolge"
         y: 180; columns: 6; spacing: 12
         Repeater {
             model: page.bunch ? page.record.feats.groups : []
-            Key { required property var modelData; objectName: "staende.gruppe." + modelData.id; width: 244; height: 96; size: 28; text: modelData.name; sub: modelData.done + " von " + modelData.of; chosen: page.bunch !== null && page.bunch.id === modelData.id; onClicked: { page.group = modelData.id; page.leaf = 0; page.game.renew() } }
+            Key { required property var modelData; objectName: "staende.gruppe." + modelData.id; width: 244; height: 96; size: 28; text: modelData.name; sub: I18n.format("%1 von %2", [modelData.done, modelData.of]); chosen: page.bunch !== null && page.bunch.id === modelData.id; onClicked: { page.group = modelData.id; page.leaf = 0; page.game.renew() } }
         }
     }
     Column {
@@ -204,7 +204,7 @@ Frame {
                 id: wreck
                 required property var modelData
                 width: 1524; height: 260; color: Look.C.card; border.width: 3; border.color: Look.C.ink
-                Txt { x: 28; y: 18; width: 1020; role: "head"; text: I18n.tr(wreck.modelData.name); wrapMode: Text.NoWrap; elide: Text.ElideRight }
+                Txt { x: 28; y: 18; width: 1020; role: "head"; text: wreck.modelData.name; wrapMode: Text.NoWrap; elide: Text.ElideRight }
                 Txt { x: 28; y: 76; width: 1020; size: 30; color: Look.C.soft; text: I18n.tr([wreck.modelData.sub, wreck.modelData.savedAt ? "gesichert " + page.stamp(wreck.modelData.savedAt) : ""].filter(one => one !== "").join(" · ")); wrapMode: Text.NoWrap; elide: Text.ElideRight }
                 Txt { x: 28; y: 122; width: 1020; size: 30; text: I18n.tr(wreck.modelData.text); maximumLineCount: 3; elide: Text.ElideRight }
                 Key { objectName: "staende.wegwerfen." + wreck.modelData.at; x: 1080; y: 72; width: 420; height: 116; size: 32; kind: "danger"; sign: "papierkorb"; text: "Löschen"; onClicked: page.toss(wreck.modelData) }

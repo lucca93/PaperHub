@@ -1,5 +1,5 @@
 import QtQuick
-import PaperHub 1.4
+import PaperHub 1.5
 import PaperHub.Host 1.0
 import "../rules/chronicle.mjs" as Chronicle
 import "../rules/save.mjs" as Save
@@ -44,7 +44,7 @@ SheetFrame {
             lineHeight: 0.98
             fontSizeMode: Text.Fit
             minimumPixelSize: 38
-            text: I18n.tr("«" + page.entry.story + "»")
+            text: I18n.format("«%1»", [I18n.tr(page.entry.story)])
         }
     }
 
@@ -106,7 +106,7 @@ SheetFrame {
                 wrapMode: Text.WordWrap
                 font.variableAxes: ({ wght: 650, wdth: 95 })
                 font.pixelSize: 32
-                text: I18n.tr(Pages.tied(Pages.chapterNote(page.entry)))
+                text: Pages.chapterNote(page.entry, note => I18n.tr(Pages.tied(note)))
             }
         }
     }

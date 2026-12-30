@@ -37,7 +37,7 @@ Item {
                     readonly property int have: box.life ? box.life.goods.uses[modelData] || 0 : 0
                     width: 720; height: 140
                     Rectangle { width: 130; height: 130; color: Look.C.page; border.width: 3; border.color: cure.have ? Look.C.ink : Look.C.line; Image { x: 8; y: 8; width: parent.width - 16; height: parent.height - 16; opacity: cure.have ? 1 : 0.4; source: Look.art("dinge/" + cure.modelData + ".png"); fillMode: Image.PreserveAspectFit; smooth: true; sourceSize: Qt.size(width, height) } }
-                    Txt { x: 150; y: 8; width: 550; height: 46; role: "strong"; size: 34; color: cure.have ? Look.C.ink : Look.C.soft; text: I18n.tr(cure.have + " × " + Gear.use(cure.modelData).name); wrapMode: Text.NoWrap }
+                    Txt { x: 150; y: 8; width: 550; height: 46; role: "strong"; size: 34; color: cure.have ? Look.C.ink : Look.C.soft; text: cure.have + " × " + I18n.tr(Gear.use(cure.modelData).name); wrapMode: Text.NoWrap }
                     Txt { x: 150; y: 56; width: 550; size: 30; color: Look.C.soft; text: I18n.tr(Gear.use(cure.modelData).text); maximumLineCount: 2; elide: Text.ElideRight }
                 }
             }

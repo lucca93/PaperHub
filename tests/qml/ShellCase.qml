@@ -260,12 +260,14 @@ TestCase {
     function shoot(index) {
         const owner = targetSide(), slot = slotAt(owner, index), coord = Rules.coord(index, match.size)
         tapCell("chart." + owner, index)
-        compare(textOf("fire"), "Feuer auf " + coord)
+        verify(says((Prefs.language === "en" ? "Fire at " : "Feuer auf ") + coord, see("fire")))
         tap("fire")
         match.shot[owner].push(index)
         settle()
         const result = slot < 0 ? "Wasser" : isSunk(owner, slot) ? "Versenkt" : "Treffer"
-        if (find("battle", stage.game)) compare(textOf("result"), coord + ": " + result)
+        if (find("battle", stage.game))
+            compare(textOf("result"), coord + ": " + (Prefs.language === "en"
+                ? ({ Wasser: "Water", Versenkt: "Sunk", Treffer: "Hit" })[result] : result))
         return result
     }
     // winner always hits, the other player never

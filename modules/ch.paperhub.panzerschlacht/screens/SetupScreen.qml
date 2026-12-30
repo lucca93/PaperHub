@@ -302,7 +302,7 @@ Rectangle {
                     color: sheet.chosen ? Theme.gold : Theme.mist
                     Label { anchors.centerIn: parent; font.pixelSize: 38; font.variableAxes: ({ wght: 800, wdth: 85 }); text: I18n.tr(sheet.index + 1) }
                 }
-                Label { x: 104; width: 236; height: parent.height; font.pixelSize: 36; lineHeight: 0.95; font.variableAxes: ({ wght: 750, wdth: 82 }); color: sheet.chosen ? Theme.white : Theme.ink; text: I18n.tr(sheet.modelData) }
+                Label { x: 104; width: 236; height: parent.height; font.pixelSize: 36; lineHeight: 0.95; wrapMode: Text.WordWrap; font.variableAxes: ({ wght: 750, wdth: 82 }); color: sheet.chosen ? Theme.white : Theme.ink; text: I18n.tr(sheet.modelData) }
                 MouseArea { id: sheetTouch; objectName: "tap"; anchors.fill: parent; enabled: !sheet.chosen; onClicked: page.step = sheet.index + 1 }
             }
         }

@@ -64,10 +64,10 @@ Rectangle {
         // Title and category stay readable even next to two buttons: the title gets smaller first.
         // With an open game the number of players gives way, so that the save state keeps two lines.
         // Only when the category alone is too wide does it wrap.
-        Label { id: probe; visible: false; role: "heading"; text: I18n.tr(title.text) }
+        Label { id: probe; visible: false; role: "heading"; text: title.text }
         Label { id: title; objectName: "card.title"; width: parent.width; role: "heading"; font.pixelSize: probe.implicitWidth > width ? 38 : 46; text: I18n.tr(card.game.title || ""); elide: Text.ElideRight }
-        Label { id: full; visible: false; role: "caption"; text: I18n.tr(card.facts()) }
-        Label { id: info; objectName: "card.facts"; width: parent.width; role: "caption"; color: card.usable ? Theme.petrol : Theme.muted; text: I18n.tr(!card.usable ? I18n.tr("Nicht verfügbar") : card.saved !== "" && card.game.subtitle && full.implicitWidth > width ? I18n.tr(card.game.subtitle) : card.facts()); wrapMode: Text.WordWrap; maximumLineCount: 2; elide: Text.ElideRight }
+        Label { id: full; visible: false; role: "caption"; text: card.facts() }
+        Label { id: info; objectName: "card.facts"; width: parent.width; role: "caption"; color: card.usable ? Theme.petrol : Theme.muted; text: !card.usable ? I18n.tr("Nicht verfügbar") : card.saved !== "" && card.game.subtitle && full.implicitWidth > width ? I18n.tr(card.game.subtitle) : full.text; wrapMode: Text.WordWrap; maximumLineCount: 2; elide: Text.ElideRight }
         Label {     // saved state, otherwise the short description
             id: note
             objectName: "card.note"

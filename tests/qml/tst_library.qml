@@ -289,15 +289,30 @@ Item {
             return [
                 { tag: "landmarken" }, { tag: "nordlot", landscape: true, marker: "Game rules" },
                 { tag: "oedland", marker: "WASTELAND" }, { tag: "panzerschlacht", landscape: true },
-                { tag: "schach", title: "GIPFELSCHACH", marker: "SUMMIT CHESS" }, { tag: "solitaer", marker: "Solitaire" },
+                { tag: "schach", marker: "SUMMIT CHESS" }, { tag: "solitaer", marker: "Solitaire" },
+                { tag: "sudoku", marker: "Sudoku" },
                 { tag: "wattwache", marker: "Tidal Watch" }, { tag: "wendestein" }
             ]
         }
         function test_gamesUseHubLanguage(data) {
             const id = "ch.paperhub." + data.tag
-            const entry = Qt.resolvedUrl("../../modules/" + id + "/Main.qml")
-            Modules.list = [{ id, title: data.title || id, entry, preview: "", landscape: !!data.landscape, ok: true }]
+            const base = Qt.resolvedUrl("../../modules/" + id + "/")
+            const request = new XMLHttpRequest()
+            request.open("GET", base + "manifest.json", false)
+            request.send()
+            const manifest = JSON.parse(request.responseText)
+            const entry = base + manifest.entry
+            Modules.list = [Object.assign(manifest, {
+                entry, preview: base + manifest.preview, landscape: manifest.orientation === "landscape", ok: true
+            })]
             Prefs.language = "en"
+            settle()
+            for (const field of ["card.title", "card.facts", "card.note"]) {
+                const label = see(field, card(id))
+                verify(!label.truncated && label.contentWidth <= label.width, label.text)
+            }
+            verify(!textOf("card.facts", card(id)).startsWith(manifest.subtitle))
+            verify(textOf("card.note", card(id)) !== manifest.description)
             stage.launch(id, false)
             verify(stage.game, entry)
             verify(says(data.marker || "Back to library", stage.game))
@@ -536,6 +551,9 @@ Item {
             boot()
             verify(says("Noch kein Spiel installiert"))
             verify(textOf("hub.command").endsWith("/ph modul-installieren DATEI"))
+            Prefs.language = "en"
+            verify(says("No games installed yet"))
+            verify(textOf("hub.command").endsWith("/ph modul-installieren FILE"))
             tap("hub.exit")
             compare(Host.exits, 1)
         }

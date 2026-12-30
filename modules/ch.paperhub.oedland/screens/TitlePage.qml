@@ -48,7 +48,7 @@ Item {
                 objectName: "titel.leben." + index
                 width: 372; height: 108; color: !used ? "transparent" : tap.pressed ? Look.C.dim : Look.C.card; border.width: used && modelData.active ? 8 : 4; border.color: used && modelData.active ? Look.C.ochre : Look.C.ink
                 Portrait { visible: card.used; x: 14; y: 14; width: 80; height: 80; small: true; face: card.used ? card.modelData.face : "h_1" }
-                Txt { objectName: "kurz"; visible: card.used; x: 108; y: 12; width: 250; height: 44; role: "strong"; size: 34; text: I18n.tr(card.used ? card.modelData.name : ""); wrapMode: Text.NoWrap; fontSizeMode: Text.HorizontalFit; minimumPixelSize: 28; elide: Text.ElideRight }
+                Txt { objectName: "kurz"; visible: card.used; x: 108; y: 12; width: 250; height: 44; role: "strong"; size: 34; text: card.used ? card.modelData.name : ""; wrapMode: Text.NoWrap; fontSizeMode: Text.HorizontalFit; minimumPixelSize: 28; elide: Text.ElideRight }
                 Txt { visible: card.used; x: 108; y: 56; width: 250; height: 40; size: 28; color: Look.C.soft; text: I18n.tr(card.used ? "Stufe " + card.modelData.level + (card.modelData.done ? " · am Ziel" : " · Kapitel " + card.modelData.chapter) : ""); wrapMode: Text.NoWrap; fontSizeMode: Text.HorizontalFit; minimumPixelSize: 28; elide: Text.ElideRight }
                 Txt { visible: !card.used; width: parent.width; height: parent.height; horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter; size: 30; text: I18n.tr("Platz frei"); wrapMode: Text.NoWrap }
                 MouseArea { id: tap; objectName: "tap"; anchors.fill: parent; enabled: card.used; onClicked: page.game.open(card.index) }

@@ -22,7 +22,7 @@ Frame {
     readonly property var words: paid ? paid.reply : past ? past.text.concat(past.choice !== "" ? ["Du hast dich entschieden: «" + past.choice.replace(/[«»]/g, "") + "»"] : [], past.reply.length ? past.reply : past.after) : opening ? [Tale.CHAPTERS.filter(one => one.id === opening.chapter)[0].text] : !view ? [] : view.ready && view.after.length ? view.after : view.text
     readonly property bool choosing: mode === "jetzt" && view !== null && view.ready && view.choice !== null
     readonly property int lines: choosing ? 9 : mode === "jetzt" ? 13 : mode === "lohn" ? 12 : 17
-    readonly property var pages: Read.leaves(words, 66, lines)
+    readonly property var pages: Read.leaves(words.map(text => I18n.tr(text)), 66, lines)
     readonly property int at: Math.min(leaf, pages.length - 1)
     readonly property bool ended: at >= pages.length - 1
     readonly property bool asking: choosing && ended             // The choice only appears once everything has been read
@@ -65,7 +65,7 @@ Frame {
     Portrait { visible: !!page.who; x: 0; y: 792; width: 270; height: 336; face: page.who ? page.who.id : "" }
     Txt { visible: !!page.who; y: 1136; width: 270; horizontalAlignment: Text.AlignHCenter; role: "strong"; size: 31; text: I18n.tr(page.who ? page.who.name : ""); wrapMode: Text.NoWrap; elide: Text.ElideRight }
     Txt { visible: !!page.who; y: 1180; width: 270; horizontalAlignment: Text.AlignHCenter; size: 28; color: Look.C.soft; text: I18n.tr(page.who ? page.who.role : ""); maximumLineCount: 3; elide: Text.ElideRight }
-    Txt { x: page.who ? 310 : 100; y: 788; width: page.who ? 1204 : 1324; role: "story"; text: I18n.tr(Read.joined(page.pages[page.at] || [])) }
+    Txt { x: page.who ? 310 : 100; y: 788; width: page.who ? 1204 : 1324; role: "story"; text: Read.joined(page.pages[page.at] || []) }
     Pager { visible: page.pages.length > 1; x: page.who ? 310 : 100; y: page.choosing ? 1330 : page.mode === "jetzt" ? 1530 : 1500; page: page.at; pages: page.pages.length; onTurned: to => page.leaf = to }
 
     // ---- Reward

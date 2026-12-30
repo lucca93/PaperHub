@@ -8,7 +8,7 @@
 // Interface version of the hub for game modules. The major version rises with changes
 // that break existing games, the minor version with pure additions.
 constexpr int kHubApiMajor = 1;
-constexpr int kHubApiMinor = 4;
+constexpr int kHubApiMinor = 5;
 
 // Checks a single module directory. On errors the result contains "problem" as an
 // understandable German sentence and then "ok" = false.

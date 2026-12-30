@@ -1,5 +1,5 @@
 import QtQuick
-import PaperHub 1.4
+import PaperHub 1.5
 import "../parts"
 
 // Check after the display cleanup. Where the chart was before, a white area remains,
@@ -32,6 +32,11 @@ FlowPage {
         spacing: 28
         ActionButton { objectName: "cleaning.finish"; width: parent.width; height: 150; textSize: 46; enabled: !page.busy; text: "Keine Schatten sichtbar"; onClicked: page.finished() }
         ActionButton { objectName: "cleaning.again"; width: parent.width; kind: "secondary"; enabled: !page.busy; text: "Nochmals reinigen"; onClicked: page.cleanAgain() }
-        Label { objectName: "cleaning.next"; width: parent.width; wrapMode: Text.WordWrap; color: Theme.muted; text: I18n.tr(page.nextName !== "" ? "Danach erhält " + Theme.unbroken(page.nextName) + " das Tablet." : "Danach liegt das Tablet offen zwischen euch.") }
+        Label {
+            objectName: "cleaning.next"; width: parent.width; wrapMode: Text.WordWrap; color: Theme.muted
+            text: page.nextName !== ""
+                ? I18n.format("Danach erhält %1 das Tablet.", [Theme.unbroken(I18n.playerName(page.nextName))])
+                : I18n.tr("Danach liegt das Tablet offen zwischen euch.")
+        }
     }
 }

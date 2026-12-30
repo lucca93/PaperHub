@@ -36,10 +36,15 @@ Frame {
         x: 324; width: parent.width - x; spacing: 8
         Item {
             width: parent.width; height: 74
-            Txt { width: parent.width - 330; height: parent.height; role: "title"; text: I18n.tr(page.view ? page.view.name : ""); wrapMode: Text.NoWrap; elide: Text.ElideRight; verticalAlignment: Text.AlignVCenter }
+            Txt { width: parent.width - 330; height: parent.height; role: "title"; text: page.view ? page.view.name : ""; wrapMode: Text.NoWrap; elide: Text.ElideRight; verticalAlignment: Text.AlignVCenter }
             Txt { anchors.right: parent.right; height: parent.height; role: "title"; color: Look.C.rust; text: I18n.tr(page.view ? page.view.title : ""); verticalAlignment: Text.AlignVCenter }
         }
-        Txt { width: parent.width; text: I18n.tr(page.view ? Look.brief(page.view.origin.name + ". " + page.view.origin.trait.name + ": " + page.view.origin.trait.lines.map(one => one.text).join(", ")) : ""); size: 30; lineHeight: 0.9; color: Look.C.soft; maximumLineCount: 2; elide: Text.ElideRight }
+        Txt {
+            width: parent.width; size: 30; lineHeight: 0.9; color: Look.C.soft; maximumLineCount: 2; elide: Text.ElideRight
+            text: page.view
+                ? I18n.tr(page.view.origin.name) + ". " + I18n.tr(page.view.origin.trait.name) + ": " + page.brief(page.view.origin.trait.lines)
+                : ""
+        }
         Bar { name: "Erfahrung"; sign: "erfahrung"; value: page.view ? page.view.xp.share : 0; tone: Look.C.ochre; note: page.view ? page.view.xp.text + " " + page.view.xp.goal : "" }
         Bar { name: "Leben"; sign: "leben"; value: page.view ? page.view.hp.share : 0; tone: Look.C.rust; note: page.view ? page.view.hp.text : "" }
         Bar { name: "Strahlung"; sign: "strahlung"; value: page.view ? page.view.rad.value / 100 : 0; tone: Look.C.rad; note: page.view ? page.view.rad.name + (page.view.rad.lines.length ? ": " + page.view.rad.lines.map(one => one.text).join(", ") : "") : "" }
@@ -59,7 +64,10 @@ Frame {
     }
 
     // Effects of an attribute in two short lines
-    function brief(lines) { return lines.map(one => Look.brief(one.text).replace(/(Nahkampf|Flinten)schaden/, "$1").replace("Kritische Treffer", "Kritisch").replace("Bessere Preise", "Preise")).join(", ") }
+    function brief(lines) {
+        return lines.map(one => I18n.isEnglish ? Look.tie(I18n.tr(one.text))
+            : Look.brief(one.text).replace(/(Nahkampf|Flinten)schaden/, "$1").replace("Kritische Treffer", "Kritisch").replace("Bessere Preise", "Preise")).join(", ")
+    }
 
     // ---- Attributes
     Panel {
@@ -81,7 +89,7 @@ Frame {
                     Txt {
                         id: about
                         x: 92; y: lineCount > 1 ? 41 : 57; width: page.dealing ? 446 : 548; size: 28; lineHeight: 0.84; role: "small"; color: page.view.attrPoints > 0 ? Look.C.good : Look.C.soft; maximumLineCount: 2; elide: Text.ElideRight
-                        text: I18n.tr(page.view.attrPoints > 0 && row.modelData.gain.length ? "▲ " + page.brief(row.modelData.gain) : row.modelData.lines.length ? page.brief(row.modelData.lines) : Look.tie(row.modelData.text))
+                        text: page.view.attrPoints > 0 && row.modelData.gain.length ? "▲ " + page.brief(row.modelData.gain) : row.modelData.lines.length ? page.brief(row.modelData.lines) : Look.tie(I18n.tr(row.modelData.text))
                     }
                     Txt { x: page.dealing ? 536 : 636; width: 80; color: line.visible ? Look.C.good : Look.C.ink; height: parent.height; horizontalAlignment: Text.AlignRight; verticalAlignment: Text.AlignVCenter; role: "head"; size: 54; text: I18n.tr(row.modelData.value) }
                     Rectangle { id: line; visible: page.plan.indexOf(row.modelData.id) >= 0; x: 556; y: 88; width: 60; height: 6; color: Look.C.good }

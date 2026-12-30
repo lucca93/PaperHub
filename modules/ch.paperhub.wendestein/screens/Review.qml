@@ -1,5 +1,5 @@
 import QtQuick
-import PaperHub 1.4
+import PaperHub 1.5
 import "../parts"
 import "../parts/texts.mjs" as T
 import "../parts/palette.mjs" as P
@@ -24,8 +24,16 @@ Item {
     Board { x:100; y:400; width:1420; state:root.s; review:true }
     Label {
         x:60; y:1842; width:1500; height:94; horizontalAlignment:Text.AlignHCenter; role:"heading"
-        text:I18n.tr(T.turn+" "+root.pos+" / "+root.end+"    ·    "+(root.s.timeout?T.expired:root.pos===0?T.startBoard:root.pos===root.end?T.endBoard:
-            root.s.passed>=0?Theme.unbroken(root.s.o.names[root.s.passed])+" "+T.pass:T.cell(root.s.o.n,root.s.moves[root.pos-1])+"   ·   "+root.s.changed.length+" "+T.placed))
+        text: {
+            const progress=I18n.tr(T.turn+" "+root.pos+" / "+root.end)
+            if (root.s.timeout || root.pos===0 || root.pos===root.end)
+                return progress+"    ·    "+I18n.tr(root.s.timeout ? T.expired : root.pos===0 ? T.startBoard : T.endBoard)
+            if (root.s.passed>=0) {
+                const name=Theme.unbroken(I18n.playerName(root.s.o.names[root.s.passed]))
+                return progress+"    ·    "+I18n.format("%1 "+T.pass,[name])
+            }
+            return progress+"    ·    "+T.cell(root.s.o.n,root.s.moves[root.pos-1])+"   ·   "+I18n.format("%1 "+T.placed,[root.s.changed.length])
+        }
     }
     Row {
         x:60; y:1984; spacing:24

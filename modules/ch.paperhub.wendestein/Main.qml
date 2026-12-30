@@ -1,5 +1,5 @@
 import QtQuick
-import PaperHub 1.4
+import PaperHub 1.5
 import PaperHub.Host 1.0
 import "rules/game.mjs" as G
 import "rules/book.mjs" as B
@@ -181,9 +181,11 @@ GameModule {
         editName(i)
     }
     function editName(i) {
-        keyboard.open({title:T.rename+(i+1),maximum:14,value:options.names[i],placeholder:T.select(i)},value=>{
+        const name=options.names[i]
+        const defaultName=name===T.select(0) || name===T.select(1)
+        keyboard.open({title:T.rename+(i+1),maximum:14,value:defaultName?"":name,placeholder:defaultName?name:T.select(i)},value=>{
             if (value===null) return
-            selectName(i,value.trim() || T.select(i))
+            selectName(i,value.trim() || (defaultName?name:T.select(i)))
         })
     }
     function selectName(i,value) {

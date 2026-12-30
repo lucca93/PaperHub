@@ -15,7 +15,9 @@ Rectangle {
     readonly property color tone: !enabled ? Theme.muted : dark ? Look.PLATE : kind === "gefahr" ? Look.RED : Theme.ink
     signal clicked()
 
-    implicitWidth: content.implicitWidth + 56
+    readonly property real iconWidth: sign !== "" ? symbol.width : 0
+    implicitWidth: (stacked ? Math.max(iconWidth, caption.implicitWidth)
+        : iconWidth + content.spacing + caption.implicitWidth) + 56
     implicitHeight: 116
     radius: Theme.radius
     color: dark ? Theme.ink : enabled ? Look.PLATE : "transparent"
@@ -36,14 +38,19 @@ Rectangle {
         spacing: button.stacked ? 2 : button.text !== "" && button.sign !== "" ? 14 : 0
         horizontalItemAlignment: Grid.AlignHCenter
         verticalItemAlignment: Grid.AlignVCenter
-        Sign { name: button.sign; light: button.dark; size: button.stacked || button.text === "" ? 60 : Math.max(48, Math.round(button.textSize * 1.2)); opacity: button.enabled ? 1 : 0.45 }
+        Sign { id: symbol; name: button.sign; light: button.dark; size: button.stacked || button.text === "" ? 60 : Math.max(48, Math.round(button.textSize * 1.2)); opacity: button.enabled ? 1 : 0.45 }
         Label {
+            id: caption
             visible: button.text !== ""
             text: I18n.tr(button.text)
+            width: Math.min(implicitWidth, Math.max(1, button.width - 16
+                - (button.stacked || button.sign === "" ? 0 : button.iconWidth + content.spacing)))
             horizontalAlignment: Text.AlignHCenter
             lineHeight: 0.95
             color: button.tone
             font.pixelSize: button.textSize
+            fontSizeMode: Text.HorizontalFit
+            minimumPixelSize: 28
             font.variableAxes: ({ wght: 700, wdth: 85 })
         }
     }

@@ -1,5 +1,5 @@
 import QtQuick
-import PaperHub 1.4
+import PaperHub 1.5
 import "look.mjs" as Look
 
 // Values, traits and story of an item. Whatever does not fit into tall goes onto the next sheet: a tap on the list pages on.
@@ -13,11 +13,22 @@ Item {
     property int line: 44
     property int size: 30
     property int leaf: 0
-    readonly property var leaves: Look.leaves(lines, traits, tall, line, width, tale, special)
+    readonly property var translatedTraits: traits.map(one => ({
+        name: I18n.tr(one.name), text: one.steps ? setBonus(one.steps) : I18n.tr(one.text), good: one.good
+    }))
+    readonly property var leaves: Look.leaves(lines, translatedTraits, tall, line, width, I18n.tr(tale), special)
     readonly property int at: leaf % leaves.length
     readonly property int rest: leaves.slice(at + 1).reduce((sum, one) => sum + one.lines.length + one.traits.length + (one.tale ? 1 : 0), 0)
     implicitHeight: body.height
     onLinesChanged: leaf = 0
+
+    function setBonus(steps) {
+        return steps.map(step => {
+            const stats = step.stats.map(value => I18n.tr(value)).join(", ")
+            const effect = step.effect ? I18n.format("«%1»: %2", [I18n.tr(step.effect.name), I18n.tr(step.effect.text)]) : ""
+            return I18n.format("%1 Teile: %2", [step.count, effect ? stats + ", " + effect : stats])
+        }).join(" · ")
+    }
 
     component Traits: Column {
         id: some
@@ -25,10 +36,10 @@ Item {
         width: facts.width
         Repeater {
             model: some.list
-            Txt { required property var modelData; width: facts.width; size: 29; color: modelData.good ? Look.C.tone : Look.C.bad; text: I18n.tr(modelData.name + ": " + modelData.text); bottomPadding: 6 }
+            Txt { required property var modelData; width: facts.width; size: 29; color: modelData.good ? Look.C.tone : Look.C.bad; text: modelData.name + ": " + modelData.text; bottomPadding: 6 }
         }
     }
-    component Tale: Txt { width: facts.width; role: "quote"; size: 34; color: Look.C.soft; text: I18n.tr(facts.leaves[facts.at].tale); topPadding: 4; bottomPadding: 6 }
+    component Tale: Txt { width: facts.width; role: "quote"; size: 34; color: Look.C.soft; text: facts.leaves[facts.at].tale; topPadding: 4; bottomPadding: 6 }
     Column {
         id: body
         width: parent.width

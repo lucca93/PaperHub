@@ -25,7 +25,7 @@ SheetFrame {
                 width: 1500; height: 200
                 down: hit.pressed
                 Script { x: 34; y: 12; width: 900; height: 54; size: 46; fontSizeMode: Text.HorizontalFit; minimumPixelSize: 28; text: I18n.tr(Pages.titleOf(row.modelData)) }
-                Label { x: 950; y: 12; width: 516; height: 54; horizontalAlignment: Text.AlignRight; font.pixelSize: 32; fontSizeMode: Text.HorizontalFit; minimumPixelSize: 28; text: I18n.tr(Pages.lengthName(row.modelData.length) + ", " + Texts.dateText(row.modelData.at)) }
+                Label { x: 950; y: 12; width: 516; height: 54; horizontalAlignment: Text.AlignRight; font.pixelSize: 32; fontSizeMode: Text.HorizontalFit; minimumPixelSize: 28; text: I18n.tr(Pages.lengthName(row.modelData.length)) + ", " + Texts.dateText(row.modelData.at, I18n.isEnglish) }
                 Label { objectName: "outcome"; x: 34; y: 62; width: 1432; height: 44; font.pixelSize: 32; font.variableAxes: ({ wght: 650, wdth: 95 }); fontSizeMode: Text.HorizontalFit; minimumPixelSize: 28; text: I18n.tr(Pages.outcomeText(row.modelData)) }
                 Row {
                     x: 34; y: 106

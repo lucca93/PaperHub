@@ -54,7 +54,7 @@ Rectangle {
             fontSizeMode: Text.HorizontalFit
             minimumPixelSize: 28
             elide: Text.ElideRight
-            text: I18n.tr(page.names[field.index] || I18n.tr(page.shownName(field.index)))
+            text: I18n.playerName(page.shownName(field.index))
             color: page.names[field.index] ? Theme.ink : Theme.muted
         }
         Label {
@@ -189,8 +189,8 @@ Rectangle {
             spacing: 48
             Rule {
                 title: "Wer beginnt"
-                FlowChoice { objectName: "setup.first.0"; text: page.shownName(0); chosen: page.first === 0; onClicked: page.first = 0 }
-                FlowChoice { objectName: "setup.first.1"; text: page.shownName(1); chosen: page.first === 1; onClicked: page.first = 1 }
+                FlowChoice { objectName: "setup.first.0"; text: page.shownName(0); playerName: true; chosen: page.first === 0; onClicked: page.first = 0 }
+                FlowChoice { objectName: "setup.first.1"; text: page.shownName(1); playerName: true; chosen: page.first === 1; onClicked: page.first = 1 }
                 FlowChoice { objectName: "setup.first.lot"; text: "Auslosen"; chosen: page.first === -1; onClicked: page.first = -1 }
             }
             Rule {

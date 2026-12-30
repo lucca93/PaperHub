@@ -1,5 +1,5 @@
 import QtQuick
-import PaperHub 1.4
+import PaperHub 1.5
 import "../parts"
 import "../parts/texts.mjs" as T
 import "../parts/palette.mjs" as P
@@ -12,6 +12,7 @@ Item {
     readonly property var o:s.o
     readonly property var totals:G.totals(s)
     readonly property int last:s.moves[s.moves.length-1] ?? -1
+    readonly property string moveText: I18n.tr(T.turn+" "+(s.moves.length+1))
     Label {
         x:784; y:60; width:446; height:116; horizontalAlignment:Text.AlignHCenter; role:"mono"
         text:I18n.tr(T.roundLabel(root.s)+"\n"+root.s.free+" "+T.free+(root.o.minutes ? " · "+T.time(root.s.ms) : ""))
@@ -34,7 +35,7 @@ Item {
                 color:app.table.trim
                 Label { anchors.centerIn:parent; role:"body"; font.variableAxes:({wght:700,wdth:85}); text:I18n.tr(T.active) }
             }
-            Label { x:944; width:244; height:124; horizontalAlignment:Text.AlignRight; role:"mono"; color:bar.ink; text:I18n.tr(root.o.rounds>1 ? T.scored(root.totals.points[bar.index]) : "") }
+            Label { x:944; width:244; height:124; horizontalAlignment:Text.AlignRight; role:"mono"; color:bar.ink; text:I18n.tr(root.o.rounds>1 ? T.scored(root.totals.points[bar.index], I18n.language) : "") }
             Rectangle { x:1208; y:22; width:3; height:80; color:bar.active?app.table.trim:app.table.rail }
             Label { x:1220; width:258; height:124; horizontalAlignment:Text.AlignRight; role:"heading"; color:bar.ink; text:I18n.tr(T.held(root.s.count[bar.index])) }
         }
@@ -47,9 +48,20 @@ Item {
     Label {
         x:60; y:1972; width:app.draft>=0?680:1500; height:128
         horizontalAlignment:Text.AlignHCenter; role:app.draft>=0?"body":"heading"; wrapMode:Text.WordWrap
-        text:I18n.tr(app.feedback || (app.draft>=0 ? T.tapAgain+"   "+T.cell(root.o.n,app.draft)+(root.o.counts?"   ·   "+root.s.targets[app.draft].length+" "+T.placed:"")
-            : root.s.passed>=0 ? Theme.unbroken(root.o.names[root.s.passed])+" "+T.pass+"   ·   "+T.turn+" "+(root.s.moves.length+1)
-            : T.turn+" "+(root.s.moves.length+1)+"     ·     "+(root.last<0 ? T.waiting : T.cell(root.o.n,root.last)+"   ·   "+root.s.changed.length+" "+T.placed)))
+        text: {
+            if (app.feedback) return I18n.tr(app.feedback)
+            if (app.draft>=0) {
+                const preview=I18n.format(T.tapAgain+"   %1",[T.cell(root.o.n,app.draft)])
+                return root.o.counts ? preview+"   ·   "+I18n.format("%1 "+T.placed,[root.s.targets[app.draft].length]) : preview
+            }
+            if (root.s.passed>=0) {
+                const name=Theme.unbroken(I18n.playerName(root.o.names[root.s.passed]))
+                return I18n.format("%1 "+T.pass,[name])+"   ·   "+root.moveText
+            }
+            const lastMove=root.last<0 ? I18n.tr(T.waiting)
+                : T.cell(root.o.n,root.last)+"   ·   "+I18n.format("%1 "+T.placed,[root.s.changed.length])
+            return root.moveText+"     ·     "+lastMove
+        }
     }
     Row {
         x:780; y:1984; spacing:24; visible:app.draft>=0

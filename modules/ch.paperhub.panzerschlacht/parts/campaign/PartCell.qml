@@ -78,7 +78,7 @@ Item {
                 font.pixelSize: 28
                 font.variableAxes: ({ wght: cell.inside ? 750 : 600, wdth: 70 })
                 color: cell.front
-                text: I18n.tr(({ drin: "Eingebaut", leer: "Jetzt so", leeren: "Ausbauen", lager: cell.choice.stored + " im Lager",
+                text: I18n.tr(({ drin: "Eingebaut", leer: "Jetzt so", leeren: "Teil ausbauen", lager: cell.choice.stored + " im Lager",
                     gesperrt: cell.choice.why.replace("Gibt es nur als Belohnung.", "Belohnung").replace(".", "") })[cell.choice.state] || "")
             }
             Sign {

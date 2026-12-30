@@ -58,7 +58,7 @@ SheetFrame {
             Plate {
                 width: 1500; height: 340
                 Image { x: 24; y: 24; width: 467; height: 292; source: "../art/schmuck/szenario-" + scenario.id + ".png"; sourceSize: Qt.size(467, 292) }
-                Script { objectName: "day.title"; x: 522; y: 18; width: 950; height: 64; size: 60; strength: 700; fontSizeMode: Text.HorizontalFit; minimumPixelSize: 38; text: I18n.tr(Daily.dayTitle(page.shown)) }
+                Script { objectName: "day.title"; x: 522; y: 18; width: 950; height: 64; size: 60; strength: 700; fontSizeMode: Text.HorizontalFit; minimumPixelSize: 38; text: Daily.dayTitle(page.shown, I18n.isEnglish) }
                 Label { x: 522; y: 84; width: 950; height: 46; font.variableAxes: ({ wght: 650, wdth: 95 }); text: I18n.tr(scenario.name + ", " + Pages.roundsOf(page.plan.setup) + " Runden, etwa " + Setup.minutesOf(page.plan.players, Pages.roundsOf(page.plan.setup)) + " Minuten"); fontSizeMode: Text.HorizontalFit; minimumPixelSize: 28 }
                 Label { x: 522; y: 130; width: 950; height: 46; fontSizeMode: Text.HorizontalFit; minimumPixelSize: 28; text: I18n.tr(Pages.extrasText(page.plan.setup)) }
                 Label { objectName: "day.rule"; x: 522; y: 176; width: 950; height: 46; fontSizeMode: Text.HorizontalFit; minimumPixelSize: 28; text: I18n.tr(Pages.tied(rule)) }
@@ -113,11 +113,11 @@ SheetFrame {
             readonly property int rows: Math.ceil((page.days[0].weekday + page.days.length) / 7)
             readonly property int cell: Math.floor(816 / rows)
             MapButton { objectName: "month.back"; width: 300; height: 100; sign: "zurueck"; text: "Früher"; enabled: Daily.monthBeside(page.month, -1) !== null; onClicked: page.turn(-1) }
-            Script { objectName: "month"; x: 300; width: 900; height: 100; horizontalAlignment: Text.AlignHCenter; size: 60; text: I18n.tr(Daily.monthTitle(page.month)) }
+            Script { objectName: "month"; x: 300; width: 900; height: 100; horizontalAlignment: Text.AlignHCenter; size: 60; text: Daily.monthTitle(page.month, I18n.isEnglish) }
             MapButton { objectName: "month.next"; x: 1200; width: 300; height: 100; sign: "weiter"; text: "Später"; enabled: (Daily.monthBeside(page.month, 1) || "9999") <= page.today; onClicked: page.turn(1) }
             Row {
                 y: 106
-                Repeater { model: ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"]; Label { required property string modelData; width: 214; height: 42; horizontalAlignment: Text.AlignHCenter; font.pixelSize: 32; text: I18n.tr(modelData) } }
+                Repeater { model: I18n.isEnglish ? ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"] : ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"]; Label { required property string modelData; width: 214; height: 42; horizontalAlignment: Text.AlignHCenter; font.pixelSize: 32; text: modelData } }
             }
             Repeater {
                 model: page.days

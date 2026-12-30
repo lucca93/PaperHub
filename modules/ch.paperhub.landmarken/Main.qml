@@ -1,5 +1,5 @@
 import QtQuick
-import PaperHub 1.0
+import PaperHub 1.5
 import PaperHub.Host 1.0
 import "rules/engine.mjs" as Engine
 import "rules/save.mjs" as Save

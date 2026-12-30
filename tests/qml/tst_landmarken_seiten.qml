@@ -56,6 +56,7 @@ Item {
             Display.calls = []
             Input.holds = []
             Input.device = "Finger"
+            Prefs.language = "de"
             match = null
             boot()
         }
@@ -1032,12 +1033,21 @@ Item {
             for (const at of [0, 1]) { tap("seat." + at); look("Gaben auf Platz " + at, see("seat")); tap("seat.done", see("seat")) }
             noProblems()
         }
-        function test_layoutChronicle() {
+        function test_layoutChronicle_data() { return [{ tag: "Deutsch", language: "de" }, { tag: "English", language: "en" }] }
+        function test_layoutChronicle(data) {
+            Prefs.language = data.language
             table(shelfOf({ prefs: { hints: false, person: widest }, chronicle: told("leuchtturm") }))
             tap("chronicle"); game.notice = "Der letzte Stand war beschädigt. Der vorherige wurde geladen."
             look("Buch 2"); tap("book.back"); look("Buch 1"); tap("book.next"); tap("book.next"); look("Buch 3"); tap("close")
             game.shelf = Object.assign({}, game.shelf, { chronicle: told() })
-            for (const one of Chronicle.CHAPTERS) { game.showChapter(one.id); look("Kapitel " + one.number) }
+            for (const one of Chronicle.CHAPTERS) {
+                game.showChapter(one.id)
+                look("Kapitel " + one.number)
+                if (data.language === "en") {
+                    const story = textOf("story")
+                    verify(story.startsWith("“") && !story.includes(one.story), story)
+                }
+            }
             tap("person"); look("Eigene Figur", see("seat")); tap("seat.done", see("seat"))
             game.showChapter("feld"); tap("person"); look("Eigene Figur ohne Gaben", see("seat")); tap("seat.done", see("seat"))
             tap("chapter.begin"); toTable(); tap("chronicle"); while (see("book.back").enabled) tap("book.back")
@@ -1045,7 +1055,9 @@ Item {
             tap("chapter.again"); look("Zwilling")
             noProblems()
         }
-        function test_layoutDay() {
+        function test_layoutDay_data() { return [{ tag: "Deutsch", language: "de" }, { tag: "English", language: "en" }] }
+        function test_layoutDay(data) {
+            Prefs.language = data.language
             const days = {}
             Daily.monthOf("2026-08-01").forEach(day => { days[day.key] = { first: { points: 104, won: false, advised: true }, best: { points: 131, won: true, advised: true }, plays: 12 } })
             table(shelfOf({ prefs: { hints: false, person: widest }, days: days }))
@@ -1055,6 +1067,7 @@ Item {
             while (textOf("month") !== "August 2026") tap("month.back")
             look("August")
             for (const day of [1, 2, 3, 4, 5, 6, 7]) { tap("tap", see("day." + day)); look("Tag " + day) }
+            compare(textOf("day.title"), data.language === "en" ? "Friday, 7 August 2026" : "Freitag, 7. August 2026")
             const gifted = Daily.monthOf("2026-08-01").find(day => Daily.dayGame(day.key, anna).setup.gifts)
             tap("tap", see("day." + gifted.day)); tap("person"); look("Figur des Tages", see("seat")); tap("seat.done", see("seat"))
             tap("day.begin"); toTable()

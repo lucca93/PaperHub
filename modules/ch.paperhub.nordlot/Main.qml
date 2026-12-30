@@ -1,5 +1,5 @@
 import QtQuick
-import PaperHub 1.0
+import PaperHub 1.5
 import PaperHub.Host 1.0
 import "rules/nordlot.mjs" as Rules
 import "screens"

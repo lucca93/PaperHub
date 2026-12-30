@@ -1,5 +1,5 @@
 import QtQuick
-import PaperHub 1.4
+import PaperHub 1.5
 import "../parts"
 
 // End of the game. The charts stay where they were in battle and now show both fleets.
@@ -48,7 +48,7 @@ Rectangle {
             x: 48; y: 172; height: 84
             role: "title"
             color: Theme.gold
-            text: "gewinnt"
+            text: I18n.tr("gewinnt")
         }
         Label {     // reason for the victory
             objectName: "reason"
@@ -57,7 +57,8 @@ Rectangle {
             fontSizeMode: Text.Fit
             minimumPixelSize: 28
             color: Theme.mist
-            text: I18n.tr("Die Flotte von " + Theme.unbroken(screen.view.names[screen.view.winner === 0 ? 1 : 0]) + " ist versenkt.")
+            text: I18n.format("Die Flotte von %1 ist versenkt.",
+                              [Theme.unbroken(I18n.playerName(screen.view.names[screen.view.winner === 0 ? 1 : 0]))])
         }
         Label {
             objectName: "length"

@@ -1,5 +1,5 @@
 import QtQuick
-import PaperHub 1.4
+import PaperHub 1.5
 import PaperHub.Host 1.0
 import "../rules/characters.mjs" as Characters
 import "../rules/gifts.mjs" as Gifts
@@ -102,7 +102,12 @@ SheetFrame {
             width: 1500; height: 760
             Face { x: 40; y: 60; size: 640; player: page.one }
             Script { x: 730; y: 120; width: 730; height: 80; size: 60; fontSizeMode: Text.HorizontalFit; minimumPixelSize: 46; text: I18n.tr(page.one ? Characters.characterById(page.one.character).name : "") }
-            Label { x: 730; y: 220; width: 730; height: 320; wrapMode: Text.WordWrap; verticalAlignment: Text.AlignTop; font.pixelSize: 46; fontSizeMode: Text.Fit; minimumPixelSize: 28; lineHeight: 1.1; text: I18n.tr(page.one ? "«" + Gifts.giftById(page.one.character).name + "»: " + Pages.tied(Gifts.giftById(page.one.character).text) : "") }
+            Label {
+                readonly property var gift: page.one ? Gifts.giftById(page.one.character) : null
+                x: 730; y: 220; width: 730; height: 320; wrapMode: Text.WordWrap; verticalAlignment: Text.AlignTop
+                font.pixelSize: 46; fontSizeMode: Text.Fit; minimumPixelSize: 28; lineHeight: 1.1
+                text: gift ? I18n.format("«%1»: %2", [I18n.tr(gift.name), Pages.tied(I18n.tr(gift.text))]) : ""
+            }
             Label { objectName: "fixed"; x: 730; y: 560; width: 730; height: 110; wrapMode: Text.WordWrap; font.variableAxes: ({ wght: 650, wdth: 95 }); text: I18n.tr(page.fixed) }
         }
         Grid {
@@ -141,7 +146,7 @@ SheetFrame {
                         wrapMode: Text.WordWrap
                         font.pixelSize: 28
                         lineHeight: 0.98
-                        text: I18n.tr("«" + figure.gift.name + "»: " + Pages.tied(figure.gift.text))
+                        text: I18n.format("«%1»: %2", [I18n.tr(figure.gift.name), Pages.tied(I18n.tr(figure.gift.text))])
                     }
                     Rectangle {
                         visible: !figure.open

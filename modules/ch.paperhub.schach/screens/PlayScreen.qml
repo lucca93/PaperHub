@@ -99,7 +99,7 @@ Rectangle {
                 lineHeight: 0.92
                 wrapMode: Text.WordWrap
                 maximumLineCount: 2
-                text: I18n.tr("«" + page.speech + "»")
+                text: I18n.isEnglish ? "“" + I18n.tr(page.speech) + "”" : "«" + page.speech + "»"
             }
         }
     }

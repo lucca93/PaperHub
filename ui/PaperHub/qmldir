@@ -9,3 +9,4 @@ GameModule 1.0 GameModule.qml
 PageHeader 1.2 PageHeader.qml
 GameColors 1.3 GameColors.qml
 singleton I18n 1.4 I18n.qml
+singleton I18n 1.5 I18n.qml

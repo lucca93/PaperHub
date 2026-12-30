@@ -234,7 +234,7 @@ private slots:
         QTest::newRow("Version") << "version" << QJsonValue("1.0");
         QTest::newRow("neuere Hauptversion") << "hubApi" << QJsonValue("2.0");
         QTest::newRow("neuere Nebenversion") << "hubApi" << QJsonValue("1.99");
-        QTest::newRow("nächste Nebenversion") << "hubApi" << QJsonValue("1.5");
+        QTest::newRow("nächste Nebenversion") << "hubApi" << QJsonValue("1.6");
         QTest::newRow("Einstieg fehlt") << "entry" << QJsonValue("Fehlt.qml");
         QTest::newRow("Einstieg ausserhalb") << "entry" << QJsonValue("../../geheim.qml");
         QTest::newRow("Einstieg absolut") << "entry" << QJsonValue("/etc/passwd");

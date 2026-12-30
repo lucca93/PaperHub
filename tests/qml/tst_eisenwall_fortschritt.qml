@@ -1,5 +1,6 @@
 import QtQuick
 import QtTest
+import PaperHub 1.4
 import PaperHub.Host 1.0
 import "../../modules/ch.paperhub.panzerschlacht/screens/campaign"
 import "../../modules/ch.paperhub.panzerschlacht/parts/campaign"
@@ -29,7 +30,7 @@ Item {
 
         readonly property var kinds: ["fresh", "midway", "late", "wide", "leaning"]
 
-        function init() { failOnWarning(/.*/) }
+        function init() { Prefs.language = "de"; failOnWarning(/.*/) }
         function cleanupTestCase() { gc(); wait(300) }
         function make(kind, values) {
             const item = createTemporaryObject(kind, stage, values)
@@ -100,10 +101,14 @@ Item {
 
         // ----------------------------------------------------------- Skills
 
-        function test_perksShowEveryState_data() { return kinds.map(kind => ({ tag: kind })) }
+        function test_perksShowEveryState_data() {
+            return ["de", "en"].reduce((rows, language) =>
+                rows.concat(kinds.map(kind => ({ tag: kind + "." + language, kind, language }))), [])
+        }
         function test_perksShowEveryState(row) {
+            Prefs.language = row.language
             // with a message above it the room for the details is tightest
-            const page = make(perksPage, { profile: Profiles[row.tag](), message: "Gelernt: Ausweichmanöver. Auszeichnung: Meisterstück.", mood: "gut" })
+            const page = make(perksPage, { profile: Profiles[row.kind](), message: "Gelernt: Ausweichmanöver. Auszeichnung: Meisterstück.", mood: "gut" })
             look(find(page, "purse"), row.tag + " Punkte")         // per box, so that nothing runs over its edge
             const seen = {}
             for (const perk of Perks.PERKS) {
@@ -112,7 +117,9 @@ Item {
                 // the whole page once per state, otherwise only what changes
                 const text = look(seen[page.status] ? find(page, "detail") : page, row.tag + " " + perk.name)
                 seen[page.status] = true
-                verify(text.indexOf(perk.note) >= 0, perk.name + ": Wirkung fehlt")
+                const note = I18n.tr(perk.note)
+                if (row.language === "en") verify(note !== perk.note, perk.name + ": missing English effect")
+                verify(text.indexOf(note) >= 0, perk.name + ": Wirkung fehlt")
                 verify(!/(^|\|)-\d/.test(text), perk.name + ": Bindestrich statt Minuszeichen")
                 compare(find(page, "badge").text, PerkView.STATES[PerkView.perkState(page.profile, perk)].text)
                 fits(page, perk.name)

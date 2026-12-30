@@ -62,6 +62,8 @@ const BRIEF = [["Aktionspunkte", "AP"], ["Aktionspunkt", "AP"], ["Chance auf fre
 // number, unit and the noun after it stay together when wrapping
 export const tie = text => text.replace(/(\d) (%|kg|AP|×)/g, "$1\u00a0$2").replace(/× (\S)/g, "×\u00a0$1").replace(/([Ss]tufe) (\d)/g, "$1\u00a0$2").replace(/(\d) von (?=\d)/g, "$1\u00a0von\u00a0").replace(/(\d(?:\u00a0(?:%|kg|AP))?) (?=[A-ZÄÖÜ])/g, "$1\u00a0")
 export const brief = text => { for (const pair of BRIEF) text = text.replace(pair[0], pair[1]); return tie(text) }
+// A summary may combine a base value with several signed modifiers. Preserve decimal commas.
+export const modifiers = (text, translate) => text.split(/, (?=[+−±-]\d)/).map(translate).join(", ")
 // shorten a list of values to as many lines as there is room for: whole values are dropped at the end. letters: characters per line, estimated
 export function fit(text, letters, lines) {
     const parts = text.split(", ")
@@ -98,9 +100,12 @@ export const sentences = texts => texts.map(text => /[.?…]»?$/.test(text) ? t
 // shorten text at the last sentence end that fits into most characters
 export function excerpt(text, most) {
     if (text.length <= most) return text
-    const cut = text.slice(0, most), end = Math.max(cut.lastIndexOf(". "), cut.lastIndexOf("? "), cut.lastIndexOf(".» "), cut.lastIndexOf("?» "))
-    const out = end > 0 ? cut.slice(0, end + (cut[end + 1] === "»" ? 2 : 1)) : cut.slice(0, cut.lastIndexOf(" ")) + " …"
-    return out.lastIndexOf("«") > out.lastIndexOf("»") ? out + "»" : out          // cut off in the middle of a speech
+    const cut = text.slice(0, most)
+    const end = cut.match(/^.*[.?…][»”]? /)
+    const out = end ? end[0].trim() : cut.slice(0, cut.lastIndexOf(" ")) + " …"
+    if (out.lastIndexOf("«") > out.lastIndexOf("»")) return out + "»"
+    if (out.lastIndexOf("“") > out.lastIndexOf("”")) return out + "”"
+    return out
 }
 // Main.qml reports at start what happens on turning pages: clean the display, briefly lock input
 let leafed = null

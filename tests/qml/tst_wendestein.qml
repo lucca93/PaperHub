@@ -87,7 +87,9 @@ Item {
         function noProblems() { compare(problems.join("\n"), "") }
 
 
-        function test_layout() {
+        function test_layout_data() { return [{tag:"de",language:"de"}, {tag:"en",language:"en"}] }
+        function test_layout(data) {
+            Prefs.language=data.language
             launch(); look("home")
             tap("rules"); look("guide"); tap("back")
             tap("new"); look("setup")
@@ -95,6 +97,7 @@ Item {
             for(let i=0;i<5;i++) { tap("skin."+i); tap("size."+(i%4)); look("skin"+i) }
             tap("walls.0"); tap("layout.1"); tap("back")
             tap("series"); tap("format.1"); tap("time.0"); compare(game.options.minutes,5); look("series")
+            if (data.language==="en") verify(says("5 min"))
             tap("more"); compare(game.options.rounds,4)
             tap("back")
             tap("options"); tap("handoff.0"); tap("rotate.0"); look("options")
@@ -102,7 +105,13 @@ Item {
             game.choose({names:["WWWWWWWWWWWWWW","WWWWWWWWWWWWWM"]})
             look("long")
             tap("begin"); look("ready"); tap("ready"); look("play")
-            tapCell("board",firstMove()); look("draft"); tap("confirm")
+            tapCell("board",firstMove()); look("draft")
+            if (data.language==="en") {
+                verify(says("Game 1 / 4"))
+                verify(says("Preview"))
+                verify(says("1 flipped"))
+            }
+            tap("confirm")
             tap("ready"); game.expire(); look("result")
             tap("advance"); tap("ready"); game.expire()
             tap("advance"); tap("ready"); game.expire()
@@ -360,7 +369,7 @@ Item {
         }
         function test_nameAndClock() {
             launch(); tap("new"); tap("name.0")
-            for(let i=0;i<8;i++)tap("key.erase")
+            verify(says("Person 1"))
             type("Änne"); tap("keyboard.accept")
             compare(game.options.names[0],"Änne")
             tap("series"); tap("time.0"); tap("back"); tap("begin")

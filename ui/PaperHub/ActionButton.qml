@@ -14,26 +14,38 @@ Rectangle {
     readonly property bool filled: enabled && (kind === "primary") !== area.pressed
     signal clicked()
 
-    implicitWidth: Math.max(300, content.implicitWidth + 80)
+    implicitWidth: Math.max(300, content.naturalWidth + 80)
     implicitHeight: Theme.touch
     radius: Theme.radius
     color: filled ? fill : enabled && kind !== "primary" ? colors.face : "transparent"
     border.color: enabled ? accent : colors.faint
     border.width: !enabled || kind === "quiet" && !area.pressed ? 2 : 4     // disabled is recognisable even without colour
 
-    Row {
+    Item {
         id: content
+        readonly property int iconSpace: icon.visible ? icon.width + 18 : 0
+        readonly property real naturalWidth: caption.implicitWidth + iconSpace
         anchors.centerIn: parent
-        spacing: 18
+        width: Math.min(naturalWidth, Math.max(0, button.width - 40))
+        height: button.height - 16
         Image {
+            id: icon
             visible: button.iconSource.toString() !== ""
             source: button.iconSource
             sourceSize: Qt.size(56, 56)
             anchors.verticalCenter: parent.verticalCenter
         }
         Label {
-            anchors.verticalCenter: parent.verticalCenter
+            id: caption
+            x: content.iconSpace
+            width: Math.max(0, content.width - x)
+            height: parent.height
             text: I18n.tr(button.text)
+            horizontalAlignment: Text.AlignHCenter
+            wrapMode: Text.Wrap
+            maximumLineCount: 2
+            fontSizeMode: Text.Fit
+            minimumPixelSize: 28
             font.pixelSize: button.textSize
             font.weight: 700
             font.variableAxes: ({ wght: 700, wdth: 85 })

@@ -20,8 +20,8 @@ Item {
                 required property var modelData
                 required property int index
                 width:1500; height:186; radius:10; color:P.ivory; border.width:4; border.color:app.table.panel
-                Label { x:32; y:24; width:1020; role:"body"; font.variableAxes:({wght:700,wdth:80}); text:I18n.tr(Theme.unbroken(parent.modelData.o.names.join("   /   "))) }
-                Label { x:32; y:104; text:I18n.tr(parent.modelData.count.join(" : ")+"   ·   "+T.dimensions(parent.modelData.o.n)+"   ·   "+T.round+" "+parent.modelData.round+" / "+parent.modelData.o.rounds) }
+                Label { x:32; y:24; width:1020; role:"body"; font.variableAxes:({wght:700,wdth:80}); text:Theme.unbroken(parent.modelData.o.names.map(name=>I18n.playerName(name)).join("   /   ")) }
+                Label { x:32; y:104; text:parent.modelData.count.join(" : ")+"   ·   "+T.dimensions(parent.modelData.o.n)+"   ·   "+I18n.tr(T.round+" "+parent.modelData.round+" / "+parent.modelData.o.rounds) }
                 ActionButton { objectName:"review."+parent.index; x:1076; y:35; width:392; text:T.playAgain; kind:"secondary"; onClicked:app.review(parent.modelData) }
             }
         }

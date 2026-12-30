@@ -591,7 +591,18 @@ function weaponLines(item, s) {
 }
 function setText(id) {
     const set = setOf(id)
-    return { id: "set_" + id, name: "Set «" + set.name + "»", text: set.steps.map(one => one.n + " Teile: " + Object.keys(one.stats).map(key => say(key, one.stats[key])).join(", ") + (one.fx ? ", «" + SET_TEXT[one.fx].name + "»: " + SET_TEXT[one.fx].text : "")).join(" · ") }
+    const steps = set.steps.map(one => ({
+        count: one.n,
+        stats: Object.keys(one.stats).map(key => say(key, one.stats[key])),
+        effect: one.fx ? SET_TEXT[one.fx] : null
+    }))
+    return {
+        id: "set_" + id,
+        name: "Set «" + set.name + "»",
+        text: steps.map(one => one.count + " Teile: " + one.stats.join(", ")
+            + (one.effect ? ", «" + one.effect.name + "»: " + one.effect.text : "")).join(" · "),
+        steps
+    }
 }
 // Installed modules for the picture: { slot: id }, null without modules
 export function fittedOf(item) {

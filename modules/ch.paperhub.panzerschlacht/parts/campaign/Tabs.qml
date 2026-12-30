@@ -42,6 +42,7 @@ Item {
                 Image { visible: tab.picture !== ""; anchors.verticalCenter: parent.verticalCenter; width: 46; height: 46; source: tab.picture; sourceSize: Qt.size(46, 46) }
                 Sign { visible: tab.sign !== ""; anchors.verticalCenter: parent.verticalCenter; width: 38; height: 38; name: tab.sign; tint: tab.front }
                 NameLabel {
+                    id: caption
                     readonly property int most: tab.width - 20 - (tab.picture !== "" ? 56 : 0) - (tab.sign !== "" ? 48 : 0) - (mark.visible ? mark.width + 10 : 0)
                     anchors.verticalCenter: parent.verticalCenter
                     width: Math.min(most, Math.ceil(wish.advanceWidth) + 2)
@@ -52,7 +53,7 @@ Item {
                 }
                 CountMark { id: mark; anchors.verticalCenter: parent.verticalCenter; count: tab.modelData.count || 0 }
             }
-            TextMetrics { id: wish; font.family: Theme.sans; font.pixelSize: 32; font.weight: 700; font.variableAxes: ({ wght: 700, wdth: 85 }); text: tab.modelData.text }
+            TextMetrics { id: wish; font.family: Theme.sans; font.pixelSize: 32; font.weight: 700; font.variableAxes: ({ wght: 700, wdth: 85 }); text: caption.text }
             MouseArea { id: touch; objectName: "tap"; anchors.fill: parent; enabled: !tab.chosen && !tab.locked; onClicked: tabs.picked(tab.modelData.value) }
         }
     }

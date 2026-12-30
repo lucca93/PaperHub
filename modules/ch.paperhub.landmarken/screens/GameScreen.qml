@@ -1,5 +1,5 @@
 import QtQuick
-import PaperHub 1.4
+import PaperHub 1.5
 import PaperHub.Host 1.0
 import "../rules/tiles.mjs" as Tiles
 import "../rules/buildings.mjs" as Buildings
@@ -479,24 +479,29 @@ Paper {
             fontSizeMode: Text.HorizontalFit
             minimumPixelSize: 28
             color: page.hint !== "" ? Look.RED : Theme.ink
-            text: I18n.tr((function() {
-                if (page.hint !== "") return page.hint
-                if (page.notice !== "") return page.notice
-                if (page.panel === "rueckblick") return "Was bisher geschah"
-                if (page.panel === "karte") return page.card.name
-                if (page.panel === "ereignis") return "Ereignisse"
-                if (page.panel === "gegner") return !page.waiting && page.me.kind === "computer" && page.match.phase !== "ende" ? page.me.name + " denkt nach" : ""
-                if (page.advising) return "Der Rat denkt nach"
-                const who = page.severalHumans ? page.me.name + ": " : ""
-                if (page.topic === "rat") return "Der Rat empfiehlt" + (({ merken: ": Merken", auslage: ": Neue Auslage", ende: ": Zug beenden" })[page.advice.step] || " diesen Zug")
-                if (page.bank) return who + "Tausche bei der Bank"
-                if (page.match.phase === "legen") return who + (page.slot < 0 ? "Wähle ein Plättchen" : !sheet.touchable ? "Tippe auf die Karte, um sie zu vergrössern" : !page.draft ? "Wähle ein Feld. «Zurücknehmen» legt das Plättchen zurück"
+            text: {
+                if (page.hint !== "") return I18n.tr(page.hint)
+                if (page.notice !== "") return I18n.tr(page.notice)
+                if (page.panel === "rueckblick") return I18n.tr("Was bisher geschah")
+                if (page.panel === "karte") return I18n.tr(page.card.name)
+                if (page.panel === "ereignis") return I18n.tr("Ereignisse")
+                if (page.panel === "gegner") return !page.waiting && page.me.kind === "computer" && page.match.phase !== "ende"
+                    ? I18n.format("%1 denkt nach", [I18n.tr(page.me.name)]) : ""
+                if (page.advising) return I18n.tr("Der Rat denkt nach")
+                if (page.topic === "rat") {
+                    const action = ({ merken: "Merken", auslage: "Neue Auslage", ende: "Zug beenden" })[page.advice.step]
+                    return action ? I18n.format("Der Rat empfiehlt: %1", [I18n.tr(action)]) : I18n.tr("Der Rat empfiehlt diesen Zug")
+                }
+                const who = page.severalHumans ? I18n.playerName(page.me.name) + ": " : ""
+                if (page.bank) return who + I18n.tr("Tausche bei der Bank")
+                if (page.match.phase === "legen") return who + I18n.tr(page.slot < 0 ? "Wähle ein Plättchen" : !sheet.touchable ? "Tippe auf die Karte, um sie zu vergrössern" : !page.draft ? "Wähle ein Feld. «Zurücknehmen» legt das Plättchen zurück"
                     : page.draft.rots.length > 1 ? "Tippe nochmals auf das Feld, um zu drehen" : "Hier passt nur diese Drehung")
-                if (page.buildsLeft === 0) return who + "Gebaut. Beende deinen Zug"
-                if (!page.sites.length) return who + "Hier lässt sich nichts bauen. Beende deinen Zug"
-                if (page.option) return who + Buildings.kindOf(page.building).name + " auf «" + Tiles.TILES[page.match.tiles.find(entry => entry.x === page.site.x && entry.y === page.site.y).tile].name + "»"
-                return who + (page.buildsLeft > 1 ? "Wähle ein Gebäude. Du darfst zweimal bauen" : page.match.used.builds ? "Baue noch einmal oder beende den Zug" : "Wähle ein Gebäude oder beende den Zug")
-            })())
+                if (page.buildsLeft === 0) return who + I18n.tr("Gebaut. Beende deinen Zug")
+                if (!page.sites.length) return who + I18n.tr("Hier lässt sich nichts bauen. Beende deinen Zug")
+                if (page.option) return who + I18n.format("%1 auf «%2»", [I18n.tr(Buildings.kindOf(page.building).name),
+                    I18n.tr(Tiles.TILES[page.match.tiles.find(entry => entry.x === page.site.x && entry.y === page.site.y).tile].name)])
+                return who + I18n.tr(page.buildsLeft > 1 ? "Wähle ein Gebäude. Du darfst zweimal bauen" : page.match.used.builds ? "Baue noch einmal oder beende den Zug" : "Wähle ein Gebäude oder beende den Zug")
+            }
         }
 
         // display and reserve slot
@@ -687,8 +692,8 @@ Paper {
             if (option) lines.push(Buildings.kindOf(building).text)
             if (option && !possible) lines.push("Dafür fehlen dir Rohstoffe.")
             else if (option && !option.affordable) lines.push(Texts.tradeText(Engine.tradePlan(match, option.cost)))
-            return Texts.fitLines(lines.concat(preview ? preview.lines : []), 84, 5).join("\n") || "Keine Punkte, aber Platz für mehr."
-        case "zug": return preview && Texts.fitLines(preview.lines, 84, 5).join("\n") || "Dieser Zug brachte bisher keine Punkte."
+            return Texts.fitLines(lines.concat(preview ? preview.lines : []), 84, 5, line => I18n.tr(line)).join("\n") || "Keine Punkte, aber Platz für mehr."
+        case "zug": return preview && Texts.fitLines(preview.lines, 84, 5, line => I18n.tr(line)).join("\n") || "Dieser Zug brachte bisher keine Punkte."
         case "hinweis": lines.push(lesson.text); break
         default:
             // what happened last, own fulfilled contracts first
@@ -696,6 +701,6 @@ Paper {
         }
         const recaps = match.phase === "legen" ? Texts.recapsBefore(match) : []
         for (const recap of recaps) lines.push(recaps.length > 1 || lines[0] !== "" ? [recap.brief, recap.short] : [recap.text, recap.brief])
-        return Texts.fitLines(lines.filter(line => line !== ""), 104, 5).join("\n") || "Lege Plättchen an, baue darauf und verbinde deine Orte."
+        return Texts.fitLines(lines.filter(line => line !== ""), 104, 5, line => I18n.tr(line)).join("\n") || "Lege Plättchen an, baue darauf und verbinde deine Orte."
     }
 }

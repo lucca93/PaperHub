@@ -25,8 +25,9 @@ export function ruleText(setup) {
     return rule.text ? "Sonderregel: " + rule.text : ""
 }
 // What is new in a chapter, followed by the special rule
-export function chapterNote(chapter) {
-    return [chapter.adds ? chapter.adds + "." : "", ruleText({ scenario: chapter.setup.scenario, chapter: chapter.id })].filter((text, at, all) => text !== "" && all.indexOf(text) === at).join(" ")
+export function chapterNote(chapter, display = value => value) {
+    return [chapter.adds ? chapter.adds + "." : "", ruleText({ scenario: chapter.setup.scenario, chapter: chapter.id })]
+        .filter((text, at, all) => text !== "" && all.indexOf(text) === at).map(display).join(" ")
 }
 export function levelName(player) { return player.level ? levelById(player.level).name : "Mensch" }
 export function namesText(players) { return listText(players.map(player => player.name)) }

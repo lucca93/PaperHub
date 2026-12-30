@@ -1,5 +1,5 @@
 import QtQuick
-import PaperHub 1.4
+import PaperHub 1.5
 import "../rules/tiles.mjs" as Tiles
 import "../rules/words.mjs" as Words
 import "look.mjs" as Look
@@ -80,7 +80,8 @@ Item {
             objectName: "bank.trade"
             width: bank.closeX - 12; height: 120
             kind: "haupt"; sign: "tauschen"
-            text: bank.ready ? bank.rates[bank.give] + " " + Words.GOODS[bank.give] + " gegen 1 " + Words.GOODS[bank.take] : "Tauschen"
+            text: bank.ready ? I18n.format("%1 %2 gegen 1 %3",
+                [bank.rates[bank.give], I18n.tr(Words.GOODS[bank.give]), I18n.tr(Words.GOODS[bank.take])]) : "Tauschen"
             enabled: bank.ready
             onClicked: bank.traded(Tiles.RESOURCES[bank.give], Tiles.RESOURCES[bank.take])
         }

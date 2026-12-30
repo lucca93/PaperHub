@@ -1,5 +1,5 @@
 import QtQuick
-import PaperHub 1.4
+import PaperHub 1.5
 import "../parts"
 import "../parts/look.mjs" as Look
 import "../rules/held.mjs" as Held
@@ -10,7 +10,8 @@ import "../rules/balance/held.mjs" as Numbers
 Frame {
     id: page
     property var args: ({})
-    property string name: args.name || "Neun"                                  // "Restart" brings the previous details along
+    readonly property string defaultName: I18n.tr("Neun")
+    property string name: args.name || defaultName                              // "Restart" brings the previous details along
     property int face: args.face ? Number(args.face.slice(2)) || 1 : 1
     property string origin: args.origin || ""
     property var attrs: null                    // null: the origin's suggestion
@@ -31,6 +32,11 @@ Frame {
         for (const one of view.attrs) next[one.id] = one.value + (one.id === id ? by : 0)
         attrs = next
     }
+    function equipmentHint() {
+        const weapons = from.weapons.map(name => I18n.tr(name)).join(" " + I18n.tr("und") + " ")
+        const attributes = from.bonus.map(one => "+" + one.value + " " + I18n.tr(one.name)).join(", ")
+        return Look.tie(I18n.format("Du beginnst mit %1. %2", [weapons, attributes]))
+    }
 
     // ---- Face and name
     Portrait { width: 420; height: 520; face: "h_" + page.face }
@@ -38,11 +44,11 @@ Frame {
     Rectangle {
         x: 444; width: 756; height: 116; radius: 10; color: Look.C.card; border.width: 3; border.color: Look.C.line
         Sign { x: 24; anchors.verticalCenter: parent.verticalCenter; size: 64; name: "charakter" }
-        Txt { objectName: "erstellen.angabe"; x: 110; width: 622; height: parent.height; verticalAlignment: Text.AlignVCenter; role: "strong"; size: 44; text: I18n.tr(page.name); wrapMode: Text.NoWrap; fontSizeMode: Text.HorizontalFit; minimumPixelSize: 28; elide: Text.ElideRight }
+        Txt { objectName: "erstellen.angabe"; x: 110; width: 622; height: parent.height; verticalAlignment: Text.AlignVCenter; role: "strong"; size: 44; text: page.name; wrapMode: Text.NoWrap; fontSizeMode: Text.HorizontalFit; minimumPixelSize: 28; elide: Text.ElideRight }
     }
     Key {
         objectName: "erstellen.name"; x: 1224; width: 300; height: 116; text: "Ändern"
-        onClicked: page.game.type({ title: "Name für Person 1", value: page.name, maximum: Numbers.NAME_MAX, placeholder: "Neun" }, text => { page.name = Held.cleanName(text, "Neun") })
+        onClicked: page.game.type({ title: "Name für Person 1", value: page.name, maximum: Numbers.NAME_MAX, placeholder: page.defaultName }, text => { page.name = Held.cleanName(text, page.defaultName) })
     }
     Grid {
         x: 444; y: 136; columns: 5; spacing: 12
@@ -85,10 +91,10 @@ Frame {
             objectName: "erstellen.angaben"
             x: 864; width: 632; spacing: 2; anchors.verticalCenter: parent.verticalCenter
             Txt { width: parent.width; role: "strong"; text: I18n.tr(page.from.trait.name) }
-            Txt { width: parent.width; size: 29; text: I18n.tr(Look.tie(page.from.trait.lines.map(one => one.text).join(", "))); maximumLineCount: 2; elide: Text.ElideRight }
+            Txt { width: parent.width; size: 29; text: Look.tie(page.from.trait.lines.map(one => I18n.tr(one.text)).join(", ")); maximumLineCount: 2; elide: Text.ElideRight }
             Txt { width: parent.width; role: "strong"; color: Look.C.tone; text: I18n.tr("Fähigkeit: " + page.from.ability.name); wrapMode: Text.NoWrap; elide: Text.ElideRight }
             Txt { width: parent.width; size: 29; text: I18n.tr(page.from.ability.text); maximumLineCount: 3; elide: Text.ElideRight }
-            Txt { width: parent.width; size: 29; color: Look.C.soft; text: I18n.tr(Look.tie("Du beginnst mit " + page.from.weapons + ". " + page.from.bonus)); maximumLineCount: 2; elide: Text.ElideRight }
+            Txt { width: parent.width; size: 29; color: Look.C.soft; text: page.equipmentHint(); maximumLineCount: 2; elide: Text.ElideRight }
         }
     }
 
@@ -128,7 +134,7 @@ Frame {
     Txt { y: 1836; width: 700; height: 120; verticalAlignment: Text.AlignVCenter; text: I18n.tr(page.grade.text); size: 32; maximumLineCount: 3; color: page.grade.last ? Look.C.bad : Look.C.ink }
 
     Key {
-        objectName: "erstellen.los"; x: parent.width - 800; y: page.space.height - 120; width: 800; height: 120; kind: "main"; size: 46; text: "Partie beginnen"; sub: page.name + ", " + page.from.name.slice(0, 1).toLowerCase() + page.from.name.slice(1)
+        objectName: "erstellen.los"; x: parent.width - 800; y: page.space.height - 120; width: 800; height: 120; kind: "main"; size: 46; text: "Partie beginnen"; sub: page.name + ", " + I18n.tr(page.from.name)
         enabled: page.view.ok; reason: page.view.reason
         onClicked: {
             if (page.before === null) { page.begin(); return }

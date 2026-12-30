@@ -29,7 +29,7 @@ SheetFrame {
     Pager { id: pager; y: 1740; count: page.pages.length; onPageChanged: page.turned() }
 
     component Head: Script { width: 1500; height: 72; size: 60; strength: 700 }
-    component Prose: Label { property string say; text: I18n.tr(Pages.tied(say)); width: 1500; wrapMode: Text.WordWrap; font.pixelSize: 36; lineHeight: 1.1; verticalAlignment: Text.AlignTop }
+    component Prose: Label { property string say; text: Pages.tied(I18n.tr(say)); width: 1500; wrapMode: Text.WordWrap; font.pixelSize: 36; lineHeight: 1.1; verticalAlignment: Text.AlignTop }
     // row with icon and text
     component Point: Item {
         property string sign
@@ -43,7 +43,7 @@ SheetFrame {
         id: goal
         Column {
             spacing: 24
-            Head { text: "Darum geht es" }
+            Head { text: I18n.tr("Darum geht es") }
             Prose { say: "Alle legen an derselben Karte. Du baust darauf Höfe, Dörfer, Burgen und Häfen. Wer am Ende die meisten Punkte hat, gewinnt." }
             Scene {
                 anchors.horizontalCenter: parent.horizontalCenter
@@ -53,12 +53,12 @@ SheetFrame {
                     { id: "waldbogen", x: 0, y: 1, rot: 1, kind: "saegewerk", coat: "hirsch" }, { id: "marktplatz", x: 1, y: 1, rot: 0 }, { id: "landstrasse", x: 2, y: 1, rot: 1, kind: "handelsposten", coat: "fisch" }
                 ]
             }
-            Head { text: "Dein Zug" }
+            Head { text: I18n.tr("Dein Zug") }
             Point { sign: "stapel"; text: "Wähle eines der drei offenen Plättchen und lege es an die Karte." }
             Point { sign: "bauen"; text: "Baue, wenn du willst, ein Gebäude auf das neue Plättchen oder auf eines der acht Felder darum." }
             Point { sign: "weiter"; text: "Beende den Zug. Deine Gebäude liefern Rohstoffe, und die nächste Person ist dran." }
             Prose { say: "Jeden Schritt kannst du zurücknehmen, bis du den Zug beendest oder neue Plättchen aufdeckst." }
-            Head { text: "Ende der Partie" }
+            Head { text: I18n.tr("Ende der Partie") }
             Point { sign: "runde"; text: "Eine kurze Partie dauert " + page.b.rounds.kurz + " Runden, eine mittlere " + page.b.rounds.mittel + " und eine lange " + page.b.rounds.lang + ". Ausser dem Königreich hat jede Landschaft eine Sonderregel. Sie steht im Menü." }
             Point { sign: "punkte"; text: "Danach kommen Punkte für offene Gebiete, Mühlen, Meisterwerke und übrige Rohstoffe dazu. Bei Gleichstand entscheiden die Zahl der Gebäude und dann die übrigen Rohstoffe." }
         }
@@ -67,7 +67,7 @@ SheetFrame {
         id: laying
         Column {
             spacing: 20
-            Head { text: "Plättchen legen" }
+            Head { text: I18n.tr("Plättchen legen") }
             Prose { say: "Berührte Seiten müssen zusammenpassen: Wald an Wald, Strasse an Strasse, Wiese an Wiese. Fluss und See sind verschieden." }
             Row {
                 spacing: 90
@@ -86,7 +86,7 @@ SheetFrame {
             Point { sign: "drehen-rechts"; text: "Drehe das Plättchen mit den Tasten oder tippe nochmals auf sein Feld." }
             Point { sign: "punkte"; text: page.points(page.b.touchPoints) + " gibt es für jede Seite, an der Wald, Gebirge, Strasse, Fluss oder See zusammenwachsen. Wiesen zählen nicht." }
             Point { sign: "merken"; text: "Einmal je Zug darfst du vor dem Legen ein Plättchen auf deinen Merkplatz legen oder für " + page.b.swapCost + " Gold drei neue aufdecken. Passt keines an die Karte, sind die neuen kostenlos." }
-            Head { text: "Rohstoffe und Bank" }
+            Head { text: I18n.tr("Rohstoffe und Bank") }
             Row {
                 spacing: 15
                 Repeater {
@@ -97,7 +97,7 @@ SheetFrame {
                         width: 363; height: 156
                         Sign { x: 20; y: 24; name: good.modelData.id; size: 108 }
                         Script { x: 140; y: 26; width: 214; height: 56; size: 46; text: I18n.tr(good.modelData.name) }
-                        Label { x: 140; y: 82; width: 214; height: 44; font.pixelSize: 32; text: I18n.tr(good.modelData.from) }
+                        Label { x: 140; y: 82; width: 214; height: 44; font.pixelSize: 32; fontSizeMode: Text.HorizontalFit; minimumPixelSize: 28; text: I18n.tr(good.modelData.from) }
                     }
                 }
             }
@@ -110,7 +110,7 @@ SheetFrame {
         id: building
         Column {
             spacing: 18
-            Head { text: "Bauen" }
+            Head { text: I18n.tr("Bauen") }
             Prose { say: "Einmal je Zug, auf dem neuen Plättchen oder auf einem Feld darum. Auf jedem Plättchen steht höchstens ein Gebäude. Ein eigenes Dorf baust du überall zur Stadt aus." }
             Grid {
                 columns: 3
@@ -137,7 +137,7 @@ SheetFrame {
         id: landmarks
         Column {
             spacing: 14
-            Head { text: "Landmarken" }
+            Head { text: I18n.tr("Landmarken") }
             Prose { say: "Auf manchen Plättchen steht schon etwas. Das passende Gebäude kostet dort " + page.b.landmarkDiscount + " Rohstoffe weniger und bringt " + page.points(page.b.landmarkPoints) + " mehr. Ein Kloster macht Routen wertvoll." }
             Grid {
                 columns: 3
@@ -148,7 +148,7 @@ SheetFrame {
                     Mark {}
                 }
             }
-            Head { text: "Ereignisse" }
+            Head { text: I18n.tr("Ereignisse") }
             Prose { say: "Sind sie eingeschaltet, gilt alle " + page.b.eventEvery + " Runden eines. Eine Runde vorher steht es oben angekündigt." }
             Grid {
                 columns: 2
@@ -181,7 +181,7 @@ SheetFrame {
         id: routes
         Column {
             spacing: 21
-            Head { text: "Handelsrouten" }
+            Head { text: I18n.tr("Handelsrouten") }
             Prose { say: "Eine Route verbindet zwei Orte über Strassen, ohne dass ein dritter Ort dazwischen liegt. Orte sind Dörfer, Städte, Handelsposten und Häfen, dazu Weiler, Marktplatz, Kloster und Anlegestelle." }
             Scene {
                 anchors.horizontalCenter: parent.horizontalCenter
@@ -207,7 +207,7 @@ SheetFrame {
             Point { sign: "gold"; text: "Dazu gibt es " + page.b.routeGold + " Gold. Ein Kloster am Ende bringt " + page.points(page.b.routeAbbey) + " mehr, deine Stadt " + page.points(page.b.routeCity) + "." }
             Point { sign: "wasser"; text: "Häfen und Anlegestellen verbinden sich genauso über Fluss und See. Auch das sind Handelsrouten." }
             Point { sign: "hinweis"; text: "Jedes Paar von Orten zählt für dich nur einmal. Baust du später auch am anderen Ende, bringt dasselbe Paar nichts mehr." }
-            Head { text: "Aufträge" }
+            Head { text: I18n.tr("Aufträge") }
             Point { sign: "auftrag"; text: page.b.commonOrders + " Aufträge gelten für alle. Wer einen zuerst erfüllt, erhält " + page.points(page.b.orderFirst) + ", ebenso alle, die es noch in derselben Runde schaffen. Später gibt es " + page.b.orderLater + "." }
             Point { sign: "auftrag"; text: "Dazu hast du eigene Aufträge: " + page.b.ownOrders.kurz + " in kurzen und mittleren Partien, " + page.b.ownOrders.lang + " in langen. Jeder bringt " + page.points(page.b.orderOwn) + "." }
         }
@@ -216,7 +216,7 @@ SheetFrame {
         id: areas
         Column {
             spacing: 22
-            Head { text: "Gebiete und Einfluss" }
+            Head { text: I18n.tr("Gebiete und Einfluss") }
             Prose { say: "Zusammenhängender Wald und zusammenhängendes Gebirge sind Gebiete. Ab " + page.b.areaMinimum + " Plättchen bringen sie Punkte, sobald keine Seite mehr offen ist. Der Rand der Karte gilt als geschlossen." }
             Scene {
                 anchors.horizontalCenter: parent.horizontalCenter
@@ -231,7 +231,7 @@ SheetFrame {
             Point { sign: "haken"; text: "Wer das letzte Plättchen legt und so ein Gebiet schliesst, erhält dafür " + page.points(page.b.areaClose) + ", egal, wem es gehört." }
             Point { sign: "bauen"; text: "Jedes Gebäude hat Einfluss " + page.b.buildings.hof.influence + ", eine Stadt " + page.b.buildings.stadt.influence + ", eine Burg " + page.b.buildings.burg.influence + ". Meisterwerke haben Einfluss " + page.b.buildings.dom.influence + ", die Bergfeste " + page.b.buildings.bergfeste.influence + ". Burg und Bergfeste wirken auch auf die acht Felder um sie herum." }
             Point { sign: "gebiet-gebirge"; text: "Hat beim Schliessen niemand Einfluss, zählt das Gebiet erst am Schluss, dann voll. Offene Gebiete zählen am Schluss die Hälfte." }
-            Head { text: "Mühlen" }
+            Head { text: I18n.tr("Mühlen") }
             Point { sign: "nahrung"; text: "Eine Mühle bringt am Schluss " + page.points(page.b.millPoints) + " je Bauernhof auf den acht Feldern darum, höchstens " + page.b.millCap + ". Auch fremde Höfe zählen." }
         }
     }
@@ -239,7 +239,7 @@ SheetFrame {
         id: works
         Column {
             spacing: 14
-            Head { text: "Meisterwerke" }
+            Head { text: I18n.tr("Meisterwerke") }
             Prose { say: "Sind sie eingeschaltet, stehen in kurzen Partien " + page.b.workCount.kurz + " davon bereit, sonst " + page.b.workCount.mittel + ". Jedes entsteht nur einmal. Es gelten dieselben Bauplätze wie für Gebäude." }
             Grid {
                 columns: 3
@@ -251,7 +251,7 @@ SheetFrame {
                         required property var modelData
                         width: 493; height: 262
                         Image { x: 12; y: 8; width: 88; height: 88; source: Look.buildingArt(work.modelData.id); sourceSize: Qt.size(88, 88) }
-                        Script { x: 108; y: 28; width: 264; height: 52; size: 38; text: I18n.tr(work.modelData.name) }
+                        Script { x: 108; y: 28; width: 264; height: 52; size: 38; fontSizeMode: Text.HorizontalFit; minimumPixelSize: 28; text: I18n.tr(work.modelData.name) }
                         Points { anchors { right: parent.right; rightMargin: 16 } y: 28; text: Buildings.numbersOf(work.modelData.id, "mittel").points; size: 38 }
                         Label { x: 18; y: 98; width: 460; height: 152; wrapMode: Text.WordWrap; verticalAlignment: Text.AlignTop; font.pixelSize: 28; lineHeight: 0.98; text: I18n.tr(Pages.tied(work.modelData.text)) }
                     }
@@ -259,7 +259,7 @@ SheetFrame {
             }
             Item {
                 width: 1500; height: 72
-                Head { text: "Gaben" }
+                Head { text: I18n.tr("Gaben") }
                 Label { x: 200; width: 1300; height: 80; horizontalAlignment: Text.AlignRight; font.pixelSize: 32; text: I18n.tr("Sind sie eingeschaltet, kann jede Figur etwas, das sonst niemand kann.") }
             }
             Grid {
@@ -273,7 +273,7 @@ SheetFrame {
                         readonly property var gift: Gifts.giftById(modelData.id)
                         width: 745; height: 184
                         Face { x: 16; y: 22; size: 140; player: ({ character: figure.modelData.id }) }
-                        Script { x: 172; y: 10; width: 500; height: 44; size: 38; text: I18n.tr(Setup.figureName(figure.modelData.id) + ": " + figure.gift.name) }
+                        Script { x: 172; y: 10; width: 500; height: 44; size: 38; fontSizeMode: Text.HorizontalFit; minimumPixelSize: 28; text: I18n.tr(Setup.figureName(figure.modelData.id)) + ": " + I18n.tr(figure.gift.name) }
                         Sign { x: 680; y: 14; name: "gabe-" + figure.modelData.id; size: 44 }
                         Label { x: 172; y: 56; width: 556; height: 116; wrapMode: Text.WordWrap; verticalAlignment: Text.AlignTop; font.pixelSize: 28; lineHeight: 0.96; text: I18n.tr(Pages.tied(figure.gift.text)) }
                     }
@@ -285,7 +285,7 @@ SheetFrame {
         id: more
         Column {
             spacing: 19
-            Head { text: "Die Chronik" }
+            Head { text: I18n.tr("Die Chronik") }
             Row {
                 anchors.horizontalCenter: parent.horizontalCenter
                 spacing: 60
@@ -293,13 +293,13 @@ SheetFrame {
             }
             Point { sign: "chronik"; text: Chronicle.CHAPTERS.length + " Kapitel in " + Chronicle.BOOKS.length + " Büchern führen dich durch das Spiel. Jedes hat drei Ziele, für jedes gibt es ein Siegel." }
             Point { sign: "siegel"; text: "Mit dem ersten Siegel öffnet sich das nächste Kapitel. Was dir einmal gehört, behältst du. Jedes Kapitel lässt sich nochmals spielen und beginnt immer gleich." }
-            Head { text: "Karte des Tages" }
+            Head { text: I18n.tr("Karte des Tages") }
             Point { sign: "kalender"; text: "Jeden Tag liegt eine neue Karte bereit, auf jedem Tablet dieselbe. Am Montag ist sie gemütlich, bis zum Sonntag wird sie anspruchsvoller." }
             Point { sign: "haken"; text: "Im Kalender bleiben dein erster und dein bester Versuch. Vergangene Tage kannst du nachholen." }
-            Head { text: "Der Rat" }
+            Head { text: I18n.tr("Der Rat") }
             Point { sign: "rat"; text: "In deinem Zug zeigt dir der Rat einen guten Zug. Ob du ihn spielst, entscheidest du. Der Rat achtet auf Punkte, nicht auf die Ziele des Kapitels." }
             Point { sign: "hinweis"; text: "Eine Partie mit Rat zählt nicht für Bestwerte und Stufen. In Buch 1 der Chronik darfst du ihn ohne Folgen fragen." }
-            Head { text: "Statistik und Ehrenzeichen" }
+            Head { text: I18n.tr("Statistik und Ehrenzeichen") }
             Point { sign: "punkte"; text: "Für jede Landschaft und Länge gibt es einen Bestwert. Es zählen freie Partien und der erste Versuch der Karte des Tages." }
             Point { sign: "ehrung"; text: Honors.HONORS.length + " Ehrenzeichen findest du unter «Statistik». Leistungen in einer Partie zählen in freien Partien und beim ersten Versuch der Karte des Tages, ohne Rat." }
             Point { sign: "statistik"; text: "Siege nach Stufe, Figur und Länge zählen in Kapiteln und bei der Karte des Tages beim ersten Versuch, später nur, wenn dir ein solcher Sieg noch fehlt." }

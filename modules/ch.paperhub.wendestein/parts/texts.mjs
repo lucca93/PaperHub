@@ -55,7 +55,7 @@ export const aids=[
 ]
 export const metrics=["Partien","Siege","Niederlagen","Remis","Siegquote","Höchste Steinzahl","Grösster Siegabstand","Längste Siegesserie","Steine im Schnitt"]
 export const formats=["Einzelpartie"].concat(lengths.slice(1).map(n=>"Best of "+n))
-export const custom="Frei", off="Ohne", tips=[
+export const custom="Feste Anzahl", off="Ohne Zeitlimit", tips=[
     ["Einschliessen","Setze einen Stein so, dass zwischen ihm und einem eigenen Stein eine lückenlose Reihe fremder Steine liegt. Die Linie darf waagrecht, senkrecht oder diagonal verlaufen."],
     ["Wenden","Alle eingeschlossenen Steine wechseln gleichzeitig die Seite. Jede der "+directions.length+" Richtungen zählt. Neu gewendete Steine lösen keine weitere Kette aus."],
     ["Aussetzen und gewinnen","Wer nicht setzen kann, setzt automatisch aus. Kann niemand mehr ziehen, gewinnt die Seite mit mehr Steinen. Bei Gleichstand endet die Partie unentschieden."],
@@ -66,13 +66,12 @@ export function length(o) { return o.custom ? custom+" · "+o.rounds : o.rounds=
 export function dimensions(n) { return n+" × "+n }
 export function cell(n,i) { return String.fromCharCode(65+i%n)+(1+Math.floor(i/n)) }
 export function time(ms) { const s=Math.ceil(ms/1000);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0") }
-export function number(n) { return String(n).replace(".",",") }
-export function scored(n) { return number(n)+" "+(n===1?"Punkt":points) }
+export function number(n, language) { return language==="en" ? String(n) : String(n).replace(".",",") }
+export function scored(n, language) { return number(n,language)+" "+(n===1?"Punkt":points) }
 export function held(n) { return n+" "+(n===1?"Stein":stones) }
 export function roundLabel(s) { return round+" "+(s.results.length+1)+" / "+s.o.rounds }
 export function summary(s) {
     return roundLabel(s)+", "+(s.over ? score+" "+s.count.join(" : ") : turn+" "+(s.moves.length+1)+", "+s.o.names[s.turn]+" am Zug")
 }
 export function select(i) { return player+(i+1) }
-export function final(w,names) { return w<0 ? tied : names[w]+" "+won }
 export function limit(n) { return n ? n+" "+minutes : off }

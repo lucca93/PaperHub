@@ -1,5 +1,5 @@
 import QtQuick
-import PaperHub 1.4
+import PaperHub 1.5
 
 // Chart of a player with a title row. Position and size depend only on side.
 Item {
@@ -24,7 +24,7 @@ Item {
         font.variableAxes: ({ wght: chart.active ? 700 : 500 })
         color: chart.active ? Theme.ink : Theme.muted
         elide: Text.ElideRight
-        text: I18n.tr("Gewässer von " + water.name)
+        text: I18n.format("Gewässer von %1", [I18n.playerName(water.name)])
     }
     Rectangle {
         visible: water.tag !== ""

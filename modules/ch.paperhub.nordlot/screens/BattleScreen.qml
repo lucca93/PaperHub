@@ -1,5 +1,5 @@
 import QtQuick
-import PaperHub 1.4
+import PaperHub 1.5
 import "../rules/nordlot.mjs" as Rules
 import "../parts"
 
@@ -80,7 +80,8 @@ Rectangle {
             fontSizeMode: Text.HorizontalFit
             minimumPixelSize: 46
             color: Theme.white
-            text: I18n.tr(screen.last ? screen.last.coord + ": " + ({ wasser: "Wasser", treffer: "Treffer", versenkt: "Versenkt" })[screen.last.result] : "Noch kein Schuss")
+            text: screen.last ? screen.last.coord + ": " + I18n.tr(({ wasser: "Wasser", treffer: "Treffer", versenkt: "Versenkt" })[screen.last.result])
+                              : I18n.tr("Noch kein Schuss")
         }
         Label {
             objectName: "resultDetail"
@@ -89,7 +90,8 @@ Rectangle {
             fontSizeMode: Text.HorizontalFit
             minimumPixelSize: 28
             elide: Text.ElideRight
-            text: I18n.tr(!screen.last ? "" : screen.last.kind ? screen.last.name : "Schuss von " + screen.view.names[screen.last.shooter])
+            text: !screen.last ? "" : screen.last.kind ? I18n.tr(screen.last.name)
+                : I18n.format("Schuss von %1", [I18n.playerName(screen.view.names[screen.last.shooter])])
         }
         Ship {      // the ship just sunk
             objectName: "resultShip"
@@ -118,9 +120,10 @@ Rectangle {
             maximumLineCount: 2
             elide: Text.ElideRight
             color: Theme.white
-            text: I18n.tr(screen.refusal || screen.notice || (screen.target < 0
-                ? "Tippe auf ein Feld im Gewässer von " + Theme.unbroken(screen.enemyName) + "."
-                : "Ein anderes Feld ändert das Ziel."))
+            text: screen.refusal || screen.notice ? I18n.tr(screen.refusal || screen.notice)
+                : screen.target < 0 ? I18n.format("Tippe auf ein Feld im Gewässer von %1.",
+                                                  [Theme.unbroken(I18n.playerName(screen.enemyName))])
+                : I18n.tr("Ein anderes Feld ändert das Ziel.")
         }
         ConsoleButton {
             objectName: "fire"
@@ -142,7 +145,7 @@ Rectangle {
             font.variableAxes: ({ wght: 450, wdth: 85 })
             elide: Text.ElideRight
             color: Theme.white
-            text: I18n.tr("Flotte von " + screen.enemyName)
+            text: I18n.format("Flotte von %1", [I18n.playerName(screen.enemyName)])
         }
         Label {
             objectName: "remaining"

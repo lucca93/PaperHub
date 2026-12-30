@@ -103,7 +103,7 @@ Item {
             Label { width: parent.width; role: "title"; text: I18n.tr("Noch kein Spiel installiert") }
             // Installation only happens while PaperHub is not running. So quit first.
             Label { objectName: "hub.howto"; width: parent.width; wrapMode: Text.WordWrap; text: I18n.tr("Beende zuerst PaperHub mit «Zurück zu reMarkable». Kopiere dann ein Spielmodul auf das Tablet und führe dort diesen Befehl aus. DATEI steht für den Pfad des Moduls.") }
-            Label { objectName: "hub.command"; width: parent.width; role: "mono"; text: "/home/root/paperhub/games-platform/ph modul-installieren DATEI" }
+            Label { objectName: "hub.command"; width: parent.width; role: "mono"; text: "/home/root/paperhub/games-platform/ph modul-installieren " + I18n.tr("DATEI") }
             Label { width: parent.width; wrapMode: Text.WordWrap; text: I18n.tr("Beim nächsten Start von PaperHub erscheint das Spiel hier.") }
         }
 

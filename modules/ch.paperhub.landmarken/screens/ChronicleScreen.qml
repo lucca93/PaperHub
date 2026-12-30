@@ -1,5 +1,5 @@
 import QtQuick
-import PaperHub 1.4
+import PaperHub 1.5
 import PaperHub.Host 1.0
 import "../rules/chronicle.mjs" as Chronicle
 import "../rules/scenarios.mjs" as Scenarios
@@ -30,8 +30,12 @@ SheetFrame {
     }
     // landscape, scope and opponents in one line
     function about(entry) {
-        const rivals = entry.players.slice(1).map(player => Setup.figureName(player.character))
-        return Scenarios.scenarioById(entry.setup.scenario).name + ", " + Pages.roundsOf(Object.assign({}, entry.setup, { chapter: entry.id })) + " Runden, gegen " + Words.listText(rivals)
+        const rivals = entry.players.slice(1).map(player => I18n.tr(Setup.figureName(player.character)))
+        const names = rivals.length < 2 ? rivals.join("") : rivals.slice(0, -1).join(", ") + I18n.tr(" und ") + rivals[rivals.length - 1]
+        const scenario = Scenarios.scenarioById(entry.setup.scenario)
+        return I18n.format("%1, %2 Runden, gegen %3", [
+            I18n.tr(scenario.name), Pages.roundsOf(Object.assign({}, entry.setup, { chapter: entry.id })), names
+        ])
     }
 
     Image { x: 210; width: 1080; height: 360; source: "../art/schmuck/buch-" + page.book.id + ".png"; sourceSize: Qt.size(1080, 360) }
@@ -58,7 +62,7 @@ SheetFrame {
                 border.width: shut ? 2 : next ? 6 : 4
                 Face { x: 24; y: 16; size: 162; opacity: row.open ? 1 : 0.4; player: ({ character: row.modelData.teller }) }
                 Script { x: 212; y: 18; width: 930; height: 62; size: 46; fontSizeMode: Text.HorizontalFit; minimumPixelSize: 38; text: I18n.tr(row.modelData.number + ". " + row.modelData.name) }
-                Label { x: 212; y: 80; width: 930; height: 46; font.pixelSize: 32; fontSizeMode: Text.HorizontalFit; minimumPixelSize: 28; text: I18n.tr(page.about(row.modelData)) }
+                Label { x: 212; y: 80; width: 930; height: 46; font.pixelSize: 32; fontSizeMode: Text.HorizontalFit; minimumPixelSize: 28; text: page.about(row.modelData) }
                 Label {
                     objectName: "state"
                     x: 212; y: 128; width: 930; height: 46

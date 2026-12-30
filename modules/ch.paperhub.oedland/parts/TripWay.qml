@@ -15,6 +15,19 @@ Item {
     readonly property bool told: aim !== null && !view.mission && !view.special
     onViewChanged: map.picked = null
 
+    function briefing() {
+        const lead = view.mission ? view.mission.text
+            : view.special ? view.special.reward
+            : told ? "" : "Ohne Auftrag. Am Ende des Wegs wartet, wer oder was das Gebiet beherrscht."
+        return [lead, aim ? aim.text : "", view.stageName + ", Gegner um Stufe " + view.lv + "."]
+            .filter(Boolean).map(text => I18n.tr(text)).join(" ")
+    }
+
+    function conditions() {
+        if (view.rules.length) return view.rules.map(one => I18n.tr(one.name)).join(", ") + "."
+        return I18n.tr(view.danger.name) + ": " + I18n.tr(view.danger.eased || view.danger.rule)
+    }
+
     // where and what for
     Rectangle {
         width: 1524; height: 212; color: Look.C.card; border.width: 4; border.color: Look.C.ink
@@ -24,15 +37,17 @@ Item {
         Column {
             x: 424; y: 14; width: 1080; spacing: 2
             Txt { width: parent.width; role: "strong"; size: 36; text: I18n.tr(part.view.mission ? part.view.mission.title : part.view.special ? part.view.special.name : part.told ? part.aim.title : "Freie Expedition"); wrapMode: Text.NoWrap; elide: Text.ElideRight }
-            Txt { width: parent.width; size: 30; text: I18n.tr((part.view.mission ? part.view.mission.text + " " : part.view.special ? part.view.special.reward + " " : part.told ? "" : "Ohne Auftrag. Am Ende des Wegs wartet, wer oder was das Gebiet beherrscht. ") + (part.aim ? part.aim.text + " " : "") + part.view.stageName + ", Gegner um Stufe " + part.view.lv + "."); maximumLineCount: 2; elide: Text.ElideRight }
-            Txt { width: parent.width; size: 30; color: Look.C.soft; text: I18n.tr(part.view.rules.length ? part.view.rules.map(one => one.name).join(", ") + "." : part.view.danger.name + ": " + (part.view.danger.eased !== "" ? part.view.danger.eased : part.view.danger.rule)); wrapMode: Text.NoWrap; elide: Text.ElideRight }
+            Txt { width: parent.width; size: 30; text: part.briefing(); maximumLineCount: 2; elide: Text.ElideRight }
+            Txt { width: parent.width; size: 30; color: Look.C.soft; text: part.conditions(); wrapMode: Text.NoWrap; fontSizeMode: Text.HorizontalFit; minimumPixelSize: 28; elide: Text.ElideRight }
         }
     }
 
     WayMap { id: map; objectName: "tour.karte"; y: 228; width: 1524; height: 594; map: part.view.map }
     Txt {
         y: 830; width: 1524; height: 48; verticalAlignment: Text.AlignVCenter; size: 31; wrapMode: Text.NoWrap; elide: Text.ElideRight; color: part.seen ? Look.C.ink : Look.C.soft
-        text: I18n.tr(part.seen ? part.seen.name + (part.seen.place !== "" && part.seen.place !== part.seen.name ? ", " + part.seen.place : "") + ": " + part.seen.text : "Noch " + Kern.plural(part.view.left, "Etappe", "Etappen") + " bis zum Ziel. Ein Tipp auf ein Zeichen sagt, was dort wartet.")
+        text: part.seen
+            ? I18n.tr(part.seen.name) + (part.seen.place !== "" && part.seen.place !== part.seen.name ? ", " + I18n.tr(part.seen.place) : "") + ": " + I18n.tr(part.seen.text)
+            : I18n.tr("Noch " + Kern.plural(part.view.left, "Etappe", "Etappen") + " bis zum Ziel. Ein Tipp auf ein Zeichen sagt, was dort wartet.")
     }
 
     // where to next
@@ -73,7 +88,7 @@ Item {
                 Txt { height: 50; verticalAlignment: Text.AlignVCenter; role: "num"; text: I18n.tr(Kern.comma(part.view.hero.rad)); wrapMode: Text.NoWrap }
             }
             Txt { width: parent.width; size: 30; color: part.view.food.missing ? Look.C.bad : Look.C.ink; text: I18n.tr(part.view.food.text); maximumLineCount: 2; elide: Text.ElideRight }
-            Txt { width: parent.width; size: 30; color: Look.C.soft; text: I18n.tr(part.view.lasting.length ? part.view.lasting.join(" ") : part.view.hero.hurt ? "Du bist schwer verletzt. Ein Verband oder ein Rastplatz wäre jetzt klug." : ""); maximumLineCount: 3; elide: Text.ElideRight }
+            Txt { width: parent.width; size: 30; color: Look.C.soft; text: part.view.lasting.length ? part.view.lasting.map(text => I18n.tr(text)).join(" ") : part.view.hero.hurt ? I18n.tr("Du bist schwer verletzt. Ein Verband oder ein Rastplatz wäre jetzt klug.") : ""; maximumLineCount: 3; elide: Text.ElideRight }
         }
     }
     Panel {
@@ -86,7 +101,7 @@ Item {
                 Meter { width: 640; height: 50; tone: part.view.bag.over ? Look.C.bad : Look.C.steel; value: part.view.bag.weight; maximum: part.view.bag.carry; text: part.view.bag.text }
             }
             Txt { visible: part.view.bag.note !== ""; width: parent.width; size: 30; color: part.view.bag.over ? Look.C.bad : Look.C.ink; text: I18n.tr(part.view.bag.note); maximumLineCount: 2; elide: Text.ElideRight }
-            Txt { width: parent.width; size: 30; color: Look.C.soft; text: I18n.tr(part.view.goods.length ? part.view.goods.map(one => one.text).join(", ") + "." : "Noch keine Marken und Rohstoffe gefunden."); maximumLineCount: part.view.bag.note !== "" ? 2 : 4; elide: Text.ElideRight }
+            Txt { width: parent.width; size: 30; color: Look.C.soft; text: part.view.goods.length ? part.view.goods.map(one => I18n.tr(one.text)).join(", ") + "." : I18n.tr("Noch keine Marken und Rohstoffe gefunden."); maximumLineCount: part.view.bag.note !== "" ? 2 : 4; elide: Text.ElideRight }
         }
     }
 

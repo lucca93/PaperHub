@@ -18,7 +18,9 @@ Rectangle {
         : area.pressed ? (tone === "hell" ? Theme.white : Theme.ink) : tone === "rot" ? Theme.white : Theme.ink
     signal clicked()
 
-    implicitWidth: Math.max(300, content.width + 80)
+    readonly property real iconWidth: glyph === "" ? 0 : glyphSize
+    implicitWidth: Math.max(300, (stacked ? Math.max(iconWidth, caption.implicitWidth)
+        : iconWidth + (text !== "" && glyph !== "" ? content.spacing : 0) + caption.implicitWidth) + 80)
     implicitHeight: Theme.touch
     radius: 14
     color: !enabled ? "transparent" : area.pressed ? (tone === "hell" ? Theme.petrol : Theme.white) : face
@@ -34,9 +36,14 @@ Rectangle {
         verticalItemAlignment: Grid.AlignVCenter
         Glyph { visible: key.glyph !== ""; width: key.glyphSize; height: key.glyphSize; name: key.glyph; tint: key.front }
         Label {
+            id: caption
             visible: key.text !== ""
             text: I18n.tr(key.text)
+            width: Math.min(implicitWidth, Math.max(1, key.width - 20
+                - (key.stacked || key.glyph === "" ? 0 : key.iconWidth + content.spacing)))
             font.pixelSize: key.textSize
+            fontSizeMode: Text.HorizontalFit
+            minimumPixelSize: 28
             font.weight: 750
             font.variableAxes: ({ wght: 750, wdth: 85 })
             horizontalAlignment: Text.AlignHCenter

@@ -1,5 +1,5 @@
 import QtQuick
-import PaperHub 1.4
+import PaperHub 1.5
 import "../rules/nordlot.mjs" as Rules
 import "../parts/texts.mjs" as Texts
 import "../parts"
@@ -32,6 +32,12 @@ Rectangle {
         fire(63)
         for (const index of [10, 27]) fire(index)
         return session.publicView().waters[1]
+    }
+
+    function fleetLine(variant) {
+        const lengths = variant.fleet.slice(0, -1).join(", ") + I18n.tr(" und ") + variant.fleet[variant.fleet.length - 1]
+        return I18n.format("%1: %2 × %3 Felder, %4 Schiffe, Längen %5",
+                           [I18n.tr(variant.name), variant.size, variant.size, variant.fleet.length, lengths])
     }
 
     component Section: Column {
@@ -101,7 +107,7 @@ Rectangle {
                 }
             }
         }
-        Section { title: "Ziel und Ende"; Body { text: Texts.GOAL } Body { text: Texts.ENDING } }
+        Section { title: "Ziel und Ende"; Body { text: I18n.tr(Texts.GOAL) } Body { text: I18n.tr(Texts.ENDING) } }
     }
 
     Column {    // right: fleets and flow of play
@@ -112,7 +118,7 @@ Rectangle {
             objectName: "rules.current"
             visible: page.current !== null
             color: Theme.petrol
-            text: page.current ? Texts.thisGame(page.current) : ""
+            text: page.current ? I18n.tr(Texts.thisGame(page.current)) : ""
         }
         Section {
             title: "Flotten"
@@ -124,7 +130,7 @@ Rectangle {
                     width: parent.width
                     spacing: 8
                     bottomPadding: 8
-                    Body { text: Texts.fleetLine(Rules.VARIANTS[line.modelData]) }
+                    Body { text: page.fleetLine(Rules.VARIANTS[line.modelData]) }
                     Row {
                         spacing: 16
                         Repeater {
@@ -140,7 +146,7 @@ Rectangle {
                 }
             }
         }
-        Section { title: "Aufstellen"; Body { text: Texts.PLACING } }
-        Section { title: "Schiessen"; Body { text: Texts.SHOOTING } Body { text: Texts.TURNS } }
+        Section { title: "Aufstellen"; Body { text: I18n.tr(Texts.PLACING) } }
+        Section { title: "Schiessen"; Body { text: I18n.tr(Texts.SHOOTING) } Body { text: I18n.tr(Texts.TURNS) } }
     }
 }

@@ -52,7 +52,7 @@ Item {
             Txt {
                 readonly property real room: key.width - 40 - (key.sign !== "" ? 76 : 0)
                 visible: key.second !== ""
-                role: "small"; text: I18n.tr(Look.tie(key.second)); color: key.enabled ? key.front : Look.C.soft
+                role: "small"; text: Look.tie(I18n.tr(key.second)); color: key.enabled ? key.front : Look.C.soft
                 width: Math.min(implicitWidth, room)
                 wrapMode: key.height > 130 ? Text.WordWrap : Text.NoWrap; elide: Text.ElideRight; maximumLineCount: 2
                 anchors.horizontalCenter: key.sign === "" ? parent.horizontalCenter : undefined

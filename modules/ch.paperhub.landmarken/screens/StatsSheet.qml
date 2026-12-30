@@ -1,5 +1,5 @@
 import QtQuick
-import PaperHub 1.4
+import PaperHub 1.5
 import PaperHub.Host 1.0
 import "../rules/scenarios.mjs" as Scenarios
 import "../rules/characters.mjs" as Characters
@@ -234,7 +234,8 @@ SheetFrame {
                             x: 212; y: 204; width: 510; height: 40
                             font.pixelSize: 32
                             font.variableAxes: ({ wght: 700, wdth: 95 })
-                            text: I18n.tr(medal.own ? "Erhalten am " + Texts.dateText(medal.modelData.at).split(",")[0] : medal.modelData.need > 1 ? medal.modelData.have + " von " + medal.modelData.need : "Noch offen")
+                            text: medal.own ? I18n.format("Erhalten am %1", [Texts.dateText(medal.modelData.at, I18n.isEnglish).split(",")[0]])
+                                : medal.modelData.need > 1 ? I18n.format("%1 von %2", [medal.modelData.have, medal.modelData.need]) : I18n.tr("Noch offen")
                         }
                     }
                 }

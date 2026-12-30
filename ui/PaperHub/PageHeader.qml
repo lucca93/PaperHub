@@ -35,7 +35,7 @@ Item {
         id: probe
         visible: false
         role: "title"
-        text: I18n.tr(titleLabel.text)
+        text: titleLabel.text
     }
     Label {     // titles that are too long are first made smaller, then shortened
         id: titleLabel
@@ -45,7 +45,7 @@ Item {
         height: Theme.touch
         role: probe.implicitWidth > width ? "heading" : "title"
         elide: Text.ElideRight
-        text: I18n.tr(Theme.unbroken(header.title))
+        text: Theme.unbroken(I18n.tr(header.title))
         color: header.colors.ink
     }
     ActionButton {

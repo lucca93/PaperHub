@@ -180,7 +180,7 @@ test('Manifest', () => {
     assert.equal(manifest.orientation, 'landscape');
     assert.equal(manifest.players, '1–2');
     assert.match(manifest.version, /^\d{1,4}\.\d{1,4}\.\d{1,4}$/);
-    assert.equal(manifest.hubApi, '1.4');
+    assert.equal(manifest.hubApi, '1.5');
     assert.equal(manifest.slots, true);        // "New game" opens the start page and deletes nothing
     assert.ok(manifest.description.length <= 160, 'Beschreibung');
     for (const key of ['entry', 'preview']) assert.ok(existsSync(new URL(manifest[key], HOME)), key);

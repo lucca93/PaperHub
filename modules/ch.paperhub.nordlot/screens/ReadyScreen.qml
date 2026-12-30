@@ -1,5 +1,5 @@
 import QtQuick
-import PaperHub 1.4
+import PaperHub 1.5
 import "../parts"
 
 // Both fleets are in place. Last page before the shared battle.
@@ -38,7 +38,7 @@ FlowPage {
         y: 860
         width: 1800
         spacing: 26
-        Label { objectName: "ready.first"; width: parent.width; role: "title"; horizontalAlignment: Text.AlignHCenter; text: I18n.tr(page.view.names[page.view.first] + " beginnt") }
+        Label { objectName: "ready.first"; width: parent.width; role: "title"; horizontalAlignment: Text.AlignHCenter; text: I18n.format("%1 beginnt", [I18n.playerName(page.view.names[page.view.first])]) }
         Label { width: parent.width; horizontalAlignment: Text.AlignHCenter; text: I18n.tr("Beide Flotten stehen. Legt das Tablet offen zwischen euch.") }
         Label {
             objectName: "ready.rules"

@@ -38,8 +38,11 @@ Item {
                 }
                 Label {
                     x:36; y:102; role:"body"
-                    text:I18n.tr([T.dimensions(root.o.n)+"   ·   "+T.themes[root.o.skin]+"   ·   "+T.layouts[root.o.layout]+(root.o.walls?"   ·   "+T.blocks:""),
-                        T.length(root.o)+"   ·   "+T.clock+"   "+T.limit(root.o.minutes),T.views][parent.index])
+                    text:[
+                        I18n.tr(T.dimensions(root.o.n)+"   ·   "+T.themes[root.o.skin]+"   ·   "+T.layouts[root.o.layout]+(root.o.walls?"   ·   "+T.blocks:"")),
+                        I18n.tr(T.length(root.o))+"   ·   "+I18n.tr(T.clock)+"   "+I18n.tr(T.limit(root.o.minutes)),
+                        I18n.tr(T.views)
+                    ][parent.index]
                 }
                 ActionButton {
                     objectName:parent.modelData; x:1152; y:38; kind:"secondary"; text:T.change; onClicked:app.go(parent.modelData)

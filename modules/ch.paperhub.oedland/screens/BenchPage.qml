@@ -139,7 +139,7 @@ Frame {
                     beforeName: "jetzt"; nowName: "danach"
                 }
                 // What an ability of the module means
-                Txt { id: gift; objectName: "bench.gabe"; visible: page.trial !== null && page.trial.ok && page.trial.module.traits.length > 0; anchors.bottom: parent.bottom; width: parent.width; size: 29; color: Look.C.tone; text: I18n.tr(visible ? page.trial.module.traits.map(one => one.name + ": " + one.text).join(" ") : ""); maximumLineCount: 4; elide: Text.ElideRight }
+                Txt { id: gift; objectName: "bench.gabe"; visible: page.trial !== null && page.trial.ok && page.trial.module.traits.length > 0; anchors.bottom: parent.bottom; width: parent.width; size: 29; color: Look.C.tone; text: visible ? page.trial.module.traits.map(one => I18n.tr(one.name) + ": " + I18n.tr(one.text)).join(" ") : ""; maximumLineCount: 4; elide: Text.ElideRight }
                 Txt { visible: page.trial !== null && !page.trial.ok; y: about.height + 20; width: parent.width; text: I18n.tr(page.trial ? page.trial.reason : "") }
                 Facts { visible: page.trial === null; y: about.visible ? about.height + 16 : 0; width: parent.width; tall: parent.height - y; line: 48; size: 32; lines: page.bench ? page.bench.weapon.lines : []; traits: page.bench ? page.bench.weapon.traits : [] }
             }

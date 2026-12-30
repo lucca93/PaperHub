@@ -119,7 +119,7 @@ Rectangle {
                     lineHeight: 0.9
                     font.variableAxes: ({ wght: 600, wdth: 72 })
                     color: card.front
-                    text: I18n.tr(fact.modelData.label + ": " + fact.modelData.text.replace(/(\d) /g, "$1\u00A0"))     // Number and unit stay together
+                    text: factName.text + ": " + factValue.text.replace(/(\d) /g, "$1\u00A0")     // Number and unit stay together
                 }
             }
         }

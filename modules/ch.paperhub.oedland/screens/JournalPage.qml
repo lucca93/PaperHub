@@ -50,9 +50,19 @@ Frame {
         Portrait { visible: page.story !== null && !!page.story.who; x: 28; y: 92; width: 300; height: 372; face: page.story && page.story.who ? page.story.who.id : "" }
         Txt { visible: page.story !== null && !!page.story.who; x: 28; y: 472; width: 300; horizontalAlignment: Text.AlignHCenter; role: "strong"; size: 31; text: I18n.tr(page.story && page.story.who ? page.story.who.name : ""); wrapMode: Text.NoWrap; elide: Text.ElideRight }
         Txt { x: 360; y: 88; width: 1136; role: "head"; size: 48; text: I18n.tr(page.story ? page.story.title : ""); wrapMode: Text.NoWrap; elide: Text.ElideRight }
-        Txt { objectName: "kurz"; x: 360; y: 158; width: 1136; height: 350; role: "quote"; size: 38; text: I18n.tr(page.story ? Look.excerpt(page.story.text.join(" "), 400) : ""); elide: Text.ElideRight; maximumLineCount: 7 }
+        Txt { objectName: "kurz"; x: 360; y: 158; width: 1136; height: 350; role: "quote"; size: 38; text: page.story ? Look.excerpt(page.story.text.map(text => I18n.tr(text)).join(" "), 400) : ""; elide: Text.ElideRight; maximumLineCount: 7 }
         Goals { x: 28; y: 536; width: 1468; goals: page.story ? page.story.goals : []; most: 2 }
-        Txt { x: 28; y: 652; width: 860; height: 130; verticalAlignment: Text.AlignVCenter; size: 30; color: Look.C.soft; text: I18n.tr(!page.story || page.story.over ? "" : page.story.ready ? (page.story.reason || "Alles erledigt. Hol dir den Abschluss.") : page.story.hint + (page.story.where !== "" ? " " + page.story.where + ", " + page.story.level.toLowerCase().replace("stufe", "Stufe") + "." : "")); maximumLineCount: 3; elide: Text.ElideRight }
+        Txt {
+            x: 28; y: 652; width: 860; height: 130; verticalAlignment: Text.AlignVCenter; size: 30; color: Look.C.soft
+            text: {
+                const story = page.story
+                if (!story || story.over) return ""
+                if (story.ready) return I18n.tr(story.reason || "Alles erledigt. Hol dir den Abschluss.")
+                const hint = I18n.tr(story.hint)
+                return story.where === "" ? hint : hint + " " + I18n.tr(story.where) + ", " + I18n.tr(story.level) + "."
+            }
+            maximumLineCount: 3; elide: Text.ElideRight
+        }
         Key {
             objectName: "journal.lesen"; visible: page.story !== null && !page.story.over; x: 916; y: 658; width: 580; height: 124; kind: page.story && page.story.ready && page.story.can ? "main" : "plain"
             text: !page.story ? "" : !page.story.ready ? "Szene lesen" : page.story.choice ? "Entscheiden" : "Abschliessen"

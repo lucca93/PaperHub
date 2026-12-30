@@ -54,9 +54,9 @@ Item {
         Column {
             y: 190; width: parent.width; spacing: 10
             Txt { width: parent.width; role: "strong"; text: I18n.tr(box.one ? box.one.quality + ", bisher" : "") }
-            Txt { width: parent.width; size: 30; color: Look.C.soft; text: I18n.tr(box.one ? box.one.now : "") }
+            Txt { width: parent.width; size: 30; color: Look.C.soft; text: box.one ? Look.modifiers(box.one.now, value => I18n.tr(value)) : "" }
             Txt { width: parent.width; role: "strong"; color: Look.C.good; text: I18n.tr(box.one ? "▲ " + box.one.to.quality + ", danach" : "") }
-            Txt { width: parent.width; size: 30; text: I18n.tr(box.one ? box.one.to.text : "") }
+            Txt { width: parent.width; size: 30; text: box.one ? Look.modifiers(box.one.to.text, value => I18n.tr(value)) : "" }
             Rectangle { width: parent.width; height: 3; color: Look.C.dim }
             Txt { width: parent.width; role: "label"; text: I18n.tr("Kosten, in Klammern dein Vorrat") }
             Cost { width: parent.width; cost: box.one ? box.one.cost : null }

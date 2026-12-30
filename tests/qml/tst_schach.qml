@@ -35,6 +35,7 @@ Item {
             Display.calls = []
             Input.holds = []
             Input.device = "Finger"
+            Prefs.language = "de"
             match = null
             boot()
         }
@@ -532,7 +533,10 @@ Item {
             compare(stage.game.view.count, 10)
             compare(Display.calls.length, 1)
         }
-        function test_rulesFromTheChoicePage() {
+        function languages() { return [{ tag: "Deutsch", language: "de" }, { tag: "English", language: "en" }] }
+        function test_rulesFromTheChoicePage_data() { return languages() }
+        function test_rulesFromTheChoicePage(data) {
+            Prefs.language = data.language
             openChoice()
             tap("opponent.zora")
             compare(textOf("choice.rules"), "Spielregeln")
@@ -543,6 +547,8 @@ Item {
             compare(find("rules.pause"), null)          // no game, no pause
             corner("rules.back")
             compare(see("rules.prev").enabled, false)
+            const firstHeading = data.language === "en" ? "The pieces" : "Die Figuren"
+            verify(texts().some(item => item.text === firstHeading))
             for (let leaf = 1; leaf <= 4; leaf++) {
                 compare(textOf("rules.count"), leaf + " / 4")
                 look("Spielregeln " + leaf)
@@ -561,7 +567,7 @@ Item {
             tap("rules.back")
             settle()
             see("choice")
-            compare(textOf("grade"), "Mittel")          // the choice stays
+            compare(textOf("grade"), data.language === "en" ? "Medium" : "Mittel") // the choice stays
             compare(store.exists, false)
         }
         function test_rulesDuringTheGame() {
@@ -601,7 +607,9 @@ Item {
             compare(textOf("status"), "Du bist am Zug")
         }
         // Every saying fits into the speech bubble: during the game and at the end, with and without a notice line.
-        function test_everyLineFits() {
+        function test_everyLineFits_data() { return languages() }
+        function test_everyLineFits(data) {
+            Prefs.language = data.language
             const fits = where => {
                 for (const one of Zoo.OPPONENTS) {
                     for (const mood in one.lines) for (const text of [].concat(one.lines[mood])) {
@@ -623,7 +631,9 @@ Item {
             look("Schluss mit Hinweis")
         }
         // text and buttons: large enough and within the screen
-        function test_sizes() {
+        function test_sizes_data() { return languages() }
+        function test_sizes(data) {
+            Prefs.language = data.language
             openChoice()
             look("Wahl")
             resume("aquila", 1, "e2e4 e7e5 g1f3 b8c6 f1c4 g8f6 f3g5 d7d5 e4d5 f6d5 g5f7 e8f7 d1f3")

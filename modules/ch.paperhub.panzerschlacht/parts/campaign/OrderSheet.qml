@@ -41,18 +41,18 @@ Item {
             Row {
                 spacing: 20
                 Image { width: 96; height: 96; source: Qt.resolvedUrl("../../art/campaign/goal-" + sheet.view.goal.kind + ".svg"); sourceSize: Qt.size(96, 96) }
-                Body { objectName: "order.goal"; width: 850; height: Math.max(96, implicitHeight); verticalAlignment: Text.AlignVCenter; font.pixelSize: 38; font.variableAxes: ({ wght: 750, wdth: 82 }); text: sheet.view.goal.text }
+                Body { objectName: "order.goal"; width: 850; height: Math.max(96, implicitHeight); verticalAlignment: Text.AlignVCenter; font.pixelSize: 38; font.variableAxes: ({ wght: 750, wdth: 82 }); text: I18n.tr(sheet.view.goal.text) }
             }
-            Body { objectName: "order.end"; width: parent.width; font.pixelSize: 32; color: Style.C.muted; text: sheet.view.roundsLeft === 0 ? "Das ist die letzte Runde." : "Runde " + sheet.view.round + " von " + sheet.view.limit + ". Danach ist das Gefecht " + (["ueberleben", "verteidigen"].includes(sheet.view.goal.kind) && (sheet.view.goal.kills === null || sheet.view.goal.kills.now >= sheet.view.goal.kills.need) ? "vorbei." : "verloren.") }
+            Body { objectName: "order.end"; width: parent.width; font.pixelSize: 32; color: Style.C.muted; text: I18n.tr(sheet.view.roundsLeft === 0 ? "Das ist die letzte Runde." : "Runde " + sheet.view.round + " von " + sheet.view.limit + ". Danach ist das Gefecht " + (["ueberleben", "verteidigen"].includes(sheet.view.goal.kind) && (sheet.view.goal.kills === null || sheet.view.goal.kills.now >= sheet.view.goal.kills.need) ? "vorbei." : "verloren.")) }
             Row {       // belongs to the victory, unlike the bonus goals
                 visible: sheet.view.goal.kills !== null
                 spacing: 18
                 readonly property bool met: visible && sheet.view.goal.kills.now >= sheet.view.goal.kills.need
                 Badge { width: 170; tone: parent.met ? "oliv" : "hell"; sign: parent.met ? "check" : ""; text: parent.met ? "erfüllt" : "nötig" }
-                Body { objectName: "order.kills"; width: 780; text: parent.visible ? sheet.view.goal.kills.text : "" }
+                Body { objectName: "order.kills"; width: 780; text: I18n.tr(parent.visible ? sheet.view.goal.kills.text : "") }
             }
             Title { size: 36; color: Style.C.rust; text: I18n.tr("Zusatzziele") }
-            Body { width: parent.width; font.pixelSize: 32; color: Style.C.muted; text: "Der Sieg bringt einen Stern, ein Zusatzziel den zweiten, alle drei den dritten." }
+            Body { width: parent.width; font.pixelSize: 32; color: Style.C.muted; text: I18n.tr("Der Sieg bringt einen Stern, ein Zusatzziel den zweiten, alle drei den dritten.") }
             Repeater {
                 model: sheet.view.extras
                 Row {
@@ -65,13 +65,13 @@ Item {
                         sign: parent.modelData.state === "erfuellt" ? "check" : parent.modelData.state === "verfehlt" ? "cross" : ""
                         text: parent.modelData.state === "erfuellt" ? "erfüllt" : parent.modelData.state === "verfehlt" ? "verfehlt" : "offen"
                     }
-                    Body { objectName: "order.extra." + parent.index; width: 780; text: parent.modelData.text }
+                    Body { objectName: "order.extra." + parent.index; width: 780; text: I18n.tr(parent.modelData.text) }
                 }
             }
             Title { visible: next.visible; size: 36; color: Style.C.rust; text: I18n.tr("Verstärkung") }
-            Body { id: next; objectName: "order.next"; visible: sheet.view.next !== null; width: parent.width; text: sheet.view.next ? sheet.view.next.text : "" }
+            Body { id: next; objectName: "order.next"; visible: sheet.view.next !== null; width: parent.width; text: I18n.tr(sheet.view.next ? sheet.view.next.text : "") }
             Title { size: 36; color: Style.C.rust; text: I18n.tr("Wetter: " + sheet.view.weather.name) }
-            Body { objectName: "order.weather"; width: parent.width; text: sheet.view.weather.text + (sheet.view.hazard === null ? "" : sheet.view.hazard.kind === "lava" ? " Wer in der Lava steht, verliert am Zugende Lebenspunkte." : " Wer im Wasser steht, verliert am Zugende Lebenspunkte.") }
+            Body { objectName: "order.weather"; width: parent.width; text: I18n.tr(sheet.view.weather.text + (sheet.view.hazard === null ? "" : sheet.view.hazard.kind === "lava" ? " Wer in der Lava steht, verliert am Zugende Lebenspunkte." : " Wer im Wasser steht, verliert am Zugende Lebenspunkte.")) }
         }
     }
     Plate {
@@ -79,7 +79,7 @@ Item {
         width: 1020; height: 1250
         title: "Verlauf"
         note: "Neustes zuoberst"
-        Body { visible: sheet.log.length === 0; width: parent.width; text: "Noch ist nichts geschehen." }
+        Body { visible: sheet.log.length === 0; width: parent.width; text: I18n.tr("Noch ist nichts geschehen.") }
         Column {
             id: log
             width: parent.width
@@ -95,8 +95,8 @@ Item {
                     opacity: y + height <= log.parent.height ? 1 : 0      // whatever does not fit entirely is left out
                     width: log.width; height: Math.max(48, words.height)
                     Rectangle { x: 0; y: 4; width: 14; height: parent.height - 8; radius: 4; color: line.who.side === 1 ? Style.C.red : Style.C.green }
-                    Label { x: 28; y: 2; width: 100; height: 40; font.pixelSize: 28; font.variableAxes: ({ wght: 700, wdth: 78 }); color: Style.C.muted; text: I18n.tr("R. " + line.modelData.round) }
-                    Body { id: words; x: 124; width: parent.width - x; font.pixelSize: 32; lineHeight: 0.98; font.variableAxes: ({ wght: line.who.side === 1 ? 700 : 500, wdth: 82 }); text: line.modelData.text }
+                    Label { x: 28; y: 2; width: 100; height: 40; font.pixelSize: 28; font.variableAxes: ({ wght: 700, wdth: 78 }); color: Style.C.muted; text: (I18n.isEnglish ? "Rd " : "R. ") + line.modelData.round }
+                    Body { id: words; x: 124; width: parent.width - x; font.pixelSize: 32; lineHeight: 0.98; font.variableAxes: ({ wght: line.who.side === 1 ? 700 : 500, wdth: 82 }); text: I18n.tr(line.modelData.text) }
                 }
             }
         }

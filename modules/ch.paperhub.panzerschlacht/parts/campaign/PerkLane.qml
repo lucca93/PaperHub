@@ -70,7 +70,7 @@ Item {
                 font.pixelSize: 28
                 font.variableAxes: ({ wght: 750, wdth: 80 })
                 color: Style.C.rust
-                text: "oder"
+                text: I18n.tr("oder")
             }
         }
     }

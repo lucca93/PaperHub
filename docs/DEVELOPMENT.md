@@ -28,7 +28,7 @@ ch.beispiel.muehle/
 | `subtitle` | type of game in at most 40 characters, always shown on the card |
 | `description` | at most 200 characters. Only visible on the card while there is no saved game. There is room for two short lines |
 | `version` | three numbers, for example `1.0.0` |
-| `hubApi` | Required interface. `1.2` is needed for `PageHeader`, `1.3` for `GameColors` and `1.4` for `I18n`. |
+| `hubApi` | Required interface. `1.2` is needed for `PageHeader`, `1.3` for `GameColors`, `1.4` for `I18n.tr()` and `1.5` for `I18n.format()`. |
 | `entry`, `preview` | entry point and preview image |
 | `players` | number of players as text, at most 12 characters, for example `2` or `2–4` |
 | `orientation` | `portrait` (1620 × 2160) or `landscape` (2160 × 1620) |

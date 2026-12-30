@@ -207,11 +207,16 @@ GameModule {
                 Item {
                     width:parent.width; height:140
                     Label { role:"caption"; text:I18n.tr("Name") }
-                    Label { y:48; role:"heading"; text:I18n.tr(Theme.unbroken(game.person)) }
+                    Label { y:48; role:"heading"; text:Theme.unbroken(I18n.playerName(game.person)) }
                     ActionButton {
                         anchors.right:parent.right
                         kind:"secondary"; text:"Ändern"
-                        onClicked:game.keyboard.open({title:"Name für Person 1", maximum:14, value:game.person, placeholder:"Person 1"}, v => { game.person = v.trim().slice(0,14) || "Person 1"; Input.hold(500) })
+                        onClicked:game.keyboard.open({title:"Name für Person 1", maximum:14,
+                            value:game.person === "Person 1" ? "" : game.person, placeholder:"Person 1"}, v => {
+                            if (v === null) return
+                            game.person = v.trim().slice(0,14) || "Person 1"
+                            Input.hold(500)
+                        })
                     }
                 }
                 Column { width:parent.width; spacing:12
@@ -220,7 +225,7 @@ GameModule {
                     Label { text:I18n.tr(Rules.levels[game.level].size + " × " + Rules.levels[game.level].size + " Felder mit " + Rules.levels[game.level].mines + " Minen.") }
                 }
                 Column { width:parent.width; spacing:24
-                    Label { role:"heading"; text:I18n.tr("Kartendesign") }
+                    Label { role:"heading"; text:I18n.tr("Spielfeldthema") }
                     Row {
                         spacing:24
                         Repeater {
@@ -311,7 +316,7 @@ GameModule {
             Repeater { model:game.book.ranks[parent.tab]
                 Rectangle { required property int index; required property var modelData; width:parent.width; height:84
                     color:index === 0 ? Look.best : game.gameColors.face
-                    Label { x:28; anchors.verticalCenter:parent.verticalCenter; text:I18n.tr((parent.index+1) + ".   " + Theme.unbroken(parent.modelData.name)) }
+                    Label { x:28; anchors.verticalCenter:parent.verticalCenter; text:(parent.index+1) + ".   " + Theme.unbroken(I18n.playerName(parent.modelData.name)) }
                     Label { anchors.right:parent.right; anchors.rightMargin:28; anchors.verticalCenter:parent.verticalCenter; text:I18n.tr(game.movesText(parent.modelData.moves)) }
                     Rectangle { anchors.bottom:parent.bottom; width:parent.width; height:2; color:game.gameColors.second }
                 }
@@ -322,7 +327,7 @@ GameModule {
         Column { spacing:24
             Hero {}
             Label { role:"display"; text:I18n.tr(game.match.outcome === "Sieg" ? "Watt erkundet" : "Mine getroffen") }
-            Label { text:I18n.tr(Theme.unbroken(game.person) + " · " + Rules.levels[game.level].name + " · " + game.movesText(game.match.moves)) }
+            Label { text:[Theme.unbroken(I18n.playerName(game.person)), I18n.tr(Rules.levels[game.level].name), I18n.tr(game.movesText(game.match.moves))].join(" · ") }
             Label { text:I18n.tr(game.match.cells.filter(c => c === 1).length + " von " + (game.match.cells.length-Rules.levels[game.level].mines) + " sicheren Feldern erkundet.") }
             Button { text:"Nochmals spielen"; kind:"primary"; height:150; textSize:46; onClicked:game.restart() }
             Button { text:"Neue Partie"; onClicked:game.go("menu") }

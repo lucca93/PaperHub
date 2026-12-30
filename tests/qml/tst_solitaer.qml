@@ -27,6 +27,25 @@ Item {
         function begin() { tap("card.new", card(key)); look(); tap("deal"); look() }
         function saved() { return Modules.storage(key) }
         function resume() { boot(); tap("card.resume", card(key)); settle() }
+        function test_englishTextAndLayout() {
+            Prefs.language = "en"
+            tap("card.new", card(key)); look()
+            verify(says("New game"))
+            tap("settings"); look()
+            verify(says("Compass rose"))
+            tap("header.back")
+            tap("rules"); look()
+            verify(says("Tap to turn over a card"))
+            tap("header.back"); tap("deal"); look()
+            verify(says("0 of 52 placed"))
+            saved().failSave = true
+            tap("rack.0"); look()
+            verify(says("The game could not be saved"))
+            verify(!says("Der Spielstand"))
+            saved().failSave = false
+            tap("resign"); tap("action.end"); look()
+            verify(says("Play again"))
+        }
         function test_design() {
             tap("card.new", card(key)); tap("settings"); look()
             tap("deck.1"); tap("scene.2"); look()

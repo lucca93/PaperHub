@@ -1,5 +1,5 @@
 import QtQuick
-import PaperHub 1.4
+import PaperHub 1.5
 import PaperHub.Host 1.0
 import "../../parts"
 import "../../parts/campaign"
@@ -201,12 +201,12 @@ Item {
                 visible: !page.view.empty
                 width: 2024; height: 60; radius: 8
                 color: Style.C.steelDark
-                Head { x: 24; width: 300; horizontalAlignment: Text.AlignLeft; text: "Mission" }
-                Head { x: 880; width: 170; horizontalAlignment: Text.AlignLeft; text: "Sterne" }
-                Head { x: 1040; width: 220; text: "Gewonnen" }
-                Head { x: 1290; width: 210; text: "Wenigste Züge" }
-                Head { x: 1530; width: 210; text: "Beste Quote" }
-                Head { x: 1770; width: 230; text: "Kleinster Verlust" }
+                Head { x: 24; width: 300; horizontalAlignment: Text.AlignLeft; text: I18n.tr("Mission") }
+                Head { x: 880; width: 170; horizontalAlignment: Text.AlignLeft; text: I18n.tr("Sterne") }
+                Head { x: 1040; width: 220; text: I18n.tr("Gewonnen") }
+                Head { x: 1290; width: 210; text: I18n.tr("Wenigste Züge") }
+                Head { x: 1530; width: 210; text: I18n.tr("Beste Quote") }
+                Head { x: 1770; width: 230; text: I18n.tr("Kleinster Verlust") }
             }
             Repeater {
                 model: page.rowsOf("rekorde.missionen")
@@ -221,10 +221,10 @@ Item {
                     NameLabel { x: 24; y: 6; width: 830; size: 38; text: I18n.tr(parent.modelData.name) }
                     Label { x: 24; y: 52; height: 38; font.pixelSize: 28; font.variableAxes: ({ wght: 500, wdth: 82 }); color: Style.C.muted; text: I18n.tr(parent.modelData.region) }
                     Pips { x: 880; anchors.verticalCenter: parent.verticalCenter; shape: "stern"; size: 44; total: 3; count: parent.modelData.stars }
-                    Cell { x: 1040; width: 220; height: parent.height; text: parent.modelData.wins + " von " + parent.modelData.tries }
-                    Cell { x: 1290; width: 210; height: parent.height; text: parent.modelData.turns }
-                    Cell { x: 1530; width: 210; height: parent.height; text: parent.modelData.hits }
-                    Cell { x: 1770; width: 230; height: parent.height; text: parent.modelData.taken }
+                    Cell { x: 1040; width: 220; height: parent.height; text: I18n.format("%1 von %2", [parent.modelData.wins, parent.modelData.tries]) }
+                    Cell { x: 1290; width: 210; height: parent.height; text: I18n.tr(parent.modelData.turns) }
+                    Cell { x: 1530; width: 210; height: parent.height; text: I18n.tr(parent.modelData.hits) }
+                    Cell { x: 1770; width: 230; height: parent.height; text: I18n.tr(parent.modelData.taken) }
                 }
             }
         }
@@ -274,12 +274,12 @@ Item {
             Rectangle {
                 width: 2024; height: 60; radius: 8
                 color: Style.C.steelDark
-                Head { x: 300; width: 400; horizontalAlignment: Text.AlignLeft; text: "Panzer" }
-                Head { x: 800; width: 200; text: "Einsätze" }
-                Head { x: 1030; width: 220; text: "Siege" }
-                Head { x: 1280; width: 200; text: "Gegner" }
-                Head { x: 1510; width: 230; text: "Schaden" }
-                Head { x: 1770; width: 230; text: "Erlitten" }
+                Head { x: 300; width: 400; horizontalAlignment: Text.AlignLeft; text: I18n.tr("Panzer") }
+                Head { x: 800; width: 200; text: I18n.tr("Einsätze") }
+                Head { x: 1030; width: 220; text: I18n.tr("Siege") }
+                Head { x: 1280; width: 200; text: I18n.tr("Gegner") }
+                Head { x: 1510; width: 230; text: I18n.tr("Schaden") }
+                Head { x: 1770; width: 230; text: I18n.tr("Erlitten") }
             }
             Repeater {
                 model: page.rowsOf("statistik.fahrzeuge")
@@ -297,12 +297,12 @@ Item {
                     NameLabel { x: 300; y: 20; width: 490; size: 38; text: I18n.tr(Theme.unbroken(line.modelData.name)) }
                     Label { x: 300; y: 76; width: 490; height: 38; font.pixelSize: 28; font.variableAxes: ({ wght: 500, wdth: 82 }); color: Style.C.muted; text: I18n.tr(line.modelData.type + ", " + line.modelData.klass) }
                     Label { visible: line.current; x: 300; y: 114; height: 38; font.pixelSize: 28; font.variableAxes: ({ wght: 750, wdth: 82 }); text: I18n.tr("Im Einsatz") }
-                    Cell { x: 800; width: 200; height: parent.height; font.pixelSize: 38; text: Style.money(line.modelData.missions) }
-                    Cell { x: 1030; y: 20; width: 220; height: 60; font.pixelSize: 38; text: Style.money(line.modelData.wins) }
+                    Cell { x: 800; width: 200; height: parent.height; font.pixelSize: 38; text: I18n.tr(Style.money(line.modelData.missions)) }
+                    Cell { x: 1030; y: 20; width: 220; height: 60; font.pixelSize: 38; text: I18n.tr(Style.money(line.modelData.wins)) }
                     Bar { x: 1080; y: 100; width: 170; share: line.modelData.share }
-                    Cell { x: 1280; width: 200; height: parent.height; font.pixelSize: 38; text: Style.money(line.modelData.kills) }
-                    Cell { x: 1510; width: 230; height: parent.height; font.pixelSize: 38; text: Style.money(line.modelData.damage) + " LP" }
-                    Cell { x: 1770; width: 230; height: parent.height; font.pixelSize: 38; text: Style.money(line.modelData.taken) + " LP" }
+                    Cell { x: 1280; width: 200; height: parent.height; font.pixelSize: 38; text: I18n.tr(Style.money(line.modelData.kills)) }
+                    Cell { x: 1510; width: 230; height: parent.height; font.pixelSize: 38; text: Style.money(line.modelData.damage) + " " + I18n.tr("LP") }
+                    Cell { x: 1770; width: 230; height: parent.height; font.pixelSize: 38; text: Style.money(line.modelData.taken) + " " + I18n.tr("LP") }
                 }
             }
         }
@@ -328,8 +328,8 @@ Item {
                     NameLabel { x: 132; y: 14; width: 560; size: 38; color: shot.idle ? Style.C.muted : Style.C.ink; text: I18n.tr(shot.modelData.name) }
                     Bar { visible: shot.modelData.quote >= 0; x: 132; y: 76; width: 560; share: Math.max(0, shot.modelData.quote) }
                     Label { visible: shot.modelData.quote < 0; x: 132; y: 68; height: 42; font.pixelSize: 32; font.variableAxes: ({ wght: 500, wdth: 82 }); color: Style.C.muted; text: I18n.tr(shot.idle ? "Noch nie verschossen" : "Richtet keinen Schaden an") }
-                    Cell { visible: !shot.idle; x: 712; y: 12; width: 266; height: 56; font.pixelSize: 38; text: shot.modelData.shots === 1 ? "1 Schuss" : Style.money(shot.modelData.shots) + " Schüsse" }
-                    Cell { objectName: "quote"; visible: shot.modelData.quote >= 0; x: 712; y: 68; width: 266; height: 44; font.pixelSize: 32; text: Math.round(100 * shot.modelData.quote) + " % Treffer" }
+                    Cell { visible: !shot.idle; x: 712; y: 12; width: 266; height: 56; font.pixelSize: 38; text: I18n.tr(shot.modelData.shots === 1 ? "1 Schuss" : Style.money(shot.modelData.shots) + " Schüsse") }
+                    Cell { objectName: "quote"; visible: shot.modelData.quote >= 0; x: 712; y: 68; width: 266; height: 44; font.pixelSize: 32; text: I18n.format("%1 % Treffer", [Math.round(100 * shot.modelData.quote)]) }
                 }
             }
         }

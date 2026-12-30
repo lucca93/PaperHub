@@ -364,7 +364,7 @@ Item {
                 onDark: false
                 tone: page.deed === "ausbauen" ? "hell" : "gold"
                 textSize: page.deed === "kaufen" ? 32 : 38
-                text: ({ einbauen: "Einbauen", kaufen: "Kaufen und einbauen", ausbauen: "Ausbauen", laden: "Einbauen", speichern: "Speichern" })[page.deed] || ""
+                text: ({ einbauen: "Einbauen", kaufen: "Kaufen und einbauen", ausbauen: "Teil ausbauen", laden: "Einbauen", speichern: "Speichern" })[page.deed] || ""
                 onClicked: page.perform()
             }
             Badge {

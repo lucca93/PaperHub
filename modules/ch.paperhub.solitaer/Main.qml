@@ -171,7 +171,8 @@ GameModule {
     Label {
         x: Theme.margin; y: 218; width: parent.width - 2*x
         role: "caption"; wrapMode: Text.WordWrap
-        text: I18n.tr(game.saveFailed ? "◇ " + T.failed : game.optionNotice ? "◇ " + game.optionNotice : game.notice ? "◇ " + game.notice : "")
+        readonly property string message: game.saveFailed ? T.failed : game.optionNotice || game.notice
+        text: message ? "◇ " + I18n.tr(message) : ""
     }
     Loader {
         x: Theme.margin; y: 310

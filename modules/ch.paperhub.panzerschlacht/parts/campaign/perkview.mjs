@@ -3,7 +3,7 @@
 //   perkState(profile, perk)      'erworben' | 'moeglich' | 'punkte' (only points missing) | 'gesperrt' | 'ausgeschlossen'
 //   STATES                        { state: { text, sign, tone } } word, sign and label for it
 //   perkTraits(perk)              [{ key, label, text }] exact effect in numbers
-//   perkChange(profile, perk)     { title, note, rows } rows for DeltaRow on the active tank and in the economy.
+//   perkChange(profile, perk)     Comparison title, alternatives and rows for DeltaRow.
 //                                 Learned ones compare "without" and "with", excluded ones the swap against their counterpart
 //   branchCount(profile, id)      { now, most } learned and at most learnable, only one per pair counts
 //   resetTrouble(profile)         { blocked: [{ uid, name, reason }], trimmed: [name] } consequences of resetting:
@@ -100,9 +100,11 @@ export function perkChange(profile, perk) {
             : perk.effects.stability ? 'Der Stand fängt schon den ganzen Rückstoss auf. Das hilft erst mit einer stärkeren Kanone.'
                 : 'Bei diesem Panzer liegt der Wert schon an der Grenze.';
     }
-    const swapped = perk.excludes.map(id => '«' + perkById(id).name + '»').join(', ');
     return {
-        title: state === 'erworben' ? 'Ohne und mit' : state === 'ausgeschlossen' ? 'Statt ' + swapped : 'Bisher und danach', note: note, rows: rows
+        title: state === 'erworben' ? 'Ohne und mit' : state === 'ausgeschlossen' ? 'Statt %1' : 'Bisher und danach',
+        alternatives: state === 'ausgeschlossen' ? perk.excludes.map(id => perkById(id).name) : [],
+        note: note,
+        rows: rows
     };
 }
 

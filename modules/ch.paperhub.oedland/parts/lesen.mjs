@@ -7,7 +7,7 @@ function pieces(text, perLine, rows) {
     if (rowsOf(text, perLine) <= rows) return [text]
     const out = []
     let rest = ""
-    for (const part of text.split(/([.?…:]»?\s)/)) {
+    for (const part of text.split(/([.?…:][»”]?\s)/)) {
         if (rest !== "" && rowsOf(rest + part, perLine) > rows && !/^[.?…:]/.test(part)) { out.push(rest.trim()); rest = "" }
         rest += part
     }

@@ -19,7 +19,7 @@ Frame {
         const open = list.filter(each => each.open)
         return open.filter(each => each.main)[0] || open.filter(each => each.special)[0] || open.filter(each => each.risk.off >= -1).pop() || open[0] || list[0]
     }
-    title: close ? "Aufbruch" : "Karte"
+    title: close ? "Aufbruch" : "Weltkarte"
     tab: "karte"
     wave: close
     backText: close ? "Zurück" : ""

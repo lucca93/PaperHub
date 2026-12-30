@@ -1,5 +1,5 @@
 import QtQuick
-import PaperHub 1.4
+import PaperHub 1.5
 import "../parts"
 import "../parts/look.mjs" as Look
 import "../rules/held.mjs" as Held
@@ -25,7 +25,7 @@ Frame {
     function gains(lines) {
         const shield = lines.filter(one => one.text.indexOf(" Schutz vor ") > 0), rest = lines.filter(one => shield.length < 4 || shield.indexOf(one) < 0).map(one => one.text)
         if (shield.length > 3) rest.push(shield[0].text.split(" Schutz vor ")[0] + " Schutz vor jedem Schaden")
-        return Look.brief(rest.join(", "))
+        return I18n.isEnglish ? rest.map(text => I18n.tr(text)).join(", ") : Look.brief(rest.join(", "))
     }
 
     // The tree with the most points first
@@ -168,8 +168,8 @@ Frame {
                     Txt { width: parent.width; role: "strong"; text: I18n.tr(way.modelData.name); wrapMode: Text.NoWrap; elide: Text.ElideRight }
                     Txt { width: parent.width; size: 30; lineHeight: 0.9; color: Look.C.soft; text: I18n.tr(way.modelData.text); maximumLineCount: 2; elide: Text.ElideRight }
                 }
-                Txt { x: 740; width: 370; height: parent.height; verticalAlignment: Text.AlignVCenter; role: "small"; lineHeight: 0.88; text: I18n.tr(way.modelData.lines.length ? "Bisher: " + page.gains(way.modelData.lines) : "Bisher noch nichts"); maximumLineCount: 4; elide: Text.ElideRight }
-                Txt { x: 1126; width: 384; height: parent.height; verticalAlignment: Text.AlignVCenter; role: "small"; lineHeight: 0.88; color: Look.C.good; text: I18n.tr("▲ " + page.gains(way.modelData.next)); maximumLineCount: 4; elide: Text.ElideRight }
+                Txt { x: 740; width: 370; height: parent.height; verticalAlignment: Text.AlignVCenter; role: "small"; lineHeight: 0.88; text: way.modelData.lines.length ? I18n.format("Bisher: %1", [page.gains(way.modelData.lines)]) : I18n.tr("Bisher noch nichts"); maximumLineCount: 4; elide: Text.ElideRight }
+                Txt { x: 1126; width: 384; height: parent.height; verticalAlignment: Text.AlignVCenter; role: "small"; lineHeight: 0.88; color: Look.C.good; text: "▲ " + page.gains(way.modelData.next); maximumLineCount: 4; elide: Text.ElideRight }
                 MouseArea { id: tap; anchors.fill: parent; onClicked: page.picked = way.modelData.id }
             }
         }

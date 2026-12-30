@@ -10,12 +10,14 @@ import { openKinds } from "../rules/engine.mjs"
 import { tied } from "./pages.mjs"
 
 const MONTHS = ["Jan.", "Feb.", "März", "April", "Mai", "Juni", "Juli", "Aug.", "Sept.", "Okt.", "Nov.", "Dez."]
+const ENGLISH_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
 export { pointsText }
 
-export function dateText(time) {
+export function dateText(time, english = false) {
     const date = new Date(time), two = number => (number < 10 ? "0" : "") + number
-    return date.getDate() + ". " + MONTHS[date.getMonth()] + ", " + two(date.getHours()) + ":" + two(date.getMinutes())
+    const month = (english ? ENGLISH_MONTHS : MONTHS)[date.getMonth()]
+    return date.getDate() + (english ? " " : ". ") + month + ", " + two(date.getHours()) + ":" + two(date.getMinutes())
 }
 
 // ---- What a turn brings ----
@@ -77,8 +79,12 @@ export function reasonsOf(match, items, player, most) {
 // As many sentences as fit into rows lines of about wide characters. Wide letters count double, names can consist of them.
 // A sentence can come as a list of several versions, the most detailed first. If space is short, the next one applies to the longest.
 // What still does not fit is dropped. What comes first has priority.
-export function fitLines(lines, wide, rows) {
-    const span = text => text.length + (text.match(/[MWOQÄÖÜ]/g) || []).length, needOf = text => Math.ceil(span(text) / wide)
+export function fitLines(lines, wide, rows, display = text => text) {
+    const span = line => {
+        const text = display(line)
+        return text.length + (text.match(/[MWOQÄÖÜ]/g) || []).length
+    }
+    const needOf = text => Math.ceil(span(text) / wide)
     const forms = lines.map(line => [].concat(line))
     while (forms.reduce((sum, one) => sum + needOf(one[0]), 0) > rows) {
         const longest = forms.reduce((best, one) => one.length > 1 && (!best || span(one[0]) > span(best[0])) ? one : best, null)
@@ -95,7 +101,7 @@ export function fitLines(lines, wide, rows) {
 
 // The reasons for a played turn in rows lines, preceded by the sentences in first. If not all own reasons fit,
 // the last line states how many points are still missing. This way the sum matches the number above.
-export function reasonLines(match, items, player, most, wide, rows, first) {
+export function reasonLines(match, items, player, most, wide, rows, first, display) {
     const own = items.filter(item => item.player === player && item.points), lines = (first || []).concat(reasonsOf(match, items, player, most))
     const missing = shown => {
         const left = shown.slice()
@@ -105,9 +111,9 @@ export function reasonLines(match, items, player, most, wide, rows, first) {
             return at < 0
         })
     }
-    const all = fitLines(lines, wide, rows)
+    const all = fitLines(lines, wide, rows, display)
     if (!missing(all).length) return all
-    const some = fitLines(lines, wide, rows - 1), rest = missing(some)
+    const some = fitLines(lines, wide, rows - 1, display), rest = missing(some)
     return some.concat([tied("Dazu " + pointsText(rest.reduce((sum, item) => sum + item.points, 0)) + (rest.length === 1 ? " aus einem weiteren Grund." : " aus weiteren Gründen."))])
 }
 

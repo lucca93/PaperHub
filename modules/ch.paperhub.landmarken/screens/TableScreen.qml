@@ -1,5 +1,5 @@
 import QtQuick
-import PaperHub 1.4
+import PaperHub 1.5
 import "../rules/chronicle.mjs" as Chronicle
 import "../rules/daily.mjs" as Daily
 import "../rules/save.mjs" as Save
@@ -42,7 +42,9 @@ Paper {
     readonly property var today: dated ? Daily.dayGame(day, Setup.personOf(shelf.prefs)) : null
     readonly property var played: shelf.days[day] || null
 
-    function whenText(entry) { return "Runde " + entry.state.round + " von " + entry.state.rounds + ", " + Texts.dateText(entry.savedAt) }
+    function whenText(entry) {
+        return I18n.format("Runde %1 von %2", [entry.state.round, entry.state.rounds]) + ", " + Texts.dateText(entry.savedAt, I18n.isEnglish)
+    }
 
     Image { x: 60; y: 18; width: 1000; height: 260; source: "../art/schmuck/titel.svg"; sourceSize: Qt.size(1000, 260) }
     MapButton { objectName: "leave"; x: 1110; y: 60; width: 450; height: 116; sign: "zurueck"; text: "Zur Spielebibliothek"; onClicked: page.leaveRequested() }
@@ -93,7 +95,7 @@ Paper {
                     minimumPixelSize: 40
                     text: I18n.tr(page.latest ? Pages.titleOf(page.latest.state.setup) : page.goal ? Chronicle.chapterTitle(page.chapter.id) : "Alle Siegel sind dein")
                 }
-                Label { visible: page.latest !== null; x: 546; y: 80; width: 920; height: 44; text: I18n.tr(page.latest ? page.whenText(page.latest) : "") }
+                Label { visible: page.latest !== null; x: 546; y: 80; width: 920; height: 44; text: page.latest ? page.whenText(page.latest) : "" }
                 Label {
                     visible: page.latest === null
                     x: 546; y: 88; width: 920; height: 150
@@ -161,7 +163,7 @@ Paper {
                 Image { visible: page.dated; x: 22; y: 56; width: 260; height: 163; source: page.today ? "../art/schmuck/szenario-" + page.today.setup.scenario + ".png" : ""; sourceSize: Qt.size(260, 163) }
                 Sign { visible: !page.dated; x: 72; y: 57; name: "kalender"; size: 160 }
                 Script { x: 304; y: 18; width: 414; height: 58; size: 46; text: I18n.tr("Karte des Tages") }
-                Label { visible: page.dated; x: 304; y: 78; width: 414; height: 44; font.variableAxes: ({ wght: 650, wdth: 95 }); fontSizeMode: Text.HorizontalFit; minimumPixelSize: 28; text: I18n.tr(Daily.dayTitle(page.day).replace(/ \d+$/, "")) }
+                Label { visible: page.dated; x: 304; y: 78; width: 414; height: 44; font.variableAxes: ({ wght: 650, wdth: 95 }); fontSizeMode: Text.HorizontalFit; minimumPixelSize: 28; text: Daily.dayTitle(page.day, I18n.isEnglish, false) }
                 Label {
                     objectName: "day.result"
                     x: 304; y: page.dated ? 124 : 80; width: 414; height: 136
@@ -198,7 +200,17 @@ Paper {
                                 Repeater { model: row.modelData.state.players; Coat { required property var modelData; coat: modelData.coat; size: 64 } }
                             }
                             Script { x: 280; y: 12; width: 884; height: 54; size: 46; fontSizeMode: Text.HorizontalFit; minimumPixelSize: 28; text: I18n.tr(Pages.titleOf(row.modelData.state.setup)) }
-                            Label { x: 280; y: 64; width: 884; height: 44; font.pixelSize: 32; text: I18n.tr(page.whenText(row.modelData) + ", " + row.modelData.state.players[row.modelData.state.current].name + " am Zug"); fontSizeMode: Text.HorizontalFit; minimumPixelSize: 28 }
+                            Label {
+                                x: 280; y: 64; width: 884; height: 44
+                                font.pixelSize: 32
+                                fontSizeMode: Text.HorizontalFit
+                                minimumPixelSize: 28
+                                text: {
+                                    const player = row.modelData.state.players[row.modelData.state.current]
+                                    const name = player.kind === "computer" ? I18n.tr(player.name) : I18n.playerName(player.name)
+                                    return I18n.format("%1, %2 am Zug", [page.whenText(row.modelData), name])
+                                }
+                            }
                             MouseArea { id: again; objectName: "tap"; anchors.fill: parent; onClicked: page.opened(row.modelData.id) }
                         }
                         MapButton { objectName: "drop"; x: 1200; width: 300; height: 122; kind: "gefahr"; text: "Löschen"; onClicked: page.dropped(row.modelData.id) }

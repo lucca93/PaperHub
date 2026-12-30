@@ -1,5 +1,5 @@
 import QtQuick
-import PaperHub 1.4
+import PaperHub 1.5
 import "../rules/buildings.mjs" as Buildings
 import "../rules/words.mjs" as Words
 import "../parts/pages.mjs" as Pages
@@ -17,7 +17,13 @@ SheetFrame {
 
     Image { width: 480; height: 300; source: "../art/schmuck/szenario-" + page.record.scenario + ".png"; sourceSize: Qt.size(480, 300) }
     Script { x: 520; y: 8; width: 970; height: 76; size: 60; fontSizeMode: Text.HorizontalFit; minimumPixelSize: 38; text: I18n.tr(Pages.titleOf(page.record)) }
-    Label { x: 520; y: 88; width: 970; height: 46; text: I18n.tr(page.record.rounds + " Runden, beendet am " + Texts.dateText(page.record.at) + (page.record.advised ? ", mit Rat" : "")); fontSizeMode: Text.HorizontalFit; minimumPixelSize: 28 }
+    Label {
+        x: 520; y: 88; width: 970; height: 46
+        text: I18n.format(page.record.advised ? "%1 Runden, beendet am %2, mit Rat" : "%1 Runden, beendet am %2",
+                          [page.record.rounds, Texts.dateText(page.record.at, I18n.isEnglish)])
+        fontSizeMode: Text.HorizontalFit
+        minimumPixelSize: 28
+    }
     Label {
         objectName: "works"
         x: 520; y: 140; width: 970; height: 160
