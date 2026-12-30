@@ -148,7 +148,7 @@ GameModule {
 
 ## Language
 
-The language selection is under "Settings" in the game library. `Prefs` stores the selection in `settings/platform.json`. If it is missing, English applies, and the screen is then refreshed on every second request. Game names are English in both languages. The QML bindings update when you switch.
+The language selection is under "Settings" in the game library. `Prefs` stores the selection in `settings/platform.json`. If it is missing, English applies, and only the important screen cleanings run. Game names are English in both languages. The QML bindings update when you switch.
 
 The English texts are in `ui/PaperHub/i18n/`. For `Label` and `Text`, the display site calls `I18n.tr(text)`. The shared action buttons and dialogs translate their captions when drawing. Game rules, modules and saved games continue to use their existing identifiers and German source strings.
 
@@ -201,7 +201,7 @@ The complete state exists only in the closure of `rules/nordlot.mjs`. The interf
 
 E Ink calls for restraint: no animations, no recurring timers, redraw only changed areas. After secret views, a neutral surface is drawn first and then physically cleaned.
 
-Under "Screen refresh", the hub determines how often normal page changes, periodic game cleanings and scheduled tile cleanings get an additional full-screen refresh. "Every second" is the default. "Every second" and "Every third" count normal requests since the last cleaning; "Every time" refreshes on each request. With "Important only", switching games, going to sleep, waking up and hiding secret content keep their cleaning. When a page cleaning is skipped, the normal screen updates and the 500 ms input block against double taps remain active.
+Under "Screen refresh", the hub determines how often normal page changes, periodic game cleanings and scheduled tile cleanings get an additional full-screen refresh. "Important only" is the default. "Every second" and "Every third" count normal requests since the last cleaning; "Every time" refreshes on each request. With "Important only", switching games, going to sleep, waking up and hiding secret content keep their cleaning. When a page cleaning is skipped, the normal screen updates and the 500 ms input block against double taps remain active.
 
 A cleaning scheduled via `schedulePage()` uses `BlinkLater` without an additional input pause. Game modules that also support older hub versions can check for this method before using it.
 

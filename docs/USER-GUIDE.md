@@ -16,7 +16,7 @@ PaperHub starts in English. In the game library, open **Settings → Language** 
 
 ### Setting the screen refresh
 
-Under **Settings → Screen refresh** you choose **Every time**, **Every second**, **Every third** or **Important only**. The default is **Every second**: the additional refresh runs on every second request. The less often it runs, the less often the screen flashes and the longer afterimages may remain visible. Switching games, going to sleep, waking up and hiding secret content still trigger a refresh. PaperHub saves the choice for the next start.
+Under **Settings → Screen refresh** you choose **Every time**, **Every second**, **Every third** or **Important only**. The default is **Important only**: no additional refresh runs on normal page changes. The less often it runs, the less often the screen flashes and the longer afterimages may remain visible. Switching games, going to sleep, waking up and hiding secret content still trigger a refresh. PaperHub saves the choice for the next start.
 
 ### Starting over SSH
 
@@ -94,7 +94,7 @@ At the top right of the library. Every change applies immediately. Sleep timeout
 | Setting | Choice | If unchanged |
 | --- | --- | --- |
 | Language | English, Deutsch | English |
-| Screen refresh | Every time, Every second, Every third, Important only | Every second |
+| Screen refresh | Every time, Every second, Every third, Important only | Important only |
 | Sleep timeout | 5, 10, 15 or 30 minutes without input | 10 minutes |
 | Library sort order | Favourites first, Name, Recently played | Favourites first, otherwise by name |
 | Brightness | as in the library | as on reMarkable |

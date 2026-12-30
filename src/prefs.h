@@ -53,6 +53,6 @@ private:
     QString m_language = QStringLiteral("en");
     QStringList m_favorites, m_recent;
     int m_sleepMinutes = 10;
-    int m_refreshEvery = 2;
+    int m_refreshEvery = 0; // only the important cleanings
     bool m_saveFailed = false;
 };

@@ -653,10 +653,10 @@ private slots:
             QCOMPARE(prefs.sort(), QStringLiteral("favoriten"));
             QCOMPARE(prefs.sleepMinutes(), 10);
             QCOMPARE(prefs.language(), QStringLiteral("en"));
-            QCOMPARE(prefs.refreshEvery(), 2);
+            QCOMPARE(prefs.refreshEvery(), 0);
             prefs.setSleepMinutes(30);
             prefs.setLanguage(QStringLiteral("en"));
-            prefs.setRefreshEvery(0);
+            prefs.setRefreshEvery(3);
             prefs.setSort("zuletzt");
             prefs.toggleFavorite("a.b");
             prefs.toggleFavorite("c.d");
@@ -671,14 +671,14 @@ private slots:
             prefs.setRefreshEvery(4);
             QCOMPARE(prefs.sleepMinutes(), 30);
             QCOMPARE(prefs.language(), QStringLiteral("en"));
-            QCOMPARE(prefs.refreshEvery(), 0);
+            QCOMPARE(prefs.refreshEvery(), 3);
         }
         {
             Prefs prefs(root.path());   // restart
             QCOMPARE(prefs.sort(), QStringLiteral("zuletzt"));
             QCOMPARE(prefs.sleepMinutes(), 30);
             QCOMPARE(prefs.language(), QStringLiteral("en"));
-            QCOMPARE(prefs.refreshEvery(), 0);
+            QCOMPARE(prefs.refreshEvery(), 3);
             QCOMPARE(prefs.favorites(), QStringList({"c.d"}));
             QCOMPARE(prefs.recent(), QStringList({"x.y", "a.b"}));
         }
@@ -688,7 +688,7 @@ private slots:
             QCOMPARE(prefs.sort(), QStringLiteral("favoriten"));
             QCOMPARE(prefs.sleepMinutes(), 10);
             QCOMPARE(prefs.language(), QStringLiteral("en"));
-            QCOMPARE(prefs.refreshEvery(), 2);
+            QCOMPARE(prefs.refreshEvery(), 0);
             QVERIFY(prefs.favorites().isEmpty());
             QVERIFY(prefs.recent().isEmpty());
         }
