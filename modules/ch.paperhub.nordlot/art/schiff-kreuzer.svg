@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 100">
+  <!-- hull with a straight stern -->
+  <path d="M10 27V73Q10 79 17 80L108 89H256C312 89 356 70 390 50C356 30 312 11 256 11H108L17 20Q10 21 10 27Z" fill="#46606C" stroke="#0B2436" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M17 28V72L109 82H256C304 82 342 67 370 50C342 33 304 18 256 18H109Z" fill="#8FA3AA"/>
+  <!-- vertical launchers fore and aft -->
+  <path d="M261 32H298V68H261ZM57 32H94V68H57Z" fill="#0B2436"/>
+  <path d="M264.5 35.5H273V44H264.5ZM275.5 35.5H284V44H275.5ZM286.5 35.5H295V44H286.5ZM264.5 46H273V54H264.5ZM275.5 46H284V54H275.5ZM286.5 46H295V54H286.5ZM264.5 56H273V64.5H264.5ZM275.5 56H284V64.5H275.5ZM286.5 56H295V64.5H286.5ZM60.5 35.5H69V44H60.5ZM71.5 35.5H80V44H71.5ZM82.5 35.5H91V44H82.5ZM60.5 46H69V54H60.5ZM71.5 46H80V54H71.5ZM82.5 46H91V54H82.5ZM60.5 56H69V64.5H60.5ZM71.5 56H80V64.5H71.5ZM82.5 56H91V64.5H82.5Z" fill="#E4EAE8"/>
+  <!-- guns -->
+  <path d="M328 50H360M34 50H17" stroke="#0B2436" stroke-width="5" fill="none"/>
+  <path d="M309 40H325L334 46V54L325 60H309ZM49 40H37L28 46V54L37 60H49Z" fill="#E4EAE8" stroke="#0B2436" stroke-width="3" stroke-linejoin="round"/>
+  <!-- bridge block with slanted radar faces -->
+  <path d="M184 25H226L248 38V62L226 75H184L172 66V34Z" fill="#FBF6E9" stroke="#0B2436" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M222 33L239 43V57L222 67" fill="none" stroke="#0B2436" stroke-width="4"/>
+  <circle cx="201" cy="50" r="13" fill="#00696B" stroke="#0B2436" stroke-width="3"/>
+  <path d="M201 38V62M189 50H213" stroke="#FBF6E9" stroke-width="3"/>
+  <!-- funnel block -->
+  <path d="M103 31H163V69H103Z" fill="#46606C" stroke="#0B2436" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M111 38H129V62H111ZM137 38H155V62H137Z" fill="#0B2436" stroke="#A9B8BD" stroke-width="3"/>
+  <!-- boats -->
+  <path d="M112 24H130M142 24H160M112 76H130M142 76H160" stroke="#FBF6E9" stroke-width="5" stroke-linecap="round"/>
+</svg>

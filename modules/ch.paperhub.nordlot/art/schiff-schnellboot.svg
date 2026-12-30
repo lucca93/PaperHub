@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 100">
+  <!-- propulsion -->
+  <path d="M6 21H22V35H6ZM6 43H22V57H6ZM6 65H22V79H6Z" fill="#46606C" stroke="#0B2436" stroke-width="4" stroke-linejoin="round"/>
+  <!-- arrow-shaped hull, widest at the stern -->
+  <path d="M18 11H74C116 11 160 35 194 50C160 65 116 89 74 89H18Z" fill="#00696B" stroke="#0B2436" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M25 19H74C108 19 142 38 170 50C142 62 108 81 74 81H25Z" fill="#FBF6E9"/>
+  <!-- torpedo tubes -->
+  <path d="M34 22H94L104 28L94 34H34ZM34 78H94L104 72L94 66H34Z" fill="#7F9299" stroke="#0B2436" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M46 23V33M46 67V77" stroke="#0B2436" stroke-width="3"/>
+  <!-- engine hatches and open steering position -->
+  <path d="M34 43V57M42 43V57" stroke="#0B2436" stroke-width="3.5"/>
+  <path d="M52 41H92V59H52Z" fill="#46606C"/>
+  <path d="M60 45.5H70V54.5H60Z" fill="#FBF6E9"/>
+  <path d="M86 38L102 45V55L86 62" fill="none" stroke="#0B2436" stroke-width="5" stroke-linejoin="round"/>
+  <!-- autocannon -->
+  <path d="M126 50H150" stroke="#0B2436" stroke-width="4"/>
+  <circle cx="123" cy="50" r="7.5" fill="#7F9299" stroke="#0B2436" stroke-width="3"/>
+</svg>

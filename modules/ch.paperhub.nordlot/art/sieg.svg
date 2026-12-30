@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 400">
+  <g stroke="#0B2436" stroke-width="5" stroke-linejoin="round">
+    <!-- signal flag Bravo, luff on the line -->
+    <path d="M100 55Q166 66 232 71C226 130 240 190 230 258L168 218L100 246C108 180 92 120 100 55Z" fill="#C8201A"/>
+    <!-- signal flag Zulu, together with Bravo: well done -->
+    <path d="M468 71Q534 66 600 55L534 150Z" fill="#0B2436"/>
+    <path d="M600 55C608 110 594 170 600 232L534 150Z" fill="#FFC21A"/>
+    <path d="M600 232Q534 248 470 244L534 150Z" fill="#00696B"/>
+    <path d="M470 244C460 186 474 130 468 71L534 150Z" fill="#C8201A"/>
+    <!-- victory pennant -->
+    <path d="M268 73Q350 77 432 73V322L350 272L268 322Z" fill="#FFC21A"/>
+  </g>
+  <path d="M286 94H414V289L350 250L286 289Z" fill="none" stroke="#0B2436" stroke-width="3"/>
+  <!-- line -->
+  <path d="M26 34C160 88 540 88 674 34" fill="none" stroke="#0B2436" stroke-width="7"/>
+  <g fill="#FBF6E9" stroke="#0B2436" stroke-width="5">
+    <circle cx="26" cy="34" r="12"/><circle cx="674" cy="34" r="12"/>
+    <circle cx="102" cy="55" r="7"/><circle cx="230" cy="70" r="7"/><circle cx="270" cy="73" r="7"/>
+    <circle cx="430" cy="73" r="7"/><circle cx="470" cy="70" r="7"/><circle cx="598" cy="55" r="7"/>
+  </g>
+  <!-- anchor -->
+  <g fill="none" stroke="#0B2436">
+    <circle cx="350" cy="118" r="10" stroke-width="7"/>
+    <path d="M350 128V228M324 144H376" stroke-width="10"/>
+    <path d="M306 184C310 212 328 226 350 228C372 226 390 212 394 184" stroke-width="10"/>
+  </g>
+  <path d="M305 168L290 200L322 195ZM395 168L410 200L378 195Z" fill="#0B2436"/>
+  <!-- waves -->
+  <g fill="none" stroke="#00696B" stroke-width="6" stroke-linecap="round">
+    <path d="M110 344q30 -26 60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0"/>
+    <path d="M170 372q30 26 60 0t60 0t60 0t60 0t60 0t60 0"/>
+  </g>
+</svg>

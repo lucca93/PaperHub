@@ -1,0 +1,13 @@
+{
+  "manifest": 1,
+  "id": "ch.paperhub.schach",
+  "title": "SUMMIT CHESS",
+  "subtitle": "Schach gegen sechs Alpentiere",
+  "description": "Vom verschlafenen Murmeltier bis zum Steinadler: Wähle deinen Gegner und spiel dich zum Gipfel.",
+  "version": "1.2.0",
+  "hubApi": "1.4",
+  "entry": "Main.qml",
+  "preview": "art/preview.svg",
+  "players": "1",
+  "orientation": "portrait"
+}

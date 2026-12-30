@@ -1,0 +1,14 @@
+{
+    "manifest": 1,
+    "id": "ch.paperhub.oedland",
+    "title": "WASTELAND",
+    "subtitle": "Rollenspiel in der Endzeit",
+    "description": "Chroniken der verlorenen Welt: Expeditionen, taktische Kämpfe, sichtbar umgebaute Waffen, eine wachsende Basis und eine Geschichte mit drei Enden.",
+    "version": "1.2.0",
+    "hubApi": "1.4",
+    "entry": "Main.qml",
+    "preview": "art/preview.png",
+    "players": "1",
+    "orientation": "portrait",
+    "slots": true
+}

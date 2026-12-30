@@ -1,0 +1,8 @@
+# PaperHub: enables the five-finger gesture after every boot.
+# 90 seconds delay: booting and the firmware's self-check (60 s) are over by then.
+[Unit]
+Description=PaperHub: enable gesture after boot
+
+[Timer]
+OnBootSec=90s
+AccuracySec=5s

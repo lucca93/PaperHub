@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 100">
+  <!-- propeller, stern and bow planes -->
+  <path d="M13 27C19 27 20 40 15 50C20 60 19 73 13 73C7 73 6 60 11 50C6 40 7 27 13 27Z" fill="#7F9299" stroke="#0B2436" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M34 50L28 15Q28 11 32 11H48Q52 11 54 15L74 50L54 85Q52 89 48 89H32Q28 89 28 85Z" fill="#7F9299" stroke="#0B2436" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M222 50L216 14Q216 11 219 11H231Q234 11 235 14L246 50L235 86Q234 89 231 89H219Q216 89 216 86Z" fill="#7F9299" stroke="#0B2436" stroke-width="4" stroke-linejoin="round"/>
+  <!-- pressure hull -->
+  <path d="M14 50C40 45 66 19 122 19H224C270 19 292 34 292 50C292 66 270 81 224 81H122C66 81 40 55 14 50Z" fill="#234656" stroke="#0B2436" stroke-width="4" stroke-linejoin="round"/>
+  <!-- upper deck -->
+  <path d="M60 50C84 40 104 36 130 36H232C258 36 272 43 278 50C272 57 258 64 232 64H130C104 64 84 60 60 50Z" fill="#5F7985"/>
+  <path d="M112 28H252M112 72H252" stroke="#7F9299" stroke-width="3" stroke-dasharray="9 7" fill="none"/>
+  <!-- conning tower -->
+  <path d="M126 50C138 36 154 33 176 33C196 33 206 41 206 50C206 59 196 67 176 67C154 67 138 64 126 50Z" fill="#E4EAE8" stroke="#0B2436" stroke-width="3.5" stroke-linejoin="round"/>
+  <circle cx="186" cy="50" r="8" fill="#46606C" stroke="#0B2436" stroke-width="3"/>
+  <circle cx="167" cy="50" r="4.5" fill="#0B2436"/><circle cx="153" cy="50" r="3.5" fill="#0B2436"/>
+  <!-- hatches -->
+  <circle cx="102" cy="50" r="6" fill="#A9B8BD" stroke="#0B2436" stroke-width="3"/>
+  <circle cx="240" cy="50" r="6" fill="#A9B8BD" stroke="#0B2436" stroke-width="3"/>
+</svg>

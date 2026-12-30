@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1500" height="900" viewBox="0 0 1500 900">
+<defs>
+<g id="stone" stroke="#0d2421" stroke-width="12">
+ <ellipse cy="35" rx="206" ry="151" fill="#102923"/>
+ <ellipse cy="24" rx="206" ry="151" fill="#89938a"/>
+ <ellipse rx="206" ry="151"/>
+ <ellipse rx="173" ry="123" fill="none" stroke="#c3a86b" stroke-width="7"/>
+ <path d="M-129 -56Q-66 -106 39 -96" fill="none" stroke="#fdf1ce" stroke-width="10" stroke-linecap="round"/>
+</g>
+<g id="star" fill="#f8d476"><path d="M0 -55Q6 -7 46 0Q6 7 0 55Q-6 7 -46 0Q-6 -7 0 -55"/></g>
+</defs>
+<rect width="1500" height="900" fill="#126148"/>
+<path d="M0 80L1500 805M0 570L680 900M820 0L1500 330M0 805L1500 80M0 330L680 0M820 900L1500 570" fill="none" stroke="#082e28" stroke-width="16"/>
+<path d="M0 430L750 70L1500 430L750 810Z" fill="none" stroke="#deb45c" stroke-width="9"/>
+<use xlink:href="#stone" fill="#131c20" transform="translate(752 206) scale(.8)"/>
+<use xlink:href="#stone" fill="#fffbe6" transform="translate(345 426)"/>
+<use xlink:href="#stone" fill="#fffbe6" transform="translate(1155 426)"/>
+<use xlink:href="#stone" fill="#131c20" transform="translate(750 653) scale(1.2)"/>
+<g transform="translate(746 395) rotate(-36)" stroke="#101d21" stroke-width="12">
+ <ellipse cy="42" rx="208" ry="82" fill="#10191c"/>
+ <ellipse cy="19" rx="208" ry="82" fill="#d7b566"/>
+ <ellipse rx="208" ry="82" fill="#fffbe6"/>
+ <ellipse rx="167" ry="60" fill="none" stroke="#bd9950" stroke-width="7"/>
+</g>
+<use xlink:href="#star" x="475" y="161"/><use xlink:href="#star" x="1040" y="220"/>
+<use xlink:href="#star" x="380" y="712"/><use xlink:href="#star" x="1130" y="727"/>
+</svg>

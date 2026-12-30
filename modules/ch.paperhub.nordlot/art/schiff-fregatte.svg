@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 100">
+  <!-- hull, narrower towards the stern -->
+  <path d="M10 31V69C72 84 130 89 196 89C276 89 340 76 390 50C340 24 276 11 196 11C130 11 72 16 10 31Z" fill="#46606C" stroke="#0B2436" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M120 21C146 18.5 172 18 196 18C268 18 324 29 370 50C324 71 268 82 196 82C172 82 146 81.5 120 79Z" fill="#CBD5D6"/>
+  <!-- helicopter deck -->
+  <path d="M16 36C50 28 86 23 122 20.5V79.5C86 77 50 72 16 64Z" fill="#00696B"/>
+  <path d="M23 41C52 34 84 29.5 114 27.5V72.5C84 70.5 52 66 23 59Z" fill="none" stroke="#FBF6E9" stroke-width="3"/>
+  <circle cx="74" cy="50" r="16" fill="none" stroke="#FBF6E9" stroke-width="3.5"/>
+  <path d="M68 42V58M80 42V58M68 50H80" fill="none" stroke="#FBF6E9" stroke-width="4"/>
+  <!-- hangar -->
+  <path d="M123 27H172V73H123Z" fill="#7F9299" stroke="#0B2436" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M133 28V72M133 50H171" stroke="#0B2436" stroke-width="3"/>
+  <circle cx="153" cy="38.5" r="3.5" fill="#0B2436"/><circle cx="153" cy="61.5" r="3.5" fill="#0B2436"/>
+  <!-- funnel -->
+  <path d="M179 37H204V63H179Z" fill="#0B2436"/>
+  <path d="M185 43H198V57H185Z" fill="#A9B8BD"/>
+  <!-- bridge with mast -->
+  <path d="M212 28H246L264 40V60L246 72H212Z" fill="#FBF6E9" stroke="#0B2436" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M242 36L255 44V56L242 64" fill="none" stroke="#0B2436" stroke-width="4"/>
+  <circle cx="227" cy="50" r="8" fill="#46606C" stroke="#0B2436" stroke-width="3"/>
+  <!-- boats -->
+  <path d="M184 27.5H200M184 72.5H200" stroke="#00696B" stroke-width="6" stroke-linecap="round"/>
+  <!-- missile launchers and gun -->
+  <path d="M275 37H295V63H275Z" fill="#7F9299" stroke="#0B2436" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M275 46H295M275 54H295" stroke="#0B2436" stroke-width="3"/>
+  <path d="M322 50H354" stroke="#0B2436" stroke-width="5"/>
+  <circle cx="318" cy="50" r="11" fill="#7F9299" stroke="#0B2436" stroke-width="3.5"/>
+</svg>

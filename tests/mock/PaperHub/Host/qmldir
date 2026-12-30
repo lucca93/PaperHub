@@ -1,0 +1,8 @@
+module PaperHub.Host
+singleton Host 1.0 Host.qml
+singleton Display 1.0 Display.qml
+singleton Input 1.0 Input.qml
+singleton Power 1.0 Power.qml
+singleton Modules 1.0 Modules.qml
+singleton Prefs 1.0 Prefs.qml
+GameStorage 1.0 GameStorage.qml

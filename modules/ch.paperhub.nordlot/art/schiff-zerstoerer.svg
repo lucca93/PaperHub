@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 100">
+  <!-- slender hull with a drawn-in bow -->
+  <path d="M9 50C9 38 14 32 28 29C70 18 120 12 160 12C214 12 236 38 291 50C236 62 214 88 160 88C120 88 70 82 28 71C14 68 9 62 9 50Z" fill="#46606C" stroke="#0B2436" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M17 50C17 41 21 37 32 35C72 25 120 19 159 19C206 19 226 41 266 50C226 59 206 81 159 81C120 81 72 75 32 65C21 63 17 59 17 50Z" fill="#B4C2C6"/>
+  <!-- triple set of torpedo tubes, set at an angle -->
+  <path transform="translate(84 50) rotate(-62)" d="M-20 -13H21V-4.5H-20ZM-20 -4.5H21V4.5H-20ZM-20 4.5H21V13H-20Z" fill="#FBF6E9" stroke="#0B2436" stroke-width="3.5"/>
+  <!-- funnels -->
+  <path d="M112 35H153V65H112Z" fill="#7F9299" stroke="#0B2436" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="123.5" cy="50" r="7.5" fill="#0B2436"/><circle cx="142" cy="50" r="7.5" fill="#0B2436"/>
+  <path d="M117 27H148M117 73H148" stroke="#46606C" stroke-width="5" stroke-linecap="round"/>
+  <!-- bridge -->
+  <path d="M160 30H182L197 40V60L182 70H160Z" fill="#FBF6E9" stroke="#0B2436" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M179 37L189 44V56L179 63" fill="none" stroke="#0B2436" stroke-width="4"/>
+  <circle cx="170" cy="50" r="5" fill="#0B2436"/>
+  <!-- guns -->
+  <path d="M226 50H254M42 50H20" stroke="#0B2436" stroke-width="5"/>
+  <path d="M207 41H222L231 46V54L222 59H207ZM57 41H46L37 46V54L46 59H57Z" fill="#46606C" stroke="#0B2436" stroke-width="3" stroke-linejoin="round"/>
+</svg>

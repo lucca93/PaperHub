@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 500">
+  <circle cx="350" cy="286" r="194" fill="#DCE8E4"/>
+  <!-- direction of the handover -->
+  <path d="M212 108A226 226 0 0 1 464 91" fill="none" stroke="#00696B" stroke-width="12"/>
+  <path d="M474 64L508 118L446 116Z" fill="#00696B"/>
+  <g transform="rotate(-6 350 286)" stroke="#0B2436" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <!-- palms behind the tablet -->
+    <path d="M108 290C150 270 180 260 230 256V392C190 394 150 386 108 376Z" fill="#EBD3AC" stroke="none"/>
+    <path d="M592 290C550 270 520 260 470 256V392C510 394 550 386 592 376Z" fill="#B07D54" stroke="none"/>
+    <path d="M108 376C140 386 170 392 204 393M592 376C560 386 530 392 496 393" fill="none"/>
+    <!-- sleeves -->
+    <path d="M20 280L96 270V394L20 408Z" fill="#0B2436"/>
+    <path d="M96 277H114V388H96Z" fill="#FBF6E9"/>
+    <path d="M52 278V400M74 275V396" stroke="#FFC21A" stroke-width="9" stroke-linecap="butt"/>
+    <path d="M680 280L604 270V394L680 408Z" fill="#00696B"/>
+    <path d="M604 277H586V388H604Z" fill="#FBF6E9"/>
+    <!-- tablet -->
+    <path d="M212 166H488Q502 166 502 180V392Q502 406 488 406H212Q198 406 198 392V180Q198 166 212 166Z" fill="#46606C"/>
+    <path d="M218 186H482V386H218Z" fill="#FBF6E9" stroke-width="4"/>
+    <!-- neutral sign on the screen -->
+    <g stroke="none">
+      <circle cx="350" cy="286" r="60" fill="none" stroke="#00696B" stroke-width="5"/>
+      <path d="M350 286L361 275L350 212L339 275ZM350 286L361 297L424 286L361 275ZM350 286L339 297L350 360L361 297ZM350 286L339 275L276 286L339 297Z" fill="#0B2436"/>
+    </g>
+    <!-- thumbs -->
+    <path d="M114 288C158 268 200 238 246 232C272 229 284 240 282 254C280 268 260 272 244 278C222 286 198 304 198 340L150 350Z" fill="#EBD3AC" stroke="none"/>
+    <path d="M586 288C542 268 500 238 454 232C428 229 416 240 418 254C420 268 440 272 456 278C478 286 502 304 502 340L550 350Z" fill="#B07D54" stroke="none"/>
+    <path d="M114 288C158 268 200 238 246 232C272 229 284 240 282 254C280 268 260 272 244 278C222 286 198 304 198 340" fill="none"/>
+    <path d="M586 288C542 268 500 238 454 232C428 229 416 240 418 254C420 268 440 272 456 278C478 286 502 304 502 340" fill="none"/>
+    <path d="M254 243C264 240 272 244 271 252M446 243C436 240 428 244 429 252" fill="none" stroke-width="4"/>
+  </g>
+</svg>

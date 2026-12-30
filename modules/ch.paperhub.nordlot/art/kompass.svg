@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 400 400">
+  <defs>
+    <g id="haupt"><path d="M0 0L-23 -23L0 -128Z" fill="#FBF6E9"/><path d="M0 0L23 -23L0 -128Z" fill="#0B2436"/></g>
+    <g id="neben"><path d="M0 0L-20 -26L0 -106Z" fill="#FBF6E9"/><path d="M0 0L20 -26L0 -106Z" fill="#00696B"/></g>
+  </defs>
+  <g transform="translate(200 214)">
+    <!-- outer degree scale, true bearing. The start of the stroke lies in a gap. -->
+    <g fill="none" stroke="#0B2436">
+      <circle r="178" stroke-width="3"/>
+      <circle r="160" stroke-width="2"/>
+      <circle r="169" stroke-width="18" stroke-dasharray="2 12.748" stroke-dashoffset="8.374" transform="rotate(2.5)"/>
+      <circle r="165" stroke-width="26" stroke-dasharray="4 82.394" stroke-dashoffset="45.197" transform="rotate(15)"/>
+    </g>
+    <!-- inner degree scale, magnetic and therefore slightly rotated -->
+    <g fill="none" stroke="#00696B">
+      <circle r="145" stroke-width="2"/>
+      <circle r="138" stroke-width="13" stroke-dasharray="2 22.086" stroke-dashoffset="13.043" transform="rotate(9)"/>
+    </g>
+    <!-- sixteen compass points -->
+    <circle r="66" fill="none" stroke="#00696B" stroke-width="2.5"/>
+    <path d="M34 -82L-34 82M-34 -82L34 82M82 -34L-82 34M82 34L-82 -34" stroke="#0B2436" stroke-width="2.5"/>
+    <g stroke="#00696B" stroke-width="2.5" stroke-linejoin="round">
+      <use xlink:href="#neben" transform="rotate(45)"/><use xlink:href="#neben" transform="rotate(135)"/>
+      <use xlink:href="#neben" transform="rotate(225)"/><use xlink:href="#neben" transform="rotate(315)"/>
+    </g>
+    <g stroke="#0B2436" stroke-width="2.5" stroke-linejoin="round">
+      <use xlink:href="#haupt"/><use xlink:href="#haupt" transform="rotate(90)"/>
+      <use xlink:href="#haupt" transform="rotate(180)"/><use xlink:href="#haupt" transform="rotate(270)"/>
+    </g>
+    <circle r="8" fill="#FBF6E9" stroke="#0B2436" stroke-width="3"/>
+    <!-- fleur-de-lis on north -->
+    <path d="M0 -212C10 -199 11 -190 5 -178H-5C-11 -190 -10 -199 0 -212ZM8 -178C9 -197 27 -204 29 -190C30 -182 21 -180 19 -187C15 -188 13 -184 14 -178ZM-8 -178C-9 -197 -27 -204 -29 -190C-30 -182 -21 -180 -19 -187C-15 -188 -13 -184 -14 -178Z" fill="#0B2436"/>
+  </g>
+</svg>

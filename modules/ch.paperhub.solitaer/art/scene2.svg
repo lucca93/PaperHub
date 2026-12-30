@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="400" viewBox="0 0 1500 400" xmlns:xlink="http://www.w3.org/1999/xlink">
+<defs><g id="bloom"><path fill="#92516C" d="M0 10Q-70 -39 -30 -52Q-10 -57 0 -31Q12 -60 32 -52Q70 -35 0 10Z"/><circle r="14" fill="#E8BA58"/></g>
+<g id="sprig"><path fill="none" stroke="#466B54" stroke-width="8" d="M0 350Q-40 134 33 0"/>
+<path fill="#466B54" d="M-12 192Q-113 188 -113 66Q-25 82 -12 192M-9 251Q0 134 102 133Q102 218 -9 251"/>
+<g transform="translate(33 0)"><use xlink:href="#bloom"/><use xlink:href="#bloom" transform="rotate(120)"/><use xlink:href="#bloom" transform="rotate(240)"/><circle r="18" fill="#E8BA58"/></g></g></defs>
+<path fill="#BDD0A9" d="M0 164Q320 214 751 308T1500 151V400H0Z"/>
+<use xlink:href="#sprig" x="105" y="97"/><use xlink:href="#sprig" x="335" y="166"/><use xlink:href="#sprig" x="1127" y="135"/><use xlink:href="#sprig" x="1366" y="72"/>
+<path fill="#466B54" d="M0 282Q490 404 750 362T1500 268V400H0Z"/>
+</svg>

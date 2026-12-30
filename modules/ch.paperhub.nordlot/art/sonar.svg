@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <g transform="translate(300 300)">
+    <!-- frame with bearing scale -->
+    <circle r="294" fill="#0B2436"/>
+    <g fill="none" stroke="#FBF6E9">
+      <circle r="286" stroke-width="2.5"/>
+      <circle r="274" stroke-width="10" stroke-dasharray="3 20.911" stroke-dashoffset="13.455" transform="rotate(2.5)"/>
+      <circle r="274" stroke-width="22" stroke-dasharray="6 137.466" stroke-dashoffset="74.733" transform="rotate(15)"/>
+    </g>
+    <!-- screen -->
+    <circle r="254" fill="#00696B"/>
+    <!-- beam in three flat steps -->
+    <path d="M0 0L-66 -245.3A254 254 0 0 1 66 -245.3Z" fill="#1F7C7D"/>
+    <path d="M0 0L66 -245.3A254 254 0 0 1 163.3 -194.6Z" fill="#4B9695"/>
+    <path d="M0 0L163.3 -194.6A254 254 0 0 1 220 -127Z" fill="#9CC5C0"/>
+    <!-- range rings and bearings -->
+    <g fill="none" stroke="#DCE8E4" stroke-width="2.5">
+      <circle r="64"/><circle r="128"/><circle r="192"/>
+      <path d="M-254 0H-14M14 0H254M0 -254V-30M0 30V254"/>
+      <path d="M-179.6 -179.6L-45 -45M45 45L179.6 179.6M-179.6 179.6L-45 45M45 -45L179.6 -179.6" stroke-dasharray="4 6"/>
+    </g>
+    <path d="M12 -7L220 -127" stroke="#FBF6E9" stroke-width="7"/>
+    <!-- contact in the beam and weak echoes -->
+    <g fill="none" stroke-linecap="round">
+      <path d="M96 -140L132 -106" stroke="#0B2436" stroke-width="20"/>
+      <path d="M96 -140L132 -106" stroke="#FFC21A" stroke-width="12"/>
+      <path d="M-140 -70L-122 -86M-78 142L-52 150M146 92L156 74M-30 -160L-14 -164" stroke="#FBF6E9" stroke-width="9"/>
+    </g>
+    <!-- own boat -->
+    <path d="M0 -26C8 -19 10 -8 10 2C10 13 6 20 0 26C-6 20 -10 13 -10 2C-10 -8 -8 -19 0 -26Z" fill="#FBF6E9" stroke="#0B2436" stroke-width="4"/>
+  </g>
+</svg>

@@ -1,0 +1,13 @@
+# PaperHub: only starts the service that waits for the gesture. The display stays with reMarkable.
+# Nothing waits for this service, and an error in it has no consequences for the system.
+# To switch it off without touching the system: create the file settings/autostart-aus.
+[Unit]
+Description=PaperHub: enable gesture
+After=home.mount
+ConditionPathExists=/home/root/paperhub/games-platform/current/ph
+ConditionPathExists=!/home/root/paperhub/games-platform/settings/autostart-aus
+
+[Service]
+Type=oneshot
+ExecStart=-/bin/sh /home/root/paperhub/games-platform/ph bereit
+TimeoutStartSec=60s

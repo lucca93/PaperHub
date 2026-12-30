@@ -1,0 +1,14 @@
+{
+  "manifest": 1,
+  "id": "ch.paperhub.panzerschlacht",
+  "title": "IRON WALL",
+  "subtitle": "Artillerie-Duell und Feldzug",
+  "description": "Allein im Feldzug gegen die Eiserne Garde oder zu zweit im Duell. Baue deinen Panzer aus und triff zuerst.",
+  "version": "1.4.0",
+  "hubApi": "1.4",
+  "entry": "Main.qml",
+  "preview": "art/preview.svg",
+  "players": "1–2",
+  "orientation": "landscape",
+  "slots": true
+}

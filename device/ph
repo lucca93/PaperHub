@@ -1,0 +1,409 @@
+#!/bin/sh
+# PaperHub Games: control over SSH. "ph hilfe" shows all commands.
+set -u
+umask 077
+hier=$(cd "$(dirname "$0")" && pwd -P)
+BASIS=${PH_BASIS:-/home/root/paperhub/games-platform}
+LOG=$BASIS/logs/paperhub.log
+PH=$BASIS/ph      # full invocation for all hints, because ph is not on the search path
+. "$hier/sitzung.sh"
+
+ZEITEN=   # during a start, the file for the times of the phases
+MERKEN=   # during a start, the file for the reason of a failure
+ende() {
+    # A start by gesture has no terminal. The reason is kept for "ph status".
+    [ -z "$MERKEN" ] || { mkdir -p "$BASIS/run" && echo "$(date '+%Y-%m-%d %H:%M') $*" > "$MERKEN"; } 2>/dev/null
+    echo "$*" >&2; exit 1
+}
+bereitgrund() { grep '^Bereitschaft: ' "$BASIS/run/bereit.log" 2>/dev/null | tail -n 1 | sed 's/^Bereitschaft: //'; }
+laeuft() { case "$(zustand "$PH_UNIT")" in inactive|failed|unknown) return 1 ;; esac; }
+firmware() { sed -n 's/^IMG_VERSION="\{0,1\}\([^"]*\)"\{0,1\}$/\1/p' /etc/os-release; }
+freigegeben() {
+    stand=$(firmware)
+    [ -n "$stand" ] && [ "$(cat "$BASIS/settings/firmware" 2>/dev/null)" = "$stand" ]
+}
+
+frage() { # frage <text>: continue only with "y"
+    [ "${PH_JA:-}" != 1 ] || return 0
+    [ -t 0 ] || ende 'Please run this in an interactive SSH session.'
+    printf '%s [y/N] ' "$1"
+    read -r antwort
+    case "$antwort" in y|Y|yes|Yes|j|J|ja|Ja) ;; *) ende 'Cancelled. Nothing was changed.' ;; esac
+}
+
+ohne_display() { # Run the program invisibly, Xochitl stays untouched
+    LANG=en_US.UTF-8 QT_QPA_PLATFORM=offscreen QT_QUICK_BACKEND=software QT_PLUGIN_PATH=/usr/lib/plugins \
+    QML_IMPORT_PATH=/usr/lib/qml XDG_CACHE_HOME="$BASIS/run/cache" HOME=/home/root \
+        timeout 60 "$@"
+}
+
+taste_da() { grep -qFx '30370000.snvs:snvs-powerkey' /sys/class/input/event*/device/name 2>/dev/null; }
+OHNE_TASTE='The power button was not detected. Without this way back there is no start without a cable.'
+
+pruefen() {
+    [ "$(uname -m)" = aarch64 ] || ende 'Wrong architecture. ARM64 is expected.'
+    (cd "$hier" && sha256sum -c SHA256SUMS >/dev/null 2>&1) || ende 'Program files are damaged. Please reinstall.'
+    for name in 'Elan touch input' 'Elan marker input'; do
+        grep -qFx "$name" /sys/class/input/event*/device/name || ende "Input device missing: $name"
+    done
+    taste_da || echo "Warning: $OHNE_TASTE" >&2
+    [ -e /dev/dri/card0 ] || ende 'Display not found.'
+    frei=$(df -kP "$BASIS" | awk 'END {print $4}')
+    [ "$frei" -gt 51200 ] || ende 'Less than 50 MB free.'
+    zeit dateien-geprueft
+    selbsttest "${1:-}"
+}
+
+# Everything the result of the self-test depends on. Every start checks the program files themselves
+# with sha256sum, the program checks the games' files on loading.
+stempel() { { firmware; cat "$hier/VERSION" "$hier/SHA256SUMS" "$BASIS"/modules/*/SHA256SUMS; } 2>/dev/null | sha256sum | cut -d' ' -f1; }
+
+selbsttest() { # selbsttest [merken]: with "merken", an earlier passed test of the same state is enough
+    if [ "${1:-}" = merken ] && [ "${PH_PRUEFEN:-}" != voll ] && [ "$(cat "$BASIS/run/geprueft" 2>/dev/null)" = "$(stempel)" ]; then
+        zeit selbsttest-uebernommen; return 0
+    fi
+    rm -f "$BASIS/run/geprueft"
+    ohne_display "$hier/paperhub" --selbsttest --root "$BASIS" || ende 'Self-test failed. Xochitl keeps running unchanged.'
+    mkdir -p "$BASIS/run" && stempel > "$BASIS/run/geprueft"
+    zeit selbsttest-bestanden
+}
+
+# Start phases in seconds since power-on, shown with "ph zeiten"
+zeit() { [ -z "$ZEITEN" ] || echo "$1 $(cut -d' ' -f1 /proc/uptime)" >> "$ZEITEN" 2>/dev/null || :; }
+
+startbereit() {
+    ! laeuft || ende 'PaperHub is already running.'
+    [ "$(zustand paperhub-games.service)" != active ] || ende 'The old PaperHub test is still running.'
+    ! pidof smart-refresh >/dev/null || ende 'Please end smart-refresh in its session with Ctrl+C first.'
+    [ "$(zustand "$PH_UI")" = active ] || ende "The reMarkable interface is not running. Recovery: systemctl start $PH_UI"
+    # A prepared firmware update would be rolled back by an emergency reboot.
+    for datei in swu_status swu_applied; do
+        [ "$(cat "/sys/devices/platform/lpgpr/$datei" 2>/dev/null || echo 0)" = 0 ] || ende 'A firmware update is pending. Please restart the tablet normally first.'
+    done
+    pruefen "${1:-}"
+}
+
+umgebung() {
+    mkdir -p "$BASIS/run" "$BASIS/logs" "$BASIS/saves" "$BASIS/settings" "$BASIS/modules"
+    # Empty if the value cannot be read. PaperHub then leaves the light alone.
+    licht=$(cat /sys/class/backlight/rm_frontlight/brightness 2>/dev/null || :)
+    case "$licht" in *[!0-9]*) licht= ;; esac
+    cat > "$BASIS/run/umgebung" <<EOF
+HOME=/home/root
+LANG=en_US.UTF-8
+QT_QPA_PLATFORM=${PH_PLATTFORM:-epaper}
+QT_QUICK_BACKEND=${PH_SZENE:-epaper}
+QT_PLUGIN_PATH=/usr/lib/plugins
+QML_IMPORT_PATH=/usr/lib/qml
+XDG_CACHE_HOME=$BASIS/run/cache
+PAPERHUB_LICHT=$licht
+PAPERHUB_LAUF=$BASIS/run
+PAPERHUB_ZEITEN=$ZEITEN
+PAPERHUB_GESTE=$(zustand "$PH_BEREIT")
+EOF
+    case "${PAPERHUB_RUHE_MINUTEN:-}" in ''|*[!0-9]*) ;; *) echo "PAPERHUB_RUHE_MINUTEN=$PAPERHUB_RUHE_MINUTEN" >> "$BASIS/run/umgebung" ;; esac
+    [ "${2:-}" != kabellos ] || echo PAPERHUB_KABELLOS=1 >> "$BASIS/run/umgebung"
+    PH_UMGEBUNG=$BASIS/run/umgebung
+    if [ -f "$LOG" ] && [ "$(wc -c < "$LOG")" -gt 524288 ]; then mv "$LOG" "$LOG.1"; fi
+    echo "--- $(date '+%Y-%m-%d %H:%M:%S') $1 $(cat "$hier/VERSION") Firmware $(firmware)" >> "$LOG"
+}
+
+ssh_prozess() { # Service process of this SSH connection. It also ends when no HUP arrives without a terminal.
+    p=$$
+    while [ "$p" -gt 1 ]; do
+        case "$(cat "/proc/$p/comm")" in sshd*|dropbear*) echo "$p"; return ;; esac
+        p=$(sed 's/.*) //' "/proc/$p/stat" | awk '{print $2}')
+    done
+    echo $$
+}
+
+anbinden() { # Before the start: remember the connection, so that an abort during the start also leads back
+    leine=$(ssh_prozess)
+    [ "$leine" != $$ ] || [ -z "${SSH_CONNECTION:-}" ] || ende 'The SSH connection has already ended. Nothing was started.'
+    geboren=$(awk '{print $22}' "/proc/$leine/stat")
+    usb=-
+    # Third field: address of the tablet, depending on the SSH service also as ::ffff:10.11.99.1
+    case "$(echo "${SSH_CONNECTION:-}" | awk '{print $3}')" in 10.11.99.1|*:10.11.99.1)
+        for datei in /sys/class/udc/*/state; do
+            [ "$(cat "$datei" 2>/dev/null)" != configured ] || usb=$datei
+        done ;;
+    esac
+    wache=${PH_WACHE%.service}-$$.service
+    systemd-run --quiet --collect --unit="$wache" -E PH_UI="$PH_UI" -E PH_UNIT="$PH_UNIT" \
+        /bin/sh "$hier/sitzung.sh" wache "$leine" "$geboren" "$usb" 180 || ende 'Monitoring is not available. Nothing was started.'
+    trap 'systemctl stop "$wache" 2>/dev/null' EXIT
+    # Start the interface instead of stopping the session, see wache() in sitzung.sh.
+    abbruch=0
+    trap 'abbruch=1; systemctl --no-block start "$PH_UI"' HUP INT TERM
+    sleep 0.5
+    [ "$(zustand "$wache")" = active ] || ende 'Monitoring is not running. Nothing was started.'
+}
+
+begleiten() { # wait for the bound session to end
+    # Without a running watchdog there would be no way back if SSH dropped.
+    if laeuft && [ "$(zustand "$wache")" != active ]; then
+        systemctl stop "$PH_UNIT"; zurueck_bestaetigen; ende 'Monitoring is not running, the start was rolled back.'
+    fi
+    [ "$usb" = - ] || echo 'Unplugging the USB cable ends the session.'
+    while laeuft; do sleep 1; done
+    trap - HUP INT TERM
+}
+
+zurueck_bestaetigen() {
+    n=0
+    while [ "$(zustand "$PH_UI")" != active ]; do
+        n=$((n+1)); [ "$n" -lt 40 ] || ende "The interface does not start. Recovery: systemctl reset-failed $PH_UI; systemctl start $PH_UI"
+        sleep 0.5
+    done
+    echo 'The reMarkable interface is running again.'
+}
+
+name_pruefen() { case "$1" in ''|*[!a-z0-9.-]*|.*|*..*) ende 'Invalid module ID.' ;; esac; }
+
+befehl=${1:-hilfe}
+[ $# = 0 ] || shift
+case "$befehl" in
+pruefen)
+    pruefen
+    freigegeben \
+        && echo "Firmware $(firmware) is approved by the device test." \
+        || echo "Firmware $(firmware) is not approved yet. Next step: $PH test"
+    echo 'Check passed. Xochitl keeps running unchanged.' ;;
+
+test)
+    startbereit
+    stand=$(firmware)
+    [ -n "$stand" ] || ende 'Firmware version missing. The device test was not started.'
+    frage 'The device test takes over the display for at most ten minutes. Are all documents closed?'
+    umgebung 'Device test'
+    anbinden
+    ab=$(wc -l < "$LOG")
+    sitzung_starten "$hier/sitzung.sh" "$LOG" 600 1 "$hier/paperhub" --probe --root "$BASIS" || { zurueck_bestaetigen; ende "Start failed. Log: $LOG"; }
+    echo 'The device test is running on the tablet. Keep the connection open.'
+    begleiten
+    zurueck_bestaetigen
+    tail -n +"$ab" "$LOG" | sed -n 's/^INFO NOTIZ //p'
+    notiz() { tail -n +"$ab" "$LOG" | grep -q "NOTIZ $1"; }
+    notiz fertig=ja || ende 'The device test was not completed. Nothing was approved.'
+    mangel=0
+    notiz 'ziele=finger=31 marker=31' || { mangel=1; echo 'Issue: finger or marker did not hit all five circles.'; }
+    notiz 'doppelt=stimmt' || { mangel=1; echo 'Issue: the number of taps did not match.'; }
+    ! notiz 'schatten.3=.*Deutlich' || { mangel=1; echo 'Issue: ships were still clearly visible after the thorough refresh.'; }
+    if [ "$mangel" = 1 ]; then
+        [ -t 0 ] || ende 'Not approved because of these issues.'
+        frage 'Approve PaperHub despite these issues?'
+    fi
+    printf '%s\n' "$stand" > "$BASIS/settings/firmware" || ende 'The firmware approval could not be saved.'
+    echo "Device test finished. Firmware $stand is approved." ;;
+
+start)
+    ! laeuft || ende 'PaperHub is already running.'
+    [ "${PH_GESTE:-}" = 1 ] || [ "$(zustand "$PH_START")" != active ] || ende 'A gesture start is in progress.'
+    MERKEN=$BASIS/run/startfehler
+    mkdir -p "$BASIS/run"; ZEITEN=$BASIS/run/zeiten; : > "$ZEITEN"
+    [ -z "${PH_GESTE_ZEIT:-}" ] || echo "geste-erkannt $PH_GESTE_ZEIT" >> "$ZEITEN"
+    zeit start
+    startbereit merken
+    freigegeben || ende "Firmware $(firmware) is not approved yet. Please run first: $PH test"
+    [ "${1:-}" != kabellos ] || taste_da || ende "$OHNE_TASTE"
+    MERKEN=   # answering no to the prompt is not a failure
+    frage 'Are all documents closed?'
+    MERKEN=$BASIS/run/startfehler
+    zeit bestaetigt
+    umgebung Start "${1:-}"
+    [ "${1:-}" = kabellos ] || anbinden
+    zeit uebergabe
+    # After a failure, the next start checks everything again.
+    sitzung_starten "$hier/sitzung.sh" "$LOG" 0 3 "$hier/paperhub" --root "$BASIS" || { rm -f "$BASIS/run/geprueft"; zurueck_bestaetigen; ende "Start failed. Log: $LOG"; }
+    zeit bereit
+    rm -f "$MERKEN"; MERKEN=; ZEITEN=
+    if [ "${1:-}" = kabellos ]; then
+        echo 'PaperHub runs independently of this connection. You may unplug the cable.'
+        echo 'To go back, use the menu or press the power button for three seconds.'
+        exit 0
+    fi
+    echo 'PaperHub is running. Keep the connection open, Ctrl+C ends the game.'
+    begleiten
+    zurueck_bestaetigen ;;
+
+bereit)
+    if [ "${1:-}" = aus ]; then
+        systemctl stop "$PH_BEREIT" 2>/dev/null
+        rm -f "$BASIS/run/bereit.log"
+        echo 'Standby ended.'; exit 0
+    fi
+    freigegeben || ende "Firmware $(firmware) is not approved yet. Please run first: $PH test"
+    taste_da || {
+        # This reason, too, should show up in "ph status".
+        mkdir -p "$BASIS/run" && echo "Bereitschaft: $OHNE_TASTE" > "$BASIS/run/bereit.log"
+        ende "Standby not available. $OHNE_TASTE"
+    }
+    systemctl stop "$PH_BEREIT" 2>/dev/null
+    mkdir -p "$BASIS/run"; rm -f "$BASIS/run/bereit.log"
+    # notify: systemd-run only returns once touch and marker are really being read.
+    systemd-run --quiet --collect --unit="$PH_BEREIT" --service-type=notify -p TimeoutStartSec=15s \
+        -p StandardError="append:$BASIS/run/bereit.log" -E PH_START="$PH_START" \
+        "$hier/paperhub" --lauschen "$BASIS/ph" || { grund=$(bereitgrund); ende "Standby not available. ${grund:-Details: systemctl status $PH_BEREIT}"; }
+    echo 'Ready. Close your document and hold five spread fingers still on the display for three seconds.'
+    echo 'PaperHub then starts without a cable. Standby ends when the tablet restarts or with:'
+    echo "$PH bereit aus" ;;
+
+stop)
+    laeuft || ende 'PaperHub is not running.'
+    systemctl stop "$PH_UNIT"; zurueck_bestaetigen ;;
+
+rettung)
+    systemctl stop "$PH_UNIT" 2>/dev/null || :
+    systemctl reset-failed "$PH_UI" 2>/dev/null || :
+    systemctl start "$PH_UI"; zurueck_bestaetigen ;;
+
+status)
+    echo "PaperHub:     $(cat "$hier/VERSION"), $(zustand "$PH_UNIT")"
+    bereit=$(zustand "$PH_BEREIT"); grund=
+    [ "$bereit" = active ] || grund=$(bereitgrund)
+    echo "Standby:      $bereit${grund:+, last: $grund}"
+    [ ! -s "$BASIS/run/startfehler" ] || echo "Last start:   failed, $(cat "$BASIS/run/startfehler")"
+    [ ! -L "$BASIS/previous" ] || echo "Previous:     $(cat "$BASIS/previous/VERSION" 2>/dev/null)"
+    echo "reMarkable:   $(zustand "$PH_UI"), firmware $(firmware), approved: $(cat "$BASIS/settings/firmware" 2>/dev/null || echo none)"
+    for modul in "$BASIS"/modules/*/; do
+        [ -d "$modul" ] || continue
+        ohne_display "$hier/paperhub" --modul-pruefen "$modul" 2>/dev/null | sed 's/^/Game:         /'
+    done ;;
+
+protokoll) tail -n "${1:-40}" "$LOG" ;;
+
+zeiten)
+    [ -s "$BASIS/run/zeiten" ] || ende 'No timings yet. They are recorded at the next "ph start".'
+    echo 'Last start: seconds since the first mark, in brackets since the previous one.'
+    awk 'NR==1 {erste=$2; vorher=$2} {printf "  %-24s %7.2f  (+%.2f)\n", $1, $2-erste, $2-vorher; vorher=$2}' "$BASIS/run/zeiten" ;;
+
+modul-installieren)
+    [ -f "${1:-}" ] || ende 'Usage: ph modul-installieren FILE.tgz'
+    ! laeuft || ende 'Please quit PaperHub first.'
+    [ "${PH_PAKET:-}" = 1 ] || frage 'This game runs QML code with root privileges. Do you trust the source of the package?'
+    neu=$(mktemp -d "$BASIS/modules/.neu-XXXXXX") || ende 'Temporary folder is missing.'
+    trap 'rm -rf "$neu"' EXIT
+    trap 'exit 1' HUP INT TERM
+    # Check and unpack the same private copy. Links and special files
+    # are forbidden before unpacking, because tar runs as root here.
+    archiv=$neu/modul.tgz
+    cp "$1" "$archiv" || ende 'Archive is not readable.'
+    LC_ALL=C tar -tzf "$archiv" > "$neu/pfade" &&
+        LC_ALL=C tar -tvzf "$archiv" > "$neu/typen" || ende 'Archive is not readable.'
+    LC_ALL=C awk '
+        /^(\.\/)?[a-z0-9][a-z0-9.-]*(\/[A-Za-z0-9_][A-Za-z0-9_.-]*)*\/?$/ { next }
+        { ungueltig = 1 }
+        END { exit (NR == 0 || ungueltig) }
+    ' "$neu/pfade" || ende 'The archive contains disallowed paths.'
+    # BusyBox shows hard links with regular file permissions and the suffix "->".
+    LC_ALL=C awk '
+        $1 ~ /^[-d][rwxstST-]+$/ && length($1) == 10 && $0 !~ / (->|link to) / { next }
+        { ungueltig = 1 }
+        END { exit (NR == 0 || NR != anzahl || ungueltig) }
+    ' anzahl="$(wc -l < "$neu/pfade")" "$neu/typen" || ende 'The archive contains disallowed file types.'
+    mkdir "$neu/inhalt" && tar --no-same-owner --no-same-permissions -xzf "$archiv" -C "$neu/inhalt" ||
+        ende 'Archive cannot be unpacked.'
+    chmod -R u=rwX,go= "$neu/inhalt" || ende 'File permissions could not be set.'
+    set -- "$neu/inhalt"/*
+    [ $# = 1 ] && [ -d "$1" ] && [ ! -L "$1" ] || ende 'The archive must contain exactly one module folder.'
+    id=$(basename "$1"); name_pruefen "$id"
+    meldung=$(ohne_display "$hier/paperhub" --modul-testen "$1" 2>/dev/null); code=$?
+    [ "$code" != 124 ] || meldung='It does not respond within a minute.'
+    [ "$code" = 0 ] || ende "Module rejected: $(echo "$meldung" | tail -n 1)"
+    ! laeuft || ende 'Please quit PaperHub first.'
+    fassung() { sed -n 's/.*"version"[[:space:]]*:[[:space:]]*"\([0-9.]*\)".*/\1/p' "$1/manifest.json" 2>/dev/null | head -n 1; }
+    aktiv=$BASIS/modules/$id; vorher=$BASIS/modules/.vorher-$id
+    alt=$(fassung "$aktiv"); neueste=$(printf '%s\n%s\n' "$alt" "$(fassung "$1")" | sort -t. -k1,1n -k2,2n -k3,3n | tail -n 1)
+    unversehrt() { (cd "$1" 2>/dev/null && sha256sum -c SHA256SUMS >/dev/null 2>&1); }
+    if [ "${PH_PAKET:-}" = 1 ] && [ -n "$alt" ] && unversehrt "$aktiv" && [ "$neueste" != "$(fassung "$1")" ]; then
+        echo "Kept: $id $alt is newer than the bundled version."; exit 0
+    fi
+    # A damaged or identical version is only replaced. The truly earlier one is kept for the way back.
+    if ! unversehrt "$aktiv" || cmp -s "$aktiv/SHA256SUMS" "$1/SHA256SUMS"; then vorher=$BASIS/modules/.ersetzt-$id; fi
+    if [ -d "$aktiv" ]; then
+        rm -rf "$vorher" && mv "$aktiv" "$vorher" || ende 'The existing module could not be backed up.'
+    fi
+    mv "$1" "$aktiv" || { [ ! -d "$vorher" ] || mv "$vorher" "$aktiv"; ende 'Installation failed, the previous version is kept.'; }
+    rm -rf "$BASIS/modules/.ersetzt-$id" "$BASIS/run/cache"
+    echo "Installed: $meldung" ;;
+
+modul-zurueck)
+    name_pruefen "${1:-}"; ! laeuft || ende 'Please quit PaperHub first.'
+    alt=$BASIS/modules/.vorher-$1
+    aktiv=$BASIS/modules/$1; tausch=$BASIS/modules/.tausch-$1
+    # An earlier switch was interrupted: first move its leftovers into place.
+    if [ -d "$tausch" ]; then
+        if [ ! -d "$aktiv" ]; then mv "$tausch" "$aktiv"; elif [ ! -d "$alt" ]; then mv "$tausch" "$alt"; else rm -rf "$tausch"; fi
+    fi
+    [ -d "$alt" ] || ende 'There is no earlier version of this game.'
+    rm -rf "$BASIS/run/cache"
+    [ -d "$aktiv" ] || { mv "$alt" "$aktiv" && echo 'The missing game has been restored.' && exit 0; ende 'Switch failed.'; }
+    mv "$aktiv" "$tausch" && mv "$alt" "$aktiv" && mv "$tausch" "$alt" || ende 'Switch failed. Please run the same command again.'
+    echo 'Earlier version active. Run the command again to switch back.' ;;
+
+modul-entfernen)
+    name_pruefen "${1:-}"; ! laeuft || ende 'Please quit PaperHub first.'
+    [ -d "$BASIS/modules/$1" ] || ende 'This game is not installed.'
+    rm -rf "$BASIS/modules/$1" "$BASIS/modules/.vorher-$1"
+    echo "Removed. Saved games are kept in $BASIS/saves/$1." ;;
+
+zurueck)
+    ! laeuft || ende 'Please quit PaperHub first.'
+    [ -L "$BASIS/previous" ] || ende 'There is no previous version.'
+    alt=$(readlink "$BASIS/previous"); jetzt=$(readlink "$BASIS/current")
+    (cd "$BASIS/$alt" && sha256sum -c SHA256SUMS >/dev/null 2>&1) || ende 'Previous version is damaged, no switch.'
+    ohne_display "$BASIS/$alt/paperhub" --selbsttest --root "$BASIS" || ende 'Previous version does not run, no switch.'
+    ln -s "$alt" "$BASIS/.current.neu" && mv -T "$BASIS/.current.neu" "$BASIS/current"
+    ln -s "$jetzt" "$BASIS/.previous.neu" && mv -T "$BASIS/.previous.neu" "$BASIS/previous"
+    rm -rf "$BASIS/run/cache"
+    echo "Version $(cat "$BASIS/current/VERSION") is now active."
+    for modul in "$BASIS"/modules/.vorher-*/; do
+        [ -d "$modul" ] || continue
+        modul=$(basename "$modul")
+        echo "Games do not switch along. Earlier version of ${modul#.vorher-}: $PH modul-zurueck ${modul#.vorher-}"
+    done ;;
+
+deinstallieren)
+    ! laeuft || ende 'Please quit PaperHub first.'
+    alles=${1:-}
+    if [ "$alles" = alles ]; then
+        frage 'Permanently delete the program, games, ALL saved games and settings?'
+    else
+        frage 'Remove the program and games? Saved games and settings are kept.'
+    fi
+    systemctl stop "$PH_BEREIT" 2>/dev/null
+    rm -f "/run/systemd/system/$PH_UNIT"; systemctl daemon-reload
+    rm -rf "$BASIS/versions" "$BASIS/current" "$BASIS/previous" "$BASIS/modules" "$BASIS/run" "$BASIS/logs" "$BASIS/ph"
+    if [ "$alles" = alles ]; then
+        rm -rf "$BASIS/saves" "$BASIS/settings"; rmdir "$BASIS" 2>/dev/null
+        echo 'Completely removed.'
+    else
+        echo "Removed. Kept: $BASIS/saves and $BASIS/settings"
+    fi ;;
+
+*)
+    cat <<EOF
+PaperHub Games $(cat "$hier/VERSION")
+
+Always call with the full path: $PH COMMAND
+
+  ph pruefen                     Check everything without taking over the display
+  ph test                        Guided device test, required once per firmware
+  ph start                       Start; ends together with this SSH connection
+  ph start kabellos              Start and keep running without a connection
+  ph bereit                      Launch by five-finger gesture until restart
+  ph bereit aus                  End standby
+  ph stop                        Quit and return to reMarkable
+  ph rettung                     Restore the reMarkable interface
+  ph status                      Version, state, games
+  ph protokoll                   Latest log messages
+  ph zeiten                      Duration of the phases of the last start
+  ph modul-installieren FILE     Add or update a game
+  ph modul-zurueck ID            Previous version of a game
+  ph modul-entfernen ID          Remove a game, saved game is kept
+  ph zurueck                     Previous PaperHub version
+  ph deinstallieren              Remove, saved games are kept
+  ph deinstallieren alles        Remove including saved games
+EOF
+    [ "$befehl" = hilfe ] || exit 1 ;;
+esac

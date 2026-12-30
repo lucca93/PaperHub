@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 100">
+  <!-- hull and wooden deck -->
+  <path d="M12 50C12 34 22 24 48 19C110 11 180 11 250 11C340 11 420 24 488 50C420 76 340 89 250 89C180 89 110 89 48 81C22 76 12 66 12 50Z" fill="#46606C" stroke="#0B2436" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M21 50C21 38 30 30 52 26C112 18 180 18 250 18C332 18 404 29 466 50C404 71 332 82 250 82C180 82 112 82 52 74C30 70 21 62 21 50Z" fill="#DCC999"/>
+  <path d="M42 34H118M42 66H118M262 30H374M262 70H374M262 24H330M262 76H330" stroke="#BFA972" stroke-width="2.5" fill="none"/>
+  <!-- secondary guns -->
+  <g fill="#7F9299" stroke="#0B2436" stroke-width="3">
+    <path d="M140 27L129 20M172 26L161 19M208 26L219 19M140 73L129 80M172 74L161 81M208 74L219 81" stroke-width="4"/>
+    <circle cx="142" cy="28" r="6"/><circle cx="174" cy="27" r="6"/><circle cx="206" cy="27" r="6"/>
+    <circle cx="142" cy="72" r="6"/><circle cx="174" cy="73" r="6"/><circle cx="206" cy="73" r="6"/>
+  </g>
+  <!-- superstructure -->
+  <path d="M120 41L131 34H238L254 43V57L238 66H131L120 59Z" fill="#7F9299" stroke="#0B2436" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M200 38H232L247 46V54L232 62H200Z" fill="#FBF6E9" stroke="#0B2436" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M230 43L238 47V53L230 57" fill="none" stroke="#0B2436" stroke-width="3"/>
+  <circle cx="214" cy="50" r="6" fill="#46606C" stroke="#0B2436" stroke-width="3"/>
+  <!-- funnels -->
+  <ellipse cx="181" cy="50" rx="10" ry="12" fill="#0B2436"/><ellipse cx="181" cy="50" rx="4" ry="6" fill="#A9B8BD"/>
+  <ellipse cx="152" cy="50" rx="10" ry="12" fill="#0B2436"/><ellipse cx="152" cy="50" rx="4" ry="6" fill="#A9B8BD"/>
+  <!-- three triple turrets -->
+  <g fill="none" stroke="#0B2436" stroke-width="5">
+    <path d="M404 42H444M404 50H449M404 58H444"/>
+    <path d="M66 42H31M66 50H26M66 58H31"/>
+    <path d="M312 42H350M312 50H355M312 58H350"/>
+  </g>
+  <g fill="#A9B8BD" stroke="#0B2436" stroke-width="3.5" stroke-linejoin="round">
+    <path d="M369 33H396L410 41V59L396 67H369L361 58V42Z"/>
+    <path d="M278 33H305L319 41V59L305 67H278L270 58V42Z"/>
+    <path d="M101 33H74L60 41V59L74 67H101L109 58V42Z"/>
+  </g>
+  <path d="M372 42V58M281 42V58M98 42V58" stroke="#0B2436" stroke-width="4"/>
+</svg>

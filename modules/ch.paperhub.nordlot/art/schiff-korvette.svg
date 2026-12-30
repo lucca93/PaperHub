@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 100">
+  <!-- stocky hull, wide in the middle -->
+  <path d="M6 32V68Q6 73 12 75C36 84 62 89 92 89C132 89 168 72 194 50C168 28 132 11 92 11C62 11 36 16 12 25Q6 27 6 32Z" fill="#46606C" stroke="#0B2436" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M12 33V67C38 77 62 82 92 82C126 82 154 69 177 50C154 31 126 18 92 18C62 18 38 23 12 33Z" fill="#8FA3AA"/>
+  <!-- quarterdeck with anti-aircraft defence -->
+  <path d="M12 33C21 29.5 30 26.5 39 24V76C30 73.5 21 70.5 12 67Z" fill="#00696B"/>
+  <path d="M22 50H9" stroke="#0B2436" stroke-width="4"/>
+  <circle cx="26" cy="50" r="8" fill="#E4EAE8" stroke="#0B2436" stroke-width="3"/>
+  <!-- slanted launch canisters -->
+  <g fill="#FBF6E9" stroke="#0B2436" stroke-width="3">
+    <path transform="translate(56 30) rotate(-35)" d="M-11 -4.5H12V4.5H-11Z"/>
+    <path transform="translate(63 39.5) rotate(-35)" d="M-11 -4.5H12V4.5H-11Z"/>
+    <path transform="translate(56 70) rotate(35)" d="M-11 -4.5H12V4.5H-11Z"/>
+    <path transform="translate(63 60.5) rotate(35)" d="M-11 -4.5H12V4.5H-11Z"/>
+  </g>
+  <!-- bridge -->
+  <path d="M84 28H112L130 40V60L112 72H84Z" fill="#FBF6E9" stroke="#0B2436" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M108 36L121 45V55L108 64" fill="none" stroke="#0B2436" stroke-width="4"/>
+  <circle cx="97" cy="50" r="7.5" fill="#00696B" stroke="#0B2436" stroke-width="3"/>
+  <!-- bow gun -->
+  <path d="M150 50H173" stroke="#0B2436" stroke-width="5"/>
+  <circle cx="146" cy="50" r="9" fill="#E4EAE8" stroke="#0B2436" stroke-width="3.5"/>
+</svg>

@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 900">
+  <!-- command room -->
+  <path d="M0 0H1500V900H0Z" fill="#143C4C"/>
+  <g fill="none">
+    <path d="M96 92V900M1424 92V900" stroke="#0B2436" stroke-width="42"/>
+    <path d="M96 92V900M1424 92V900" stroke="#1F5263" stroke-width="30"/>
+    <path d="M0 92H1500" stroke="#0B2436" stroke-width="42"/>
+    <path d="M0 92H1500" stroke="#1F5263" stroke-width="30"/>
+  </g>
+  <path d="M300 62H330V122H300ZM1150 62H1180V122H1150ZM66 62H126V122H66ZM1394 62H1454V122H1394ZM66 300H126V330H66ZM1394 300H1454V330H1394Z" fill="#0B2436"/>
+  <!-- handwheel -->
+  <g transform="translate(250 226)">
+    <circle r="66" fill="none" stroke="#0B2436" stroke-width="28"/>
+    <circle r="66" fill="none" stroke="#4B9695" stroke-width="14"/>
+    <path d="M0 -60V60M-52 -30L52 30M-52 30L52 -30" stroke="#0B2436" stroke-width="18"/>
+    <path d="M0 -60V60M-52 -30L52 30M-52 30L52 -30" stroke="#4B9695" stroke-width="8"/>
+    <circle r="19" fill="#4B9695" stroke="#0B2436" stroke-width="7"/>
+  </g>
+  <!-- depth gauge -->
+  <g transform="translate(1262 226)">
+    <circle r="82" fill="#0B2436"/>
+    <circle r="66" fill="#FBF6E9"/>
+    <path d="M-38 38A54 54 0 1 1 54 0" fill="none" stroke="#0B2436" stroke-width="12" stroke-dasharray="4 14"/>
+    <path d="M38 38A54 54 0 0 0 54 0" fill="none" stroke="#C8201A" stroke-width="12"/>
+    <path d="M-12 12L38 -38L12 12Z" fill="#0B2436"/><circle r="12" fill="#0B2436"/>
+  </g>
+
+  <!-- View all around: night at the top, depth levels below as on a nautical chart -->
+  <circle cx="750" cy="396" r="368" fill="#0B2436"/>
+  <circle cx="750" cy="396" r="325" fill="#0F3344"/>
+  <path d="M572.1 668A325 325 0 1 1 964.7 640C930 664 905 700 850 696C790 692 770 680 716 694C660 706 620 694 572.1 668Z" fill="#00696B"/>
+  <path d="M493.8 596A325 325 0 1 1 1027 566C1000 580 960 612 900 600C840 588 830 552 760 560C690 568 660 612 600 612C560 612 530 600 493.8 596Z" fill="#4B9695"/>
+  <path d="M453 528A325 325 0 1 1 1052 516C1010 520 990 542 930 536C860 530 830 504 740 510C660 516 640 548 570 546C520 544 490 534 453 528Z" fill="#9CC5C0"/>
+  <path d="M435.5 478A325 325 0 1 1 1066.5 470C1010 470 980 486 910 482C840 478 800 466 730 470C650 474 610 494 540 490C500 488 470 482 435.5 478Z" fill="#DCE8E4"/>
+  <path d="M426.8 430A325 325 0 1 1 1073.2 430Z" fill="#00696B"/>
+  <circle cx="792" cy="256" r="170" fill="#1F7C7D"/>
+  <circle cx="792" cy="256" r="126" fill="#4B9695"/>
+  <circle cx="792" cy="256" r="86" fill="#FBF6E9"/>
+  <path d="M426.8 430H1073.2V438H426.8Z" fill="#DCE8E4"/>
+  <g fill="#FBF6E9">
+    <circle cx="560" cy="210" r="5"/><circle cx="622" cy="142" r="4"/><circle cx="500" cy="300" r="4"/><circle cx="592" cy="284" r="4"/><circle cx="994" cy="250" r="5"/><circle cx="938" cy="148" r="4"/><circle cx="1030" cy="330" r="4"/>
+  </g>
+  <!-- sonar beam -->
+  <path d="M780 600L628 436H830Z" fill="#FBF6E9" fill-opacity="0.6"/>
+  <g fill="none" stroke="#FBF6E9" stroke-width="6">
+    <path d="M725 571A62 62 0 0 1 835 571"/>
+    <path d="M686 543A110 110 0 0 1 874 543"/>
+    <path d="M645 515A159 159 0 0 1 915 515"/>
+  </g>
+  <path d="M782 596L829 436" stroke="#FFC21A" stroke-width="10"/>
+  <!-- ship in front of the moon -->
+  <g fill="#0B2436">
+    <path d="M516 392L584 396L900 394L1004 370L978 438H536Z"/>
+    <path d="M568 397L574 378H612L622 397ZM626 397V370H702V380H766V356H776V318H784V290H790V276H816V290H822V318H834V342H846V372H860V397Z"/>
+    <path d="M662 372L669 320H701L697 372ZM714 382L721 316H753L749 382Z"/>
+    <path d="M856 397V378H868L873 360H904L914 378V397ZM910 394L921 376H950L960 392Z"/>
+  </g>
+  <path d="M668 330H700M720 326H752" stroke="#9CC5C0" stroke-width="5" stroke-linejoin="round"/>
+  <g fill="none" stroke="#0B2436">
+    <path d="M578 385L528 377M906 368L960 356M952 383L1000 367" stroke-width="7"/>
+    <path d="M803 280V196M640 372V296M780 222H826M788 242H818M628 314H652" stroke-width="5"/>
+    <path d="M803 200L640 300M803 200L1000 372" stroke-width="2.5"/>
+    <path d="M572 452H936M632 466H876" stroke-width="5"/>
+  </g>
+  <path d="M790 298H816V305H790ZM782 326H797V333H782ZM610 409H619V418H610ZM640 409H649V418H640ZM670 409H679V418H670ZM880 409H889V418H880Z" fill="#FFC21A"/>
+  <circle cx="803" cy="194" r="8" fill="#C8201A"/>
+  <!-- own boat -->
+  <g fill="#0B2436">
+    <path d="M606 630C650 612 690 604 730 604H824C860 604 884 616 884 630C884 644 860 656 824 656H730C690 656 650 648 606 630Z"/>
+    <path d="M640 598H658L676 620V640L658 662H640L648 630Z"/>
+    <path d="M750 608L757 577H803L810 608Z"/>
+    <path d="M610 608C618 608 618 624 612 630C618 636 618 652 610 652C602 652 602 636 608 630C602 624 602 608 610 608Z"/>
+  </g>
+  <path d="M770 580V554M764 556H776M788 580V562" stroke="#0B2436" stroke-width="6"/>
+  <path d="M700 630H856" stroke="#4B9695" stroke-width="5" stroke-dasharray="14 10"/>
+  <!-- margin scale of the nautical chart as a frame -->
+  <g fill="none" stroke="#0B2436">
+    <circle cx="750" cy="396" r="345" stroke="#FBF6E9" stroke-width="26"/>
+    <circle cx="750" cy="396" r="349" stroke-width="10" stroke-dasharray="45.684 45.684"/>
+    <circle cx="750" cy="396" r="339" stroke-width="4"/>
+    <circle cx="750" cy="396" r="328" stroke-width="8"/>
+  </g>
+
+  <!-- on the left the command -->
+  <g transform="translate(160 330) scale(1.2)">
+    <ellipse cx="-2" cy="190" rx="34" ry="30" fill="#0B2436"/>
+    <path d="M-150 480V350C-136 306 -56 294 8 276L22 250C4 216 -4 170 0 126L6 84H150L153 98C155 106 153 113 152 119C157 128 167 138 173 147C176 152 171 156 162 157C160 161 163 163 166 166C168 169 166 172 163 173C166 176 167 180 163 183C160 186 159 189 161 193C165 206 159 217 146 220C133 222 119 222 109 229C105 241 105 254 109 266C126 282 190 296 214 326C240 360 246 420 250 480Z" fill="#0B2436"/>
+    <path d="M153 98C155 106 153 113 152 119C157 128 167 138 173 147C176 152 171 156 162 157C160 161 163 163 166 166C168 169 166 172 163 173C166 176 167 180 163 183C160 186 159 189 161 193C165 206 159 217 146 220C133 222 119 222 109 229C105 241 105 254 109 266C126 282 190 296 214 326" fill="none" stroke="#9CC5C0" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M66 128C54 118 42 126 44 142C46 156 54 166 62 162C68 158 64 150 70 144C74 138 72 132 66 128Z" fill="#143C4C" stroke="#4B9695" stroke-width="4"/>
+    <path d="M-8 92L-16 58C-26 26 30 2 92 4C146 6 194 26 190 48C188 58 172 62 158 66L156 92Z" fill="#0B2436"/>
+    <path d="M-14 54C-20 28 34 7 92 9C142 11 189 28 185 46C182 54 166 57 152 58C100 50 40 50 -14 54Z" fill="#FBF6E9"/>
+    <path d="M-8 92H112" stroke="#4B9695" stroke-width="4"/>
+    <path d="M108 90H156C178 95 194 106 200 121C178 110 150 105 122 105Z" fill="#0B2436"/>
+    <path d="M108 91H154C177 95 193 106 200 121C178 110 150 105 122 105" fill="none" stroke="#9CC5C0" stroke-width="4" stroke-linejoin="round"/>
+    <circle cx="128" cy="75" r="10" fill="#FFC21A"/>
+    <path d="M-34 304L-22 332M-54 313L-42 341M-74 323L-62 351" stroke="#FFC21A" stroke-width="8"/>
+  </g>
+  <!-- on the right the listening device -->
+  <g transform="translate(1340 330) scale(-1.2 1.2)">
+    <path d="M-150 480V350C-136 306 -60 292 8 276L22 250C4 216 -8 170 -4 120C0 60 40 22 90 24C128 26 152 54 152 90L153 98C155 106 153 113 152 119C157 128 167 138 173 147C176 152 171 156 162 157C160 161 163 163 166 166C168 169 166 172 163 173C166 176 167 180 163 183C160 186 159 189 161 193C165 206 159 217 146 220C133 222 119 222 109 229C105 241 105 254 109 266C126 282 190 296 214 326C240 360 246 420 250 480Z" fill="#0B2436"/>
+    <path d="M118 34C140 46 152 66 152 90L153 98C155 106 153 113 152 119C157 128 167 138 173 147C176 152 171 156 162 157C160 161 163 163 166 166C168 169 166 172 163 173C166 176 167 180 163 183C160 186 159 189 161 193C165 206 159 217 146 220C133 222 119 222 109 229C105 241 105 254 109 266C126 282 190 296 214 326" fill="none" stroke="#9CC5C0" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M58 124C46 80 56 40 92 21" fill="none" stroke="#FBF6E9" stroke-width="13"/>
+    <path d="M68 172C88 206 122 208 154 192" fill="none" stroke="#FBF6E9" stroke-width="5"/>
+    <circle cx="156" cy="190" r="7" fill="#FBF6E9"/>
+    <ellipse cx="62" cy="142" rx="28" ry="36" fill="#C8201A" stroke="#FBF6E9" stroke-width="7"/>
+  </g>
+
+  <!-- chart table -->
+  <path d="M150 744H1350L1560 910H-60Z" fill="#FBF6E9" stroke="#0B2436" stroke-width="10"/>
+  <path d="M1118 912C1130 870 1090 852 1130 826C1170 800 1230 816 1260 796C1290 782 1330 780 1394 782L1540 896V912ZM40 912C100 868 190 880 230 850C250 830 210 812 250 796C200 788 140 790 94 794L-40 912Z" fill="#DCC999" stroke="#0B2436" stroke-width="4"/>
+  <g fill="none" stroke="#00696B" stroke-width="4">
+    <path d="M1068 912C1080 862 1050 846 1094 814C1140 784 1220 794 1300 776"/>
+    <path d="M1008 912C1020 856 1000 836 1050 802C1090 782 1140 784 1190 776"/>
+    <path d="M130 912C220 880 290 878 290 842C290 816 280 800 310 776"/>
+    <path d="M280 912C350 880 360 850 350 830C342 808 360 790 390 776"/>
+  </g>
+  <path d="M120 772H1380" stroke="#0B2436" stroke-width="4"/>
+  <path d="M156 760H1344" stroke="#0B2436" stroke-width="12" stroke-dasharray="44 44"/>
+  <!-- course line and dividers -->
+  <path d="M420 876L650 868L850 856L964 816" fill="none" stroke="#0B2436" stroke-width="5" stroke-dasharray="18 12"/>
+  <circle cx="964" cy="816" r="13" fill="#FBF6E9" stroke="#C8201A" stroke-width="7"/>
+  <g stroke="#0B2436" stroke-width="4" stroke-linejoin="round">
+    <path d="M734 800L700 838L650 868L684 826ZM766 800L804 832L850 856L818 820Z" fill="#7F9299"/>
+    <path d="M740 778L758 796L704 846L688 830ZM742 796L760 778L816 822L802 840Z" fill="#FFC21A"/>
+    <circle cx="750" cy="784" r="18" fill="#FFC21A"/>
+  </g>
+  <circle cx="750" cy="784" r="6" fill="#0B2436"/>
+</svg>

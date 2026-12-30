@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 600 100">
+  <defs>
+    <path id="jet" d="M12 0L4 3.5L-3 11H-8L-5 3.5L-8 3.5L-11 6.5V-6.5L-8 -3.5L-5 -3.5L-8 -11H-3L4 -3.5Z" fill="#FBF6E9"/>
+  </defs>
+  <!-- flight deck with angled deck -->
+  <path d="M12 34V71Q12 77 18 77L76 80L82 89H138L144 85H258L264 89H436L446 80L566 71Q588 69 588 58V41Q588 31 570 30L452 25L408 11H232L140 22L18 28Q12 28 12 34Z" fill="#46606C" stroke="#0B2436" stroke-width="4" stroke-linejoin="round"/>
+  <!-- landing strip -->
+  <path d="M14 46L346 13H407L440 23.5L444 30L14 74Z" fill="#5F7985"/>
+  <path d="M14 46L346 13M14 74L444 30" stroke="#FBF6E9" stroke-width="3" fill="none"/>
+  <path d="M58 55.5L410 20.3" stroke="#FFC21A" stroke-width="3.5" stroke-dasharray="22 11" fill="none"/>
+  <path d="M24 52V66M32 51V65M40 50V64" stroke="#FBF6E9" stroke-width="3" fill="none"/>
+  <!-- catapults -->
+  <path d="M462 39H578M452 58H570" stroke="#A9B8BD" stroke-width="3" fill="none"/>
+  <path d="M462 33V45M452 52V64" stroke="#0B2436" stroke-width="4" fill="none"/>
+  <!-- lifts -->
+  <g fill="#A9B8BD" stroke="#0B2436" stroke-width="3">
+    <path d="M87 70H133V87H87Z"/>
+    <path d="M222 62H258V83H222Z"/>
+    <path d="M390 65H432V87H390Z"/>
+  </g>
+  <!-- island -->
+  <path d="M276 66H358L372 73V88H276Z" fill="#E4EAE8" stroke="#0B2436" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M284 72H304V83H284Z" fill="#0B2436"/>
+  <path d="M288 75H300V80H288Z" fill="#7F9299"/>
+  <circle cx="322" cy="77.5" r="6.5" fill="#7F9299" stroke="#0B2436" stroke-width="3"/>
+  <path d="M340 71H354L364 76V84" stroke="#0B2436" stroke-width="3.5" fill="none"/>
+  <!-- aircraft -->
+  <use xlink:href="#jet" transform="translate(156 71) rotate(-62)"/>
+  <use xlink:href="#jet" transform="translate(180 69) rotate(-62)"/>
+  <use xlink:href="#jet" transform="translate(204 67) rotate(-62)"/>
+  <use xlink:href="#jet" transform="translate(482 58)"/>
+  <use xlink:href="#jet" transform="translate(524 39)"/>
+</svg>

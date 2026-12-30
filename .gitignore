@@ -1,0 +1,12 @@
+/build/
+/dist/
+/saves/
+/settings/
+/logs/
+/.env
+/.env.*
+*.log
+*.pem
+*.key
+.DS_Store
+Thumbs.db

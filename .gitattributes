@@ -1,0 +1,2 @@
+/device/** text eol=lf
+/tests/device/*.sh text eol=lf

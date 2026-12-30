@@ -1,0 +1,13 @@
+{
+    "manifest": 1,
+    "id": "ch.paperhub.sudoku",
+    "title": "Sudoku",
+    "subtitle": "Zahlenrätsel",
+    "description": "Löse Sudoku in drei Schwierigkeitsstufen. Schreibe Ziffern in die Felder oder nutze die Ziffernleiste.",
+    "players": "1",
+    "version": "1.0.0",
+    "hubApi": "1.4",
+    "entry": "Main.qml",
+    "preview": "art/preview.svg",
+    "orientation": "portrait"
+}
