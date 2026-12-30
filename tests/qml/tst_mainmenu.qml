@@ -4,7 +4,7 @@ import PaperHub 1.4
 import PaperHub.Host 1.0
 import "../../modules/ch.paperhub.panzerschlacht/rules/campaign/vault.mjs" as Vault
 import "../../modules/ch.paperhub.panzerschlacht/rules/campaign/profile.mjs" as Profiles
-import "../../modules/ch.paperhub.landmarken/rules/engine.mjs" as Engine
+import "../../modules/ch.paperhub.wattwache/rules/game.mjs" as Tides
 
 // «Zum Hauptmenü» in the pause menu, in every game: out of the running game into the game's own main menu
 // and back with "Continue", without losing anything.
@@ -293,9 +293,13 @@ Item {
             open("wattwache")
             pressLabel("Neue Partie")
             pressLabel("Partie beginnen")
+            // a field on which the first tap does not already win
+            let seed = 1
+            while (Tides.apply(Tides.fresh(0, "Person 1", seed), 0, false).outcome) seed++
+            game.match = Tides.fresh(0, "Person 1", seed)
             tap("tile.0")
+            compare(game.match.moves, 1)
             const played = JSON.stringify(game.match)
-            if (game.match.outcome) skip("der erste Tipp hat die Partie beendet")
             toMenu()
             compare(game.page, "menu")
             noButtonOnMenu()

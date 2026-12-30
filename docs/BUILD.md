@@ -60,7 +60,7 @@ The tests on the tablet and their results are in [TEST-STATUS.md](TEST-STATUS.md
 
 ## GitHub release
 
-Check the new ARM64 complete package on a Paper Pro with the firmware you name in the release. Test a first installation, an update with existing saved games, starting with the five-finger gesture and returning to reMarkable. Enable private vulnerability reporting on GitHub. For the tag of the package version, upload the freshly built archive and its `.sha256` file of the same name as release assets. The README uses version 1.5.0 for the first public package.
+Check the new ARM64 complete package on a Paper Pro with the firmware you name in the release. Test a first installation, an update with existing saved games, starting with the five-finger gesture and returning to reMarkable. Enable private vulnerability reporting on GitHub. For the tag of the package version, upload the freshly built archive and its `.sha256` file of the same name as release assets. The README names the package of the current release; update it with each new version.
 
 The development archives up to 1.4.0 contain local build paths. For the first public release, use a source code import without the development archives and without their old Git history. The packer checks new tablet programs for local build paths. Only upload freshly generated files of the respective release version.
 
