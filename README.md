@@ -8,7 +8,9 @@ PaperHub is an offline game library for the **reMarkable Paper Pro**. The games 
 
 The only supported model is the **reMarkable Paper Pro (Ferrari)**. The Paper Pro Move, Paper Pure, reMarkable 1 and reMarkable 2 are not supported.
 
-The reference firmware is **3.30.0.121 with Qt 6.10.3**. The [test status](docs/TEST-STATUS.md) lists the versions that have been checked and the device tests that are still outstanding. Run the guided device test on your firmware before first use. A firmware update may make a reinstallation necessary. There is no guarantee that PaperHub works on newer or older firmware.
+**Requires reMarkable Paper Pro with firmware 3.30.0.121 or newer.** PaperHub triggers screen refreshes through the display library of this firmware. Versions newer than 3.30.0.121 have not been tested.
+
+The reference firmware is **3.30.0.121 with Qt 6.10.3**. The [test status](docs/TEST-STATUS.md) lists the versions that have been checked and the device tests that are still outstanding. Run the guided device test on your firmware before first use. A firmware update may make a reinstallation necessary.
 
 ## Games
 
