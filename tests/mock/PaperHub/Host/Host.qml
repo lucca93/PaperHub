@@ -2,7 +2,7 @@ pragma Singleton
 import QtQuick
 // Substitute for the C++ services in UI tests on the PC.
 QtObject {
-    readonly property string version: "1.5.0"
+    readonly property string version: "1.6.0"
     readonly property string firmware: "3.30.0.121"
     property bool gestureReady: false
     readonly property string api: "1.4"

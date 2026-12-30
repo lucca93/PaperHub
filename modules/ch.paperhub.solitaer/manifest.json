@@ -7,7 +7,7 @@
   "players": "1",
   "orientation": "portrait",
   "hubApi": "1.4",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "entry": "Main.qml",
   "preview": "art/preview.svg"
 }

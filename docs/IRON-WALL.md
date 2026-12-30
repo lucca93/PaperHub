@@ -1,6 +1,6 @@
 # IRON WALL
 
-Turn-based artillery game: a single-player campaign and a duel for two on one tablet. PaperHub module `ch.paperhub.panzerschlacht`, title "IRON WALL", version 1.4.0, landscape 2160 × 1620. This file describes the duel, the rules of the battlefield and the shared parts. The campaign is in [`IRON-WALL-CAMPAIGN.md`](IRON-WALL-CAMPAIGN.md). The ID starts with "p" so that NORDLOT stays at the top of the library.
+Turn-based artillery game: a single-player campaign and a duel for two on one tablet. PaperHub module `ch.paperhub.panzerschlacht`, title "IRON WALL", version 1.5.0, landscape 2160 × 1620. This file describes the duel, the rules of the battlefield and the shared parts. The campaign is in [`IRON-WALL-CAMPAIGN.md`](IRON-WALL-CAMPAIGN.md). The ID starts with "p" so that NORDLOT stays at the top of the library.
 
 Contents: [1 How to play](#1-how-to-play) · [2 Rules and values](#2-rules-and-values) · [3 Structure](#3-structure) · [4 Interfaces](#4-interfaces) · [5 Extending](#5-extending) · [6 Generating images](#6-generating-images) · [7 Tests](#7-tests) · [8 Balance](#8-balance) · [9 Verification status](#9-verification-status) · [10 Known limitations](#10-known-limitations)
 

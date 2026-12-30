@@ -1,6 +1,6 @@
 # SUMMIT CHESS
 
-Chess against six Alpine animals, module `ch.paperhub.schach`, version 1.1.0. It requires no change to PaperHub.
+Chess against six Alpine animals, module `ch.paperhub.schach`, version 1.3.0. It requires no change to PaperHub.
 
 ## Pages and paths
 

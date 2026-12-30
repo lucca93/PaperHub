@@ -1,6 +1,6 @@
 # Turning Stones
 
-Local Reversi for two players on the reMarkable Paper Pro. Module `ch.paperhub.wendestein`, version 1.3.0, portrait format, hub interface 1.4. No network, no accounts and no computer opponent.
+Local Reversi for two players on the reMarkable Paper Pro. Module `ch.paperhub.wendestein`, version 1.4.0, portrait format, hub interface 1.4. No network, no accounts and no computer opponent.
 
 ## Playing a game
 
