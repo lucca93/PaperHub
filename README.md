@@ -45,17 +45,17 @@ The complete package contains all nine games. Multiplayer games are played local
 
 ### 2. Transfer and install the complete package
 
-Download **`PaperHub-Games-1.6.0.tgz`** and **`PaperHub-Games-1.6.0.tgz.sha256`** from [GitHub Releases](https://github.com/lucca93/PaperHub/releases). Open the terminal in your download folder and copy both files to the tablet.
+Download **`PaperHub-Games-1.6.1.tgz`** and **`PaperHub-Games-1.6.1.tgz.sha256`** from [GitHub Releases](https://github.com/lucca93/PaperHub/releases). Open the terminal in your download folder and copy both files to the tablet.
 
 ```sh
-scp PaperHub-Games-1.6.0.tgz PaperHub-Games-1.6.0.tgz.sha256 root@10.11.99.1:/home/root/
+scp PaperHub-Games-1.6.1.tgz PaperHub-Games-1.6.1.tgz.sha256 root@10.11.99.1:/home/root/
 ssh root@10.11.99.1
 ```
 
 If `scp` fails because of a missing SFTP subsystem, repeat the copy command with `scp -O`. Once you are logged in over SSH, this one line is enough for PaperHub and all nine games.
 
 ```sh
-( set -e; cd /home/root; paket=PaperHub-Games-1.6.0; sha256sum -c "$paket.tgz.sha256"; ordner=$(mktemp -d /home/root/.paperhub-install.XXXXXX); trap 'rm -rf "$ordner"' EXIT; tar -xzf "$paket.tgz" -C "$ordner"; sh "$ordner/$paket/installieren.sh" )
+( set -e; cd /home/root; paket=PaperHub-Games-1.6.1; sha256sum -c "$paket.tgz.sha256"; ordner=$(mktemp -d /home/root/.paperhub-install.XXXXXX); trap 'rm -rf "$ordner"' EXIT; tar -xzf "$paket.tgz" -C "$ordner"; sh "$ordner/$paket/installieren.sh" )
 ```
 
 The package checks itself during installation and leaves the reMarkable interface running while it does so. Afterwards you can delete the two transferred files from `/home/root`.
