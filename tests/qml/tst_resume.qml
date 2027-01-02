@@ -220,7 +220,7 @@ Item {
             compare(textOf("pause.saved"), "Der letzte Stand ist nicht gesichert. Beim Verlassen geht er verloren.")
             Power.asleep = true
             settle()
-            compare(textOf("sleep.hint"), "Drücke kurz auf die Ein-/Aus-Taste oder tippe mit dem Marker, um weiterzuspielen.")
+            compare(textOf("sleep.hint"), "Drücke kurz auf die Ein-/Aus-Taste, um weiterzuspielen.")
             verify(find("sleep.unsaved"))
             Power.asleep = false
             tap("pause.continue")

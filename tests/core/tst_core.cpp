@@ -636,6 +636,32 @@ private slots:
         QCOMPARE(Power().battery(), -1);
     }
 
+#ifdef Q_OS_LINUX
+    // The script only records here how it was called. The real one is tested by tests/device/energie.sh.
+    void powerSaving()
+    {
+        QTemporaryDir folder;
+        const QString log = folder.path() + "/aufrufe";
+        const QString script = folder.path() + "/energie.sh";
+        put(script, "echo \"$*\" >> '" + QFile::encodeName(log) + "'\n");
+        qputenv("PAPERHUB_ENERGIE", QFile::encodeName(script));
+        qputenv("PAPERHUB_TASTE", QFile::encodeName(folder.path() + "/keine"));
+        const auto done = qScopeGuard([] { qunsetenv("PAPERHUB_ENERGIE"); qunsetenv("PAPERHUB_TASTE"); });
+        Power power;
+        power.sleep();
+        QTest::qWait(1000);
+        QCOMPARE(get(log), QByteArray()); // first the sleep screen has to be drawn
+        // Without a readable button the marker stays on, otherwise nothing could wake the tablet.
+        QTRY_COMPARE_WITH_TIMEOUT(get(log), QByteArray("ruhe marker\n"), 10000);
+        power.wake();
+        QTRY_COMPARE(get(log), QByteArray("ruhe marker\nwach\n"));
+        power.sleep();
+        power.wake(); // woken before anything was switched off: the script is not called at all
+        QTest::qWait(4500);
+        QCOMPARE(get(log), QByteArray("ruhe marker\nwach\n"));
+    }
+#endif
+
     void idleTimeFromSettings()
     {
         Power power;

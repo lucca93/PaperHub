@@ -107,6 +107,10 @@ At the bottom of the game library you set the display light, from "Off" to 100 %
 
 ## Battery
 
+From PaperHub 1.6.1, Wi-Fi, touch and Marker are switched off while PaperHub is asleep, to save the battery. They come back on waking and when PaperHub is exited. A Wi-Fi connection over SSH pauses during that time. If the tablet ran empty while asleep and Wi-Fi stays off afterwards, switch it on in the reMarkable settings; PaperHub also does this at its next start.
+
+To check how well the tablet slept, wake it and run `ph protokoll`. The line "Slept … min" shows the share of the time spent in suspend and the battery level before and after. It should be close to 100 %.
+
 From PaperHub 1.5.0, the charge level is shown at the top of the library, in the pause menu, in the settings and on the sleep screen. At 15 % or below it says "low" in red, and "charging" when on the charging cable. The value is read on waking, on going to sleep and on input, on input at most every ten seconds. If you plug or unplug the cable, the indicator only changes on a touch that comes more than ten seconds after the last reading, at the latest when going to sleep. The sleep screen shows the level at the time of going to sleep. If the battery cannot be read, the indicator is omitted.
 
 ## NORDLOT in brief
@@ -118,7 +122,7 @@ From PaperHub 1.5.0, the charge level is shown at the top of the library, in the
 5. A cross on red means a hit, a ring means water. When a ship sinks, its outline appears.
 6. After the victory you both see both fleets. "Rematch" keeps the names and rules, and the other player starts.
 
-"Pause" is possible at any time during a game and is at the top right, in battle at the very top of the right console. "Main menu" in the pause menu leads to the game's own main menu, in every game. The running game or mission stays saved and "Continue" takes you back. If you start a new game there instead, the game asks before replacing the unfinished one. "Restart" in the pause menu starts the same game again with the same names and rules. The game is saved after every turn. A short press of the power button puts the tablet to sleep. Another press or a tap with the Marker wakes it; fingers do not wake it. After ten minutes without input PaperHub goes to sleep by itself; you set the time in the settings. During placement, the neutral handover page appears first after every interruption.
+"Pause" is possible at any time during a game and is at the top right, in battle at the very top of the right console. "Main menu" in the pause menu leads to the game's own main menu, in every game. The running game or mission stays saved and "Continue" takes you back. If you start a new game there instead, the game asks before replacing the unfinished one. "Restart" in the pause menu starts the same game again with the same names and rules. The game is saved after every turn. A short press of the power button puts the tablet to sleep. Another press wakes it; fingers and the Marker do not. Only if the button is not recognised, a tap with the Marker wakes it. After ten minutes without input PaperHub goes to sleep by itself; you set the time in the settings. During placement, the neutral handover page appears first after every interruption.
 
 ## Updating and going back
 

@@ -85,6 +85,7 @@ startbereit() {
 
 umgebung() {
     mkdir -p "$BASIS/run" "$BASIS/logs" "$BASIS/saves" "$BASIS/settings" "$BASIS/modules"
+    energie_wecken "$BASIS/run/energie"   # left over if the tablet lost power while resting
     # Empty if the value cannot be read. PaperHub then leaves the light alone.
     licht=$(cat /sys/class/backlight/rm_frontlight/brightness 2>/dev/null || :)
     case "$licht" in *[!0-9]*) licht= ;; esac
@@ -101,6 +102,8 @@ PAPERHUB_LAUF=$BASIS/run
 PAPERHUB_ZEITEN=$ZEITEN
 PAPERHUB_GESTE=$(zustand "$PH_BEREIT")
 EOF
+    # Only the real session switches hardware off while resting, never a test with a dummy interface.
+    [ "$PH_UI" != xochitl.service ] || echo "PAPERHUB_ENERGIE=$hier/sitzung.sh" >> "$BASIS/run/umgebung"
     case "${PAPERHUB_RUHE_MINUTEN:-}" in ''|*[!0-9]*) ;; *) echo "PAPERHUB_RUHE_MINUTEN=$PAPERHUB_RUHE_MINUTEN" >> "$BASIS/run/umgebung" ;; esac
     [ "${2:-}" != kabellos ] || echo PAPERHUB_KABELLOS=1 >> "$BASIS/run/umgebung"
     PH_UMGEBUNG=$BASIS/run/umgebung
@@ -240,6 +243,7 @@ bereit)
     }
     systemctl stop "$PH_BEREIT" 2>/dev/null
     mkdir -p "$BASIS/run"; rm -f "$BASIS/run/bereit.log"
+    laeuft || energie_wecken "$BASIS/run/energie"   # e.g. Wi-Fi after a restart during sleep
     # notify: systemd-run only returns once touch and marker are really being read.
     systemd-run --quiet --collect --unit="$PH_BEREIT" --service-type=notify -p TimeoutStartSec=15s \
         -p StandardError="append:$BASIS/run/bereit.log" -E PH_START="$PH_START" \
@@ -255,6 +259,7 @@ stop)
 rettung)
     systemctl stop "$PH_UNIT" 2>/dev/null || :
     systemctl reset-failed "$PH_UI" 2>/dev/null || :
+    energie_wecken "$BASIS/run/energie"
     systemctl start "$PH_UI"; zurueck_bestaetigen ;;
 
 status)
@@ -373,6 +378,7 @@ deinstallieren)
     fi
     systemctl stop "$PH_BEREIT" 2>/dev/null
     rm -f "/run/systemd/system/$PH_UNIT"; systemctl daemon-reload
+    energie_wecken "$BASIS/run/energie"
     rm -rf "$BASIS/versions" "$BASIS/current" "$BASIS/previous" "$BASIS/modules" "$BASIS/run" "$BASIS/logs" "$BASIS/ph"
     if [ "$alles" = alles ]; then
         rm -rf "$BASIS/saves" "$BASIS/settings"; rmdir "$BASIS" 2>/dev/null

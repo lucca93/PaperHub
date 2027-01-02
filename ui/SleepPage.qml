@@ -22,7 +22,7 @@ Rectangle {
         Item { width: 1; height: 10 }
         Rectangle { width: parent.width; height: 8; color: Theme.ink }
         Label { width: parent.width; role: "display"; text: I18n.tr("PaperHub ruht") }
-        Label { objectName: "sleep.hint"; width: parent.width; wrapMode: Text.WordWrap; text: I18n.tr((page.keyWorks ? "Drücke kurz auf die Ein-/Aus-Taste oder tippe" : "Tippe") + " mit dem Marker, um " + (page.playing ? "weiterzuspielen." : "PaperHub zu öffnen.")) }
+        Label { objectName: "sleep.hint"; width: parent.width; wrapMode: Text.WordWrap; text: I18n.tr((page.keyWorks ? "Drücke kurz auf die Ein-/Aus-Taste" : "Tippe mit dem Marker") + ", um " + (page.playing ? "weiterzuspielen." : "PaperHub zu öffnen.")) }
         Label { objectName: "sleep.unsaved"; visible: page.unsaved; width: parent.width; color: Theme.red; text: I18n.tr("Der letzte Stand ist nicht gesichert.") }
         // The picture stays for hours, which is why it says what time the value is from.
         Battery { objectName: "sleep.battery"; prefix: "Akku beim Einschlafen: " }

@@ -1,6 +1,7 @@
 #pragma once
 #include <QElapsedTimer>
 #include <QObject>
+#include <QProcess>
 #include <QTimer>
 #include <thread>
 
@@ -9,8 +10,10 @@
 // wake lock during use and releases it again after an idle time or by the power button.
 //
 //   short press             sleep / wake up
-//   tap with the marker     wake up. Fingers do not wake, otherwise an accidental touch would be enough
+//   tap with the marker     only if the power button cannot be read: wake up
 //   hold for three seconds  back to reMarkable, even if the UI does not respond
+//
+// While asleep, the script in PAPERHUB_ENERGIE (sitzung.sh) switches off Wi-Fi, touch and marker.
 //
 // The button is read by a thread of its own. If a game hangs, the way out stays effective.
 class Power : public QObject
@@ -70,10 +73,19 @@ private:
     void watchKey();
     void light(bool on);
     bool writeLight(int value);
+    void releaseForSleep();
+    void applySaving();
+    void reportSleep();
     void checkIdle();
     std::thread m_keyThread;
     int m_keyFile = -1, m_keyStop = -1;
-    QTimer m_idle, m_release;
+    QTimer m_idle, m_release, m_saverLimit;
+    QString m_saverScript;  // empty: nothing to switch off
+    QProcess m_saver;
+    bool m_saveWanted = false;
+    bool m_saved = false;   // state the script was last called with
+    qint64 m_sleptBoot = 0, m_sleptAwake = 0; // clocks when falling asleep, ms
+    int m_sleptBattery = -1, m_sleptSuspends = -1;
     QElapsedTimer m_sinceActivity;
     int m_idleLimit = 0;
     QString m_lightFolder;

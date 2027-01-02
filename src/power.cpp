@@ -15,10 +15,30 @@
 #include <linux/input.h>
 #include <poll.h>
 #include <sys/eventfd.h>
+#include <time.h>
 #include <unistd.h>
 #endif
 namespace {
 constexpr int kDrawBeforeSleep = 4000; // time for the sleep screen including display cleaning
+constexpr int kSaverLimit = 20000;     // a hanging script must not keep the tablet awake
+
+// Boot time includes the time in suspend, the monotonic clock does not.
+qint64 clockMs([[maybe_unused]] bool boot)
+{
+#ifdef Q_OS_LINUX
+    timespec time {};
+    ::clock_gettime(boot ? CLOCK_BOOTTIME : CLOCK_MONOTONIC, &time);
+    return qint64(time.tv_sec) * 1000 + time.tv_nsec / 1000000;
+#else
+    return 0;
+#endif
+}
+
+int suspendCount()
+{
+    QFile file(QStringLiteral("/sys/power/suspend_stats/success"));
+    return file.open(QIODevice::ReadOnly) ? file.readAll().trimmed().toInt() : -1;
+}
 
 int readNumber(const QString &path)
 {
@@ -64,12 +84,22 @@ Power::Power(QObject *parent) : QObject(parent)
     }
     if (m_lightMax > 0 && m_light > 0)
         m_level = qBound(1, qRound(brightnessSteps() * std::sqrt(double(m_light) / m_lightMax)), brightnessSteps());
-    for (QTimer *timer : {&m_idle, &m_release})
+    for (QTimer *timer : {&m_idle, &m_release, &m_saverLimit})
         timer->setSingleShot(true);
     m_idle.setTimerType(Qt::VeryCoarseTimer);
     m_release.setInterval(kDrawBeforeSleep);
     connect(&m_idle, &QTimer::timeout, this, &Power::checkIdle);
-    connect(&m_release, &QTimer::timeout, this, [this] { lock(false); });
+    connect(&m_release, &QTimer::timeout, this, &Power::releaseForSleep);
+    m_saverScript = qEnvironmentVariable("PAPERHUB_ENERGIE");
+    m_saverLimit.setInterval(kSaverLimit);
+    connect(&m_saverLimit, &QTimer::timeout, &m_saver, &QProcess::kill);
+    connect(&m_saver, &QProcess::finished, this, &Power::applySaving, Qt::QueuedConnection);
+    connect(&m_saver, &QProcess::errorOccurred, this, [this](QProcess::ProcessError error) {
+        if (error == QProcess::FailedToStart) { // no "finished" follows
+            qWarning("Cannot run the power saving script.");
+            applySaving();
+        }
+    }, Qt::QueuedConnection);
     m_batteryFolder = findBattery(qEnvironmentVariable("PAPERHUB_AKKU_ORDNER", QStringLiteral("/sys/class/power_supply"))); // different only for tests
     readBattery();
 }
@@ -97,6 +127,7 @@ void Power::readBattery()
 
 Power::~Power()
 {
+    m_saver.disconnect(this); // if the script is cut off here, sitzung.sh restores after the end
 #ifdef Q_OS_LINUX
     if (m_keyThread.joinable()) {
         const quint64 one = 1;
@@ -145,6 +176,8 @@ void Power::setKeyWorks(bool works)
         return;
     m_keyWorks = works;
     emit keyWorksChanged();
+    if (!works && m_asleep)
+        wake(); // the marker may be switched off, nothing else could wake the tablet
 }
 
 void Power::keyDown()
@@ -270,6 +303,10 @@ void Power::sleep()
     light(false);
     m_idle.stop();
     readBattery(); // the sleep screen shows the state at the time of falling asleep
+    m_sleptBoot = clockMs(true);
+    m_sleptAwake = clockMs(false);
+    m_sleptBattery = m_battery;
+    m_sleptSuspends = suspendCount();
     emit asleepChanged();
     m_release.start();
 }
@@ -284,9 +321,58 @@ void Power::wake()
     if (!m_asleep)
         return;
     m_asleep = false;
+    m_saveWanted = false;
+    applySaving();
     light(true);
     readBattery();
+    reportSleep();
     emit asleepChanged();
+}
+
+// The sleep screen is drawn. First switch off what is not needed, then let the tablet suspend.
+void Power::releaseForSleep()
+{
+    m_saveWanted = !m_saverScript.isEmpty();
+    applySaving();
+}
+
+// One call of the script at a time. It runs again until it matches what is wanted by now.
+void Power::applySaving()
+{
+    if (m_saver.state() != QProcess::NotRunning)
+        return; // "finished" comes back here
+    m_saverLimit.stop();
+    if (m_saved != m_saveWanted) {
+        m_saved = m_saveWanted;
+        QStringList arguments{m_saverScript, m_saved ? QStringLiteral("ruhe") : QStringLiteral("wach")};
+        if (m_saved && !m_keyWorks)
+            arguments << QStringLiteral("marker"); // without the button the marker is the only way to wake
+        m_saverLimit.start();
+        m_saver.start(QStringLiteral("/bin/sh"), arguments);
+        return;
+    }
+    if (!m_asleep || m_release.isActive())
+        return;
+    lock(false);
+    // Any other lock keeps the tablet awake and drains the battery, so it belongs in the log.
+    QFile file(QStringLiteral("/sys/power/wake_lock"));
+    if (!file.open(QIODevice::ReadOnly))
+        return;
+    QByteArrayList others = file.readAll().simplified().split(' ');
+    others.removeIf([](const QByteArray &name) { return name.isEmpty() || name.startsWith("paperhub"); });
+    if (!others.isEmpty())
+        qWarning("Other wake locks keep the tablet awake: %s", others.join(", ").constData());
+}
+
+// One line per sleep in the log ("ph protokoll"): shows whether the tablet really suspended.
+void Power::reportSleep()
+{
+    const qint64 total = clockMs(true) - m_sleptBoot;
+    const qint64 suspended = std::max<qint64>(0, total - (clockMs(false) - m_sleptAwake));
+    const int suspends = suspendCount();
+    qInfo("Slept %lld min, %lld %% of it suspended, %d suspends, battery %d %% -> %d %%",
+          static_cast<long long>(total / 60000), static_cast<long long>(total > 0 ? suspended * 100 / total : 0),
+          suspends >= 0 && m_sleptSuspends >= 0 ? suspends - m_sleptSuspends : -1, m_sleptBattery, m_battery);
 }
 
 // The steps rise quadratically, because in the dark small differences are more noticeable.

@@ -59,6 +59,55 @@ wach_bleiben() {
     echo 'paperhub 120000000000' > /sys/power/wake_lock 2>/dev/null || :
 }
 
+# While PaperHub rests, Xochitl is stopped and nobody else switches anything off. Wi-Fi, touch and
+# marker would stay powered and drain the battery. Every change is noted in a state file before it is
+# made, so that waking up, every end of the session and the next start can undo it.
+PH_SYS=${PH_SYS:-/sys}   # both different only for tests
+PH_CSL=${PH_CSL:-csl}
+
+sparwert() { # sparwert <state file> <sysfs file> <value while resting>
+    alt=$(cat "$2" 2>/dev/null) || return 0
+    [ -n "$alt" ] && [ "$alt" != "$3" ] || return 0
+    echo "wert $2 $alt" >> "$1" || return 0
+    echo "$3" 2>/dev/null > "$2" || :
+}
+
+# energie_sparen <state file> [marker]   "marker": the marker stays on and can wake the tablet
+energie_sparen() {
+    if command -v "$PH_CSL" >/dev/null 2>&1; then
+        # The firmware's own tool. Only if Wi-Fi is on, so that waking never switches it on by itself.
+        if systemctl is-active --quiet wpa_supplicant; then
+            echo wlan >> "$1" && timeout 5 "$PH_CSL" wifi -p off >/dev/null 2>&1 || :
+        fi
+    else
+        for funk in "$PH_SYS"/class/rfkill/rfkill*; do
+            [ "$(cat "$funk/type" 2>/dev/null)" != wlan ] || sparwert "$1" "$funk/soft" 1
+        done
+    fi
+    for geraet in "$PH_SYS"/class/input/input*; do
+        case "$(cat "$geraet/name" 2>/dev/null)" in
+            'Elan touch input') ;;
+            'Elan marker input') [ "${2:-}" != marker ] || continue ;;
+            *) continue ;;
+        esac
+        sparwert "$1" "$geraet/device/power/wakeup" disabled
+        sparwert "$1" "$geraet/inhibited" 1
+    done
+}
+
+energie_wecken() { # energie_wecken <state file>
+    [ -f "$1" ] || return 0
+    offen=
+    while read -r art ziel alt; do
+        case "$art" in
+            wert) echo "$alt" 2>/dev/null > "$ziel" || : ;;
+            wlan) timeout 5 "$PH_CSL" wifi -p on >/dev/null 2>&1 || offen=wlan ;;
+        esac
+    done < "$1"
+    # Wi-Fi that could not be switched on stays noted for the next attempt.
+    if [ -n "$offen" ]; then echo "$offen" > "$1"; else rm -f "$1"; fi
+}
+
 # sitzung_starten <script path> <log> <seconds until forced end or 0> <start attempts> <command> [arguments]
 # The unit file lives under /run and disappears at the next reboot of the tablet.
 sitzung_starten() {
@@ -156,6 +205,8 @@ case "${1:-}" in
         # but clears the way for OnSuccess/OnFailure.
         PH_UI=$2; wach_bleiben; notnetz_an
         systemctl reset-failed "$2" 2>/dev/null || :
+        # Ended or crashed while resting: Wi-Fi, touch and marker back on for reMarkable.
+        [ -z "${PAPERHUB_LAUF:-}" ] || energie_wecken "$PAPERHUB_LAUF/energie"
         # Brightness from before the start, even if it was changed in the hub or the light is off while resting.
         case "${PAPERHUB_LICHT:-}" in ''|*[!0-9]*) ;; *) echo "$PAPERHUB_LICHT" 2>/dev/null > /sys/class/backlight/rm_frontlight/brightness || : ;; esac
         # Proper end: delete the note of the running game. After a crash it stays.
@@ -163,5 +214,9 @@ case "${1:-}" in
         # After a failure, the next start checks everything again.
         [ "${SERVICE_RESULT:-success}" = success ] || [ -z "${PAPERHUB_LAUF:-}" ] || rm -f "$PAPERHUB_LAUF/geprueft"
         exit 0 ;;
+    ruhe)
+        # Called by the program while it rests, see Power.
+        energie_sparen "${PAPERHUB_LAUF:?}/energie" "${2:-}"; exit 0 ;;
+    wach) energie_wecken "${PAPERHUB_LAUF:?}/energie"; exit 0 ;;
     wache) shift; wache "$@"; exit ;;
 esac

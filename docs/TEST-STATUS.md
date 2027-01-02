@@ -7,6 +7,18 @@ As of 30.12.2026, firmware 3.30.0.121, Qt 6.10.3. Four levels:
 - **Paper Pro**: on the real display with the original interface stopped
 - **Open**: not yet checked
 
+## Power saving during sleep (1.6.1)
+
+Not yet measured on the Paper Pro. The cause of the drain is derived from the code and from reports about other reMarkable tools, not from a measurement.
+
+| Item | Level | Result |
+| --- | --- | --- |
+| `tests/device/energie.sh`: switching off and back on, Marker kept without a power button, Wi-Fi that was off stays off, retry, end of session | Linux PC, dummy device files and dummy `csl` | 12 of 12 passed |
+| C++ test `powerSaving`: script only after the sleep screen, again on waking, not at all when woken in time | Linux PC | passed |
+| Whether `inhibited` and `power/wakeup` exist for the Elan devices and touch and Marker work again after waking | Open | |
+| `csl wifi -p off` and `on` from the PaperHub service | Open | |
+| Battery drain over a night asleep, compared with reMarkable | Open | |
+
 ## Release pre-check for PaperHub 1.5.0
 
 The firmware `3.30.0.121` and the model `reMarkable Ferrari` were read directly on the Paper Pro. The ARM64 build passes the check of 403 library symbols. The rule test run passed 1,065 cases. On the PC, 52 C++ and five native integration test cases also passed.
@@ -186,6 +198,7 @@ Then on the tablet in `/tmp/ph-t/neu`, `BASIS` is `/tmp/ph-t/echt/ziel`. Finally
 | `rueckweg.sh` | return in all failure cases |
 | `notnetz.sh sitzung.sh` | protection against the emergency restart |
 | `paket.sh . [BASIS/current/paperhub BASIS/current/ui]` | installation, update, modules, uninstallation, optionally with the real program |
+| `energie.sh` | what is switched off during sleep and that it comes back, with dummy device files; also runs on the PC |
 | `betrieb.sh BASIS` | real program in the background: sleep, crash, hang, rescue |
 | `geste.sh BASIS [seconds]` | five-finger gesture with real fingers, starts nothing |
 | `ssh-abbruch.ps1 [-Terminal]` | hard connection loss, runs on the PC |

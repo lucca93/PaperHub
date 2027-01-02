@@ -631,7 +631,7 @@ Item {
             settle()
             compare(topmost().objectName, "sleep")
             verify(says("PaperHub ruht"))
-            compare(textOf("sleep.hint"), "Drücke kurz auf die Ein-/Aus-Taste oder tippe mit dem Marker, um PaperHub zu öffnen.")
+            compare(textOf("sleep.hint"), "Drücke kurz auf die Ein-/Aus-Taste, um PaperHub zu öffnen.")
             compare(find("sleep.unsaved"), null)
             Power.asleep = false
             settle()
